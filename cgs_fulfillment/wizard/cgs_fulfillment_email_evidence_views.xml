@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_cgs_email_evidence" model="ir.ui.view">
+        <field name="name">Email Evidence</field>
+        <field name="model">cgs.fulfillment.email.evidence</field>
+        <field name="arch" type="xml">
+            <form string="Email Evidence">
+                <p>
+                    The evidence attached to the selected fulfillment items will be emailed to clients.
+                </p>
+                <footer>
+                    <button name="email_evidence" string="Send" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_view_cgs_fulfillment_email_evidence" model="ir.actions.act_window">
+        <field name="name">Email Evidence</field>
+        <field name="res_model">cgs.fulfillment.email.evidence</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="model_cgs_fulfillment_workflow"/>
+        <field name="binding_view_types">list</field>
+    </record>
+
+    <record id="fulfillment_email_evidence_popup_message" model="ir.ui.view">
+        <field name="name">cgs.fulfillment.email.evidence.warning.form</field>
+        <field name="model">cgs.fulfillment.email.evidence.warning</field>
+        <field name="arch" type="xml">
+            <form string="Popup Message">
+
+                <field name="name" readonly="1"/>
+
+                <footer>
+                    <button string="Close" class="btn-default" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>

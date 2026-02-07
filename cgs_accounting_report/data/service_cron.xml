@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="ir_cron_auto_customer_report_generate_csv_upload_sftp" model="ir.cron">
+        <field name="name">SFTP: Customer Report and Upload into sftp server</field>
+        <field name="interval_number">2</field>
+        <field name="interval_type">weeks</field>
+        <field name="numbercall">-1</field>
+        <field name="doall" eval="False"/>
+        <field name="model_id" ref="model_res_partner"/>
+        <field name="code">model._customer_report_csv_file_move_to_sftp('CPU Accounting')</field>
+        <field name="state">code</field>
+    </record>
+
+    <record id="ir_cron_auto_cash_receipt_header_file_move_to_sftp" model="ir.cron">
+        <field name="name">SFTP: Cash Receipt Header and Upload into sftp server</field>
+        <field name="interval_number">2</field>
+        <field name="interval_type">weeks</field>
+        <field name="numbercall">-1</field>
+        <field name="doall" eval="False"/>
+        <field name="model_id" ref="model_account_move"/>
+        <field name="code">model.cash_receipt_header_file_move_to_sftp('CPU Accounting')</field>
+        <field name="state">code</field>
+    </record>
+
+    <record id="ir_cron_auto_cash_receipt_detail_file_move_to_sftp" model="ir.cron">
+        <field name="name">SFTP: Cash Receipt Details and Upload into sftp server</field>
+        <field name="interval_number">2</field>
+        <field name="interval_type">weeks</field>
+        <field name="numbercall">-1</field>
+        <field name="doall" eval="False"/>
+        <field name="model_id" ref="model_account_move"/>
+        <field name="code">model.cash_receipt_detail_file_move_to_sftp('CPU Accounting')</field>
+        <field name="state">code</field>
+    </record>
+</odoo>

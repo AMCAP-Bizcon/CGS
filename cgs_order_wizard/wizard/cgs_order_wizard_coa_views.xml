@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_cgs_order_wizard_coa" model="ir.ui.view">
+        <field name="name">cgs.order.wizard.coa.form</field>
+        <field name="model">cgs.order.wizard.coa</field>
+        <field name="arch" type="xml">
+            <form string="Add Service">
+                <header>
+                    <field name="state" widget="statusbar" options="{'clickable': '1'}"/>
+                </header>
+                <sheet>
+                    <div id="jurisdiction-container">
+                        <group string="Jurisdiction Options" colspan="2">
+                            <group col="1">
+                                <field name="entity_id"
+                                       domain="[('account_id', '=', context.get('account_id')), ('status', '!=', 'cancelled')]"
+                                       context="{'form_view_ref': 'cgs_entity.cgs_entity_view_form_min', 'default_account_id': context.get('account_id')}"
+                                       options="{'no_create_edit': False, 'no_open' : True, 'no_quick_create' : True}" />
+                                <field name="entity_type" />
+                                <field name="matter_number" />
+                            </group>
+                            <group col="1">
+                                <field name="domestic_jurisdiction_id" options="{'no_open': True, 'no_create': True}">
+                                    <tree>
+                                        <field name="name" nolabel="1"/>
+                                    </tree>
+                                </field>
+                                <field name="filing_speed_id" options="{'no_open': True, 'no_create': True}" />
+                                <field name="foreign_jurisdiction_ids" options="{'no_open': True, 'no_create': True}">
+                                    <tree>
+                                        <field name="name" nolabel="1"/>
+                                    </tree>
+                                </field>
+                            </group>
+                        </group>
+                    </div>
+                    <div id="generated-lines-container">
+                        <group string="Generated Lines">
+                        <field name="coa_wizard_line_ids">
+                            <tree create="false" edit="false">
+                                <field name="entity_id"/>
+                                <field name="domestic_jurisdiction_id"/>
+                                <field name="foreign_jurisdiction_ids" widget="many2many_tags" class="o_field_tags"/>
+                                <field name="filing_speed_id"/>
+                            </tree>
+                        </field>
+                    </group>
+                    </div>
+
+                </sheet>
+                <footer>
+                    <button name="action_previous" string="Previous" type="object"/>
+                    <button name="action_next" string="Next" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    <button name="action_show_generated_lines" string="Generate Lines" type="object" class="btn-primary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

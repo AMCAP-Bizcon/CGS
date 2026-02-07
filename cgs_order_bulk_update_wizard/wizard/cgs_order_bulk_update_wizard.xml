@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_cgs_order_bulk_update_wizard" model="ir.ui.view">
+        <field name="name">cgs.order.bulk.update.wizard.form</field>
+        <field name="model">cgs.order.bulk.update.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Bulk Update">
+                <sheet>
+                   <group colspan="2">
+                        <group col="1">
+                            <field name="order_bulk_update_template" widget="radio" required="1"/>
+                        </group>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_next" string="Next" type="object"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_window_view_cgs_order_bulk_update_wizard" model="ir.actions.act_window">
+        <field name="name">Bulk Update</field>
+        <field name="res_model">cgs.order.bulk.update.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="action_server_view_cgs_order_bulk_update_wizard" model="ir.actions.server">
+        <field name="name">Bulk Update</field>
+        <field name="model_id" ref="sale.model_sale_order" />
+        <field name="binding_model_id" ref="model_sale_order"/>
+        <field name="binding_view_types">form</field>
+        <field name="state">code</field>
+        <field name="code">
+action = env.ref('cgs_order_bulk_update_wizard.action_window_view_cgs_order_bulk_update_wizard').read()[0]
+action["context"] = dict(env.context, state=record.state)
+        </field>
+    </record>
+
+</odoo>

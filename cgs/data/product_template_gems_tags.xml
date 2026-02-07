@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="gems_ar_sync" model="cgs.product.template.tag">
+           <field name="name">GEMS AR Sync</field>
+       </record>
+        <record id="gems_shipping" model="cgs.product.template.tag">
+           <field name="name">GEMS Shipping</field>
+        </record>
+
+    </data>
+</odoo>

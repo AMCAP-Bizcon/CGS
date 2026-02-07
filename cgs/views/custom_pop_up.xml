@@ -1,0 +1,19 @@
+<!--Custom Popup Form View -->
+<odoo>
+    <record model="ir.ui.view" id="custom_popup_wizard_form">
+        <field name="name">cgs.custom_popup</field>
+        <field name="model">cgs.cpup</field>
+        <field name="arch" type="xml">
+            <form string="Popup" create="0">
+                <sheet>
+                    <strong>
+                        <field name="description"/>
+                    </strong>
+                </sheet>
+                <footer>
+    
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

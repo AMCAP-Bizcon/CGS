@@ -1,0 +1,22 @@
+<odoo noupdate="1">
+    <record id="delivery_option_pdf" model="cgs.delivery.options">
+        <field name="name">PDF</field>
+        <field name="active">True</field>
+    </record>
+
+    <record id="delivery_option_csv" model="cgs.delivery.options">
+        <field name="name">CSV (Excel)</field>
+        <field name="active">True</field>
+    </record>
+
+    <record id="delivery_option_summary_pdf" model="cgs.delivery.options">
+        <field name="name"> Summary Page for PDF</field>
+        <field name="active">True</field>
+    </record>
+
+    <record id="delivery_option_summary_csv" model="cgs.delivery.options">
+        <field name="name"> Summary Page for CSV </field>
+        <field name="active">True</field>
+    </record>
+   
+</odoo>

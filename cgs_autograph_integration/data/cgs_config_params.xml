@@ -1,0 +1,7 @@
+<!--<?xml version="1.0" encoding="UTF-8" ?>-->
+<odoo>
+    <record id="cgs_config_filing_results_queue" model="ir.config_parameter">
+        <field name="key">cgs_autograph_integration.filing_results_queue</field>
+        <field name="value">https://sqs.us-east-1.amazonaws.com/023391462456/EvidenceNotifierQueue-dev</field>
+    </record>
+</odoo>

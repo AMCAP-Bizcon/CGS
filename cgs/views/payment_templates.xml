@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<odoo>
+
+    <data>
+        <!-- Force save card data -->
+        <template id="custom_payment_template" name="Custom Payment Checkout" inherit_id="payment.checkout">
+            <xpath expr="//label[@t-if='show_tokenize_input and acquirer.allow_tokenization and not tokenization_required']" position="replace">
+                <t t-if="acquirer.allow_tokenization and not tokenization_required">
+                    <input style="display: none;" name="o_payment_save_as_token" type="checkbox" checked="checked"/>
+                </t>
+            </xpath>
+        </template>
+        <!-- this removes the Back to My Account button on the payment confirmation page -->
+        <template id="custom_payment_confirm" name="Custom Payment Confirmation" inherit_id="payment.confirm">
+            <xpath expr="//div/a[@role='button']" position="replace">
+                <!-- removing button, since these users do not have a login or a My Account page -->
+            </xpath>
+        </template>
+    </data>
+</odoo>

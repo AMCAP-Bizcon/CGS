@@ -1,0 +1,86 @@
+<odoo>
+    <data>
+        <record id="view_cgs_routing_custom_parameter_dropdown_tree" model="ir.ui.view">
+            <field name="name">cgs.routing.custom.parameter.dropdown.tree</field>
+            <field name="model">cgs.routing.custom.parameter</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="name" context="{'form_view_ref': False}" />
+                    <field name="value_list"/>
+                    <button name="confirm_unlink" type="object"
+                            class="fa fa-trash-o"
+                            title="Delete Condition"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Delete confirmation form (modal) -->
+        <record id="view_cgs_custom_parameter_form_delete" model="ir.ui.view">
+            <field name="name">cgs.routing.custom.parameter.form.delete</field>
+            <field name="model">cgs.routing.custom.parameter</field>
+            <field name="arch" type="xml">
+                <form string="Delete Custom Parameter" edit="false" create="false" delete="false" duplicate="false">
+                    Are you sure you want to delete this record?
+                    <footer>
+                        <button string="Yes" class="btn-primary" type="object" name="action_hard_delete"/>
+                        <button string="No" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <!-- Delete confirmation action -->
+        <record id="action_routing_custom_parameter_delete" model="ir.actions.act_window">
+            <field name="name">Delete Custom Parameter</field>
+            <field name="res_model">cgs.routing.custom.parameter</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="view_cgs_custom_parameter_form_delete"/>
+            <field name="target">new</field>
+        </record>
+
+        <!-- Main form view -->
+        <record id="view_cgs_custom_parameter_form" model="ir.ui.view">
+            <field name="name">cgs.routing.custom.parameter.form</field>
+            <field name="model">cgs.routing.custom.parameter</field>
+            <field name="arch" type="xml">
+                <form string="Custom Parameter">
+                    <sheet>
+                        <group>
+                            <field name="name"/>
+                            <field name="value_ids">
+                            <tree editable="bottom">
+                                <field name="value"/>
+                            </tree>
+                        </field>
+                        </group>
+                    </sheet>
+                    <group colspan="2">
+                            <div class="oe_chatter">
+                                <field name="message_ids" widget="mail_thread" options="{'disable_message_subtypes': True, 'no_activity': True, 'no_message': True}"/>
+                            </div>
+                     </group>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_cgs_custom_parameter_search" model="ir.ui.view">
+            <field name="name">cgs.routing.custom.parameter.search</field>
+            <field name="model">cgs.routing.custom.parameter</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name"/>
+                </search>
+            </field>
+        </record>
+
+        <record id="action_cgs_account" model="ir.actions.act_window">
+            <field name="name">Manage Custom Parameters</field>
+            <field name="res_model">cgs.routing.custom.parameter</field>
+            <field name="view_mode">tree,form</field>
+            <field name="search_view_id" ref="view_cgs_custom_parameter_search"/>
+            <field name="limit" eval="80"/>
+            <field name="domain">[('active', '=', True)]</field>
+            <field name="context">{'import_enabled': True}</field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,206 @@
+<odoo>
+    <record id="view_order_form_inherit" model="ir.ui.view">
+        <field name="name">Sale Order Custom</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <field name="entity_id" position="before">
+                <field name="is_fulfillment_in_progress" invisible="1"/>
+            </field>
+
+            <field name="entity_id" position="attributes">
+                <attribute name="attrs">{'readonly': [('is_fulfillment_in_progress', '=', True)]}</attribute>
+            </field>
+
+            <field name="item_number" position="after">
+                <field name="fulfillment_status"/>
+                <field name="is_fulfillment_in_progress" invisible="1"/>
+                <field name="fulfillment_workflow_id" invisible="1"/>
+            </field>
+
+            <xpath expr="//tree/field[@name='filing_speed_id']" position="attributes">
+                <attribute name="attrs">{'readonly': ['|', ('is_fulfillment_in_progress', '=', True),
+                                                      ('fulfillment_status', '=', 'cancelled')]}</attribute>
+            </xpath>
+
+            <xpath expr="//tree/field[@name='product_uom_qty']" position="attributes">
+                <attribute name="attrs">{'readonly': [('fulfillment_status', '=', 'cancelled')]}</attribute>
+            </xpath>
+
+            <xpath expr="//tree/field[@name='product_template_id']" position="attributes">
+                <attribute name="domain">[('id', 'in', parent.valid_prod_tmpl_ids)]</attribute>
+                <attribute name="string">Service</attribute>
+                <attribute name="invisible">0</attribute>
+                <attribute name="required">1</attribute>
+                <attribute name="attrs">{'readonly': ['&amp;', ('fulfillment_workflow_id', '!=', False),
+                                                      ('state', 'in', ('sale', 'done', 'cancel'))]}</attribute>
+                <attribute name="options">{'no_create': True, 'no_open': True}</attribute>
+                <attribute name="widget">many2one</attribute>
+            </xpath>
+
+            <xpath expr="//tree/field[@name='jurisdiction_id']" position="attributes">
+                <attribute name="attrs">{'readonly': ['&amp;', ('fulfillment_workflow_id', '!=', False),
+                                                      ('state', 'in', ('sale', 'done', 'cancel'))]}</attribute>
+            </xpath>
+
+            <xpath expr="//button[@name='action_confirm' and not(hasclass('btn-primary'))]" position="attributes">
+                <attribute name="string">Set to Order</attribute>
+                <attribute name="name">action_set_to_order</attribute>
+            </xpath>
+
+            <xpath expr="//button[@name='action_confirm' and hasclass('btn-primary')]" position="attributes">
+                <attribute name="string">Set to Order</attribute>
+                <attribute name="name">action_set_to_order</attribute>
+            </xpath>
+            <xpath expr="/form/header/button[last()]" position="after">
+                <button name="action_fulfillment" class="btn-secondary" type="object" string="Fulfillment"
+                        attrs="{'invisible': [('state', 'in', ['draft','sent'])]}"/>
+            </xpath>
+            <field name="auto_convert" position="after">
+                <field name="external_status"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="sale_order_import_form_failed_records" model="ir.ui.view">
+        <field name="name">Sale.order.button</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="cgs.sale_order_import_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_open_ucc_order_wizard']" position="replace">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin:12px 0;">
+                    <div>
+                        <button
+                            name="action_open_ucc_order_wizard"
+                            string="Add UCC Services"
+                            class="btn-primary"
+                            style="margin-right:12px;"
+                            icon="fa-plus-circle"
+                            type="object"
+                        />
+                    </div>
+                    <div>
+                        <field name="failed_record_count" invisible="1" modifiers="{'invisible': true}"/>
+                        <button
+                            name="action_export_failed_records"
+                            string="Failed Records"
+                            type="object"
+                            class="btn-danger"
+                            icon="fa-exclamation-triangle"
+                            attrs="{'invisible': [('failed_record_count', '=', 0)]}"
+                            style="background-color:#d9534f; color:#fff;"
+                        />
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_sales_order_filter_cgs_fulfillment" model="ir.ui.view">
+        <field name="name">sale.order.cgs.search.view.fulfillment</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="cgs.view_sales_order_filter_cgs"/>
+        <field name="mode">primary</field>
+        <field name="priority">1</field>
+        <field name="arch" type="xml">
+            <field name="user_id" position="after">
+                <field name="entity_id" filter_domain="[
+                    '|',
+                    ('order_line.entity_id.name', 'ilike', self),
+                    ('order_line.entity_id.previous_name', 'ilike', self)
+                ]" />
+
+                <field name="ro_entity_name" string="State File Number" filter_domain="[('order_line.fulfillment_workflow_id.entity_unit_id.state_file_number', 'ilike', self)]"/>
+            </field>
+            <xpath expr="//filter[@name='sales']" position="attributes">
+                <attribute name="string">Orders</attribute>
+            </xpath>
+            <xpath expr="//filter[@name='sales']" position="after">
+                <filter name="fulfilled" domain="[('external_status', '=',  'Complete')]" string="Fulfilled Orders"/>
+                <separator/>
+                <filter name="entity_count_over" domain="[('ordered_for_id.entity_count', '>',  5)]" string="Accounts with over 5 entities"/>
+                <filter name="entity_count_under" domain="[('ordered_for_id.entity_count', '&lt;=',  5)]" string="Accounts with 5 or less entities"/>
+            </xpath>
+            <search>
+                <group expand="0" string="Group By">
+                    <filter name="entity_id" domain="[]" context="{'group_by': 'ro_entity_name'}" string="Entity"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="cgs.action_account_orders" model="ir.actions.act_window">
+        <field name="search_view_id" ref="view_sales_order_filter_cgs_fulfillment"/>
+    </record>
+
+    <record id="view_sales_order_filter_inherit" model="ir.ui.view">
+        <field name="name">sale.order.cgs.search.view.inherited</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_sales_order_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='my_sale_orders_filter']" position="after">
+                <separator />
+                <filter string="Complete" domain="[('fulfillment_statuses', '=', 'complete')]" name="complete" />
+                <filter string="Ready for delivery" domain="[('fulfillment_statuses', '=', 'ready_for_delivery')]" name="ready_for_delivery" />
+                <filter string="Waiting for state" domain="[('fulfillment_statuses', '=', 'waiting_for_state')]" name="waiting_for_state" />
+                <separator />
+                <filter string="Order Fulfillment Complete" domain="[('external_status', '=', 'Complete')]" name="order_complete" />
+                <separator />
+                <filter string="Order Fulfillment Status Updated Date" name="filter_status_date" date="fulfillment_status_updated_timestamp"/>
+                <separator />
+                <filter string="Orders To Invoice" name="filter_orders_to_invoice" domain="[('invoice_status', '=', 'to invoice')]"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="cgs_view_quote_tree_fulfillment" model="ir.ui.view">
+        <field name="name">Order Tree</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_quotation_tree_with_onboarding"/>
+        <field name="mode">primary</field>
+        <field name="priority">1</field>
+        <field name="arch" type="xml">
+            <field name="matter_number" position="before">
+                <field name="name" optional="show" string="Order #"/>
+            </field>
+            <field name="user_id" position="before">
+                <field name="entity_id" optional="show"/>
+                <field name="entity_previous_name" string="Previous Name" optional="hide"/>
+                <field name="date_order" string="Order Date" optional="show"/>
+                <field name="date_expected" optional="show"/>
+            </field>
+            <field name="invoice_status" position="after">
+                <field name="external_status" optional="show"/>
+                <field name="fulfillment_status_updated_timestamp" string="Order Fulfillment Status Updated on" optional="show"/>
+                <field name="tag_ids" widget="many2many_tags" optional="show"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="sale.action_quotations_with_onboarding" model="ir.actions.act_window">
+        <field name="name">Orders</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">sale.order</field>
+        <field name="view_id" ref="cgs_fulfillment.cgs_view_quote_tree_fulfillment"/>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_sales_order_filter_cgs_fulfillment"/>
+        <field name="context">{'search_default_my_orders': 1, 'search_default_not_cancelled': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a new order!
+            </p>
+        </field>
+    </record>
+
+    <record id="cgs.action_account_orders" model="ir.actions.act_window">
+        <field name="name">Orders</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">sale.order</field>
+        <field name="view_id" ref="cgs_fulfillment.cgs_view_quote_tree_fulfillment"/>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{'search_default_ordered_for_id': active_id, 'default_ordered_for_id': active_id,
+                               'search_default_not_cancelled': 1}</field>
+    </record>
+
+
+</odoo>

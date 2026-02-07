@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+<odoo>
+    <data noupdate="1">
+        <record id="response_deadline_7_days" model="cgs.response.deadline.setting">
+            <field name="name">7 Business Days</field>
+            <field name="value">7_business_days</field>
+            <field name="description">7 Business Days.</field>
+            <field name="type">ar_response_deadline</field>
+        </record>
+        <record id="response_deadline_10_days" model="cgs.response.deadline.setting">
+            <field name="name">10 Business Days</field>
+            <field name="value">10_business_days</field>
+            <field name="description">10 Business Days.</field>
+            <field name="type">ar_response_deadline</field>
+        </record>
+        <record id="response_deadline_15_days" model="cgs.response.deadline.setting">
+            <field name="name">15 Business Days</field>
+            <field name="value">15_business_days</field>
+            <field name="description">15 Business Days.</field>
+            <field name="type">ar_response_deadline</field>
+        </record>
+        <record id="response_deadline_20_days" model="cgs.response.deadline.setting">
+            <field name="name">20 Business Days</field>
+            <field name="value">20_business_days</field>
+            <field name="description">20 Business Days.</field>
+            <field name="type">ar_response_deadline</field>
+        </record>
+        <record id="response_deadline_25_days" model="cgs.response.deadline.setting">
+            <field name="name">25 Business Days</field>
+            <field name="value">25_business_days</field>
+            <field name="description">25 Business Days.</field>
+            <field name="type">ar_response_deadline</field>
+        </record>
+        <record id="response_deadline_inherit" model="cgs.response.deadline.setting">
+            <field name="name">Inherit Parent Setting</field>
+            <field name="value">inherit_parent_setting</field>
+            <field name="description">Settings will be inherited.</field>
+            <field name="type">inherit</field>
+        </record>
+    </data>
+</odoo>

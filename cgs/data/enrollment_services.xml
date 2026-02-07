@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="cgs_enrollment_service_gems" model="cgs.enrollment.service">
+            <field name="name">Gems</field>
+        </record>
+
+        <record id="cgs_enrollment_gems_lite" model="cgs.enrollment.service">
+            <field name="name">Gems Lite</field>
+        </record>
+    </data>
+</odoo>

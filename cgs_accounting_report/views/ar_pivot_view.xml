@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_account_move_inherit_search" model="ir.ui.view">
+        <field name="name">account.move.inherit.search</field>
+        <field name="model">account.move</field>
+        <field name="priority">999</field>
+        <field name="arch" type="xml">
+            <search string="Search Account Moves Due">
+                <field name="partner_id" string="Customer"/>
+                <field name="invoice_user_id" string="Account manager"/>
+                <field name="invoice_date_due" string="Due Date"/>
+                <field name="name" string="Invoice"
+                       filter_domain="[
+                                '|', '|' , '|', '|',
+                                ('name', 'ilike', self), ('invoice_origin', 'ilike', self),
+                                ('ref', 'ilike', self), ('payment_reference', 'ilike', self),
+                                ('partner_id', 'child_of', self)]"/>
+                <field name="invoice_user_id" string="Account manag" domain="[('share', '=', False)]"/>
+                <field name="date" string="Period"/>
+                <filter domain="[('invoice_user_id', '=', uid)]" name="myinvoices" help="My Invoices"/>
+                <separator/>
+                <filter name="ar_0_30_days" string="0-30 Days"
+                        domain="[('invoice_date_due','&gt;=',(datetime.date.today()-datetime.timedelta(days=30)).strftime('%%Y-%%m-%%d 00:00:00'))]"/>
+                <filter name="ar_31_60_days" string="31-60 Days"
+                        domain="[('invoice_date_due','&gt;=',(datetime.date.today()-datetime.timedelta(days=60)).strftime('%%Y-%%m-%%d 00:00:00')), ('invoice_date_due','&lt;=',(datetime.date.today()-datetime.timedelta(days=31)).strftime('%%Y-%%m-%%d 00:00:00'))]"/>
+                <filter name="ar_61_90_days" string="61-90 Days"
+                        domain="[('invoice_date_due','&gt;=',(datetime.date.today()-datetime.timedelta(days=90)).strftime('%%Y-%%m-%%d 00:00:00')), ('invoice_date_due','&lt;=',(datetime.date.today()-datetime.timedelta(days=61)).strftime('%%Y-%%m-%%d 00:00:00'))]"/>
+                <filter name="ar_91_180_days" string="91-180 Days"
+                        domain="[('invoice_date_due','&gt;=',(datetime.date.today()-datetime.timedelta(days=180)).strftime('%%Y-%%m-%%d 00:00:00')), ('invoice_date_due','&lt;=',(datetime.date.today()-datetime.timedelta(days=91)).strftime('%%Y-%%m-%%d 00:00:00'))]"/>
+                <filter name="ar_181_365_days" string="181-365 Days"
+                        domain="[('invoice_date_due','&gt;=',(datetime.date.today()-datetime.timedelta(days=365)).strftime('%%Y-%%m-%%d 00:00:00')), ('invoice_date_due','&lt;=',(datetime.date.today()-datetime.timedelta(days=181)).strftime('%%Y-%%m-%%d 00:00:00'))]"/>
+                <filter name="ar_365_plus_days" string="365+ Days"
+                        domain="[('invoice_date_due','&lt;=',(datetime.date.today()-datetime.timedelta(days=366)).strftime('%%Y-%%m-%%d 00:00:00'))]"/>
+                <separator/>
+                <filter name="invoice_date" string="Invoice Date" date="invoice_date"/>
+                <filter name="date"
+                        invisible="context.get('default_move_type') in ('out_invoice', 'out_refund', 'out_receipt')"
+                        string="Accounting Date" date="date"/>
+                <filter name="due_date" string="Due Date" date="invoice_date_due"/>
+                <separator/>
+                <group expand="0" string="Group By">
+                    <filter string="Account manager" name="salesperson" context="{'group_by':'invoice_user_id'}"/>
+                    <filter string="Partner" name="groupy_by_partner" domain="[]" context="{'group_by': 'partner_id'}"/>
+                    <filter string="Journal" name="groupy_by_journal" domain="[]" context="{'group_by': 'journal_id'}"/>
+                    <separator/>
+                    <filter string="Invoice Date" name="invoicedate" context="{'group_by': 'invoice_date'}"/>
+                    <filter string="Due Date" name="duedate" context="{'group_by': 'invoice_date_due'}"/>
+                    <filter string="Date" name="group_by_date" context="{'group_by': 'date'}"/>
+                    <filter string="Company" name="group_by_company" context="{'group_by': 'company_id'}"
+                            groups="base.group_multi_company"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+
+    <record id="view_account_move_pivot" model="ir.ui.view">
+        <field name="name">account.move.pivot</field>
+        <field name="model">account.move</field>
+        <field name="arch" type="xml">
+            <pivot string="Accounts receivable">
+                <field name="invoice_date_due"/>
+                <field name="invoice_user_id" type="row"/>
+                <field name="partner_id" type="row"/>
+                <field name="amount_residual" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="action_account_receivable_pivot" model="ir.actions.act_window">
+        <field name="name">Over Due Receivables</field>
+        <field name="res_model">account.move</field>
+        <field name="view_mode">pivot</field>
+        <field name="view_id" ref="cgs_accounting_report.view_account_move_pivot"/>
+        <field name="search_view_id" ref="cgs_accounting_report.view_account_move_inherit_search"/>
+        <field name="context">{}</field>
+        <field name="domain">[('move_type', '=', 'out_invoice'), ('state', '=', 'posted'),
+            ('payment_state', 'in', ['not_paid', 'partial']), ('invoice_date_due', '&lt;', context_today())]
+        </field>
+    </record>
+
+    <menuitem id="menu_account_receivable_pivot" name="Over Due Receivables"
+              parent="account.menu_finance_reports"
+              action="action_account_receivable_pivot"
+              sequence="205"/>
+</odoo>

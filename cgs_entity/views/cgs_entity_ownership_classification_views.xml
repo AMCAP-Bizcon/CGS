@@ -1,0 +1,63 @@
+<?xml version="1.0"?>
+<odoo>
+    <record id="cgs_entity_ownership_classification_view_form" model="ir.ui.view">
+        <field name="name">cgs.entity.ownership.classification.form</field>
+        <field name="model">cgs.entity.ownership.classification</field>
+        <field name="arch" type="xml">
+            <form string="Ownership Classes" duplicate="false">
+                <sheet>
+                    <group>
+                        <field name="hide_ownership_par_value" invisible="1"/>
+<!--                        <field name="entity_id" invisible="1"/>-->
+                        <field name="ownership_authorized_units_shares_required" invisible="1"/>
+                        <field name="name"/>
+                        <field name="series"/>
+                        <field name="par_value"  attrs="{'invisible':[('hide_ownership_par_value', '=', True )]}"/>
+                        <field name="units_shares_authorized" attrs="{'required': [('ownership_authorized_units_shares_required', '=', True)]}"/>
+                        <field name="units_shares_issued"/>
+                        <field name="units_shares_outstanding"/>
+                    </group>
+                    <notebook>
+                        <page string="Ownership">
+                            <field name="ownership_ids" context="{'default_classification_id': active_id}">
+                                <tree>
+                                    <field name="status"/>
+                                    <field name="owner_id" string="Name"/>
+                                    <field name="units_shares_issued"/>
+                                    <field name="percentage"/>
+                                    <field name="owner_type" optional="hide"/>
+                                    <field name="date_issued" optional="hide"/>
+                                    <field name="date_canceled" optional="hide"/>
+                                    <field name="nationality" optional="hide"/>
+                                    <field name="tax_id" optional="hide"/>
+                                    <field name="notes" optional="hide"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="cgs_entity_ownership_classification_view_form_min" model="ir.ui.view">
+        <field name="name">cgs.entity.ownership.classification.form.min</field>
+        <field name="model">cgs.entity.ownership.classification</field>
+        <field name="arch" type="xml">
+            <form string="Ownership Classes" duplicate="false">
+                <sheet>
+                    <group>
+                        <field name="hide_ownership_par_value" invisible="1"/>
+                        <field name="entity_id" invisible="1"/>
+                        <field name="ownership_authorized_units_shares_required" invisible="1"/>
+                        <field name="name"/>
+                        <field name="series"/>
+                        <field name="par_value"  attrs="{'invisible':[('hide_ownership_par_value', '=', True )]}"/>
+                        <field name="units_shares_authorized" attrs="{'required': [('ownership_authorized_units_shares_required', '=', True)]}"/>
+                        <field name="units_shares_issued"/>
+                        <field name="units_shares_outstanding"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

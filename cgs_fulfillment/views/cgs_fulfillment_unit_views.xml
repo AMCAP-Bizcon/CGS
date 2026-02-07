@@ -1,0 +1,521 @@
+<odoo>
+    <data>
+        <record id="cgs_fulfillment_unit_form" model="ir.ui.view">
+            <field name="name">cgs.fulfillment.unit.form</field>
+            <field name="model">cgs.fulfillment.unit</field>
+            <field name="arch" type="xml">
+                <form create="false">
+                    <header>
+                        <field name="show_resubmit" invisible="1"/>
+                        <field name="show_vendor_kit_send" invisible="1"/>
+                        <field name="is_exception_required" invisible="True"/>
+                        <field name="show_state_link" invisible="True"/>
+                        <button name="action_exception_send" class="btn-secondary" type="object"
+                                string="Send Exception Email"
+                                attrs="{'invisible':[('is_exception_required', '=', False )]}"/>
+                        <button name="action_vendor_kit_send" class="btn-secondary" type="object"
+                                string="Send Kit to Vendor"
+                                attrs="{'invisible':[('show_vendor_kit_send', '=', False )]}"/>
+                        <button name="action_resubmit" class="btn-secondary" type="object"
+                                string="Re-Submit"
+                                attrs="{'invisible':[('show_resubmit', '=', False )]}"/>
+                        <button name="action_open_custom_webhook" class="btn-secondary" type="object"
+                                string="Send Webhook" groups="cgs_fulfillment.group_fulfillment_admin"/>
+                        <button name="action_open_visit_state_link_wizard" class="btn-secondary" type="object"
+                                string="State Links" attrs="{'invisible':[('show_state_link', '=', False )]}"/>
+                        <field name="status" widget="statusbar" options="{'clickable': '1'}"/>
+
+                    </header>
+                    <sheet>
+                        <h1>
+                            <field name="name" readonly="True"/>
+                            <widget name="web_ribbon" title="Waiting For Vendor" bg_color="bg-primary" attrs="{'invisible': [('is_ribbon', '=', False)]}"/>
+                        </h1>
+                        <group col="3" class="fulfillment_screen">
+
+                            <!-- All invisible fields -->
+                            <field name="is_ar_filing" invisible="1"/>
+                            <field name="is_ribbon" invisible="1"/>
+                            <field name="parent_id" invisible="1"/>
+                            <field name="currency_id" invisible="True"/>
+                            <field name="is_admin" invisible="1"/>
+                            <field name="is_coa" invisible="1"/>
+                            <field name="is_cogs" invisible="1"/>
+                            <field name="show_tat" invisible="1"/>
+                            <field name="show_liability_of_members" invisible="1"/>
+                            <field name="show_custom_liability_of_members" invisible="1"/>
+                            <field name="is_subscription" invisible="True"/>
+                            <field name="is_qualification" invisible="True"/>
+                            <field name="is_agent_service" invisible="True"/>
+                            <field name="is_ein" invisible="True"/>
+                            <field name="is_due_date_required" invisible="True"/>
+                            <field name="is_evidence_required" invisible="True"/>
+                            <field name="is_document_number_set" invisible="True"/>
+                            <field name="is_filing_date_set" invisible="True"/>
+                            <field name="ein_required" invisible="True"/>
+                            <field name="is_fd_readonly" invisible="True"/>
+                            <field name="foreign_unit_id" invisible="True"/>
+                            <field name="validate_management_structure" invisible="True"/>
+                            <field name="filer_needed" invisible="True"/>
+
+                            <!-- Column 1 -->
+                            <group>
+                                <label for="ro_fulfillment_ordered_by_id"/>
+                                <div class="o_row">
+                                    <field name="ro_fulfillment_ordered_by_id" class="copy_field"
+                                       context="{'form_view_ref': 'cgs_account.cgs_account_view_contact_form'}"/>
+                                    <a onclick="copyToClipboard('ro_fulfillment_ordered_by_id')" attrs="{'invisible': [('ro_fulfillment_ordered_by_id', 'in', [False, ''])]}" href="#" title="Copy to Clipboard">
+                                        <i class="fa fa-clipboard"/>
+                                    </a>
+                                </div>
+                                <label for="account_id"/>
+                                <div class="o_row">
+                                    <field name="account_id" class="copy_field"
+                                       context="{'form_view_ref': 'cgs_account.cgs_account_view_form'}"/>
+                                    <a onclick="copyToClipboard('account_id')" attrs="{'invisible': [('account_id', 'in', [False, ''])]}" href="#" title="Copy to Clipboard">
+                                        <i class="fa fa-clipboard"/>
+                                    </a>
+                                </div>
+                                <field name="parent_account"/>
+                                <field name="email_address"/>
+                                <field name="account_manager_id" options="{'no_create': True, 'no_open': True}"/>
+                                <separator colspan="2" class="o_horizontal_separator"/>
+                                <label for="order_id"/>
+                                <div class="o_row">
+                                    <field name="order_id" class="copy_field"/>
+                                    <a onclick="copyToClipboard('order_id')" attrs="{'invisible': [('order_id', 'in', [False, ''])]}" href="#" title="Copy to Clipboard">
+                                        <i class="fa fa-clipboard"/>
+                                    </a>
+                                </div>
+                                <label for="item_number"/>
+                                <div class="o_row">
+                                    <field name="item_number" class="copy_field"/>
+                                    <a onclick="copyToClipboard('item_number')" attrs="{'invisible': [('item_number', 'in', [False, ''])]}" href="#" title="Copy to Clipboard">
+                                        <i class="fa fa-clipboard"/>
+                                    </a>
+                                </div>
+                                <field name="filing_speed_id" options="{'no_create': True, 'no_open': True}"  attrs="{'invisible': [('is_ar_filing', '=', True)]}"/>
+                                <field name="quantity"/>
+                                <field name="method_of_filing"/>
+                                <field name="carrier_service" />
+                                <field name="tracking_number"/>
+                                <separator colspan="2" class="o_horizontal_separator"/>
+
+                                <label for="entity_id"/>
+                                <div class="o_row">
+                                    <field name="entity_id" class="copy_field"/>
+                                    <a onclick="copyToClipboard('entity_id')" attrs="{'invisible': [('entity_id', 'in', [False, ''])]}" href="#" title="Copy to Clipboard">
+                                        <i class="fa fa-clipboard"/>
+                                    </a>
+                                </div>
+                                <field name="entity_previous_name" />
+                                <field name="entity_unit_id" groups="base.group_system"/>
+                                <field name="unit_forced_name"
+                                       attrs="{'invisible': ['|', '|', ('entity_unit_id', '=', False), ('filing_type', '!=', 'foreign'),
+                                                             ('is_qualification', '=', False)]}"/>
+                                <field name="entity_type"/>
+                                <field name="filing_type"
+                                       attrs="{'readonly': [('is_subscription', '=', True)],
+                                                'required': ['|', ('status', '=', 'ready_for_delivery'), ('status', '=', 'complete')]}"/>
+                                <field name="domestic_jurisdiction_link" invisible="1"/>
+                                <label for="domestic_jurisdiction" string="Domestic Jurisdiction"/>
+                                <div class="o_row">
+                                    <field name="domestic_jurisdiction" options="{'no_create': True, 'no_open': True}"/>
+                                    <button name="action_open_domestic_jurisdiction_link" attrs="{'invisible':[('domestic_jurisdiction_link', '=', '' )]}"
+                                            type="object" title="Open Name Search" class="btn-link o_icon_button" icon="fa-external-link"/>
+                                </div>
+                                <field name="jurisdiction_ptav_link" invisible="1"/>
+                                <label for="jurisdiction_ptav_id" string="Jurisdiction"/>
+                                <div class="o_row">
+                                    <field name="jurisdiction_ptav_id" string="Jurisdiction" options="{'no_create': True, 'no_open': True}"/>
+                                    <button name="action_open_jurisdiction_link" attrs="{'invisible':[('jurisdiction_ptav_link', '=', '' )]}"
+                                            type="object" title="Open Name Search" class="btn-link o_icon_button" icon="fa-external-link"/>
+                                </div>
+                                <field name="management_structure"
+                                       attrs="{'required': [('status', 'not in', ['waiting_for_client', 'cancelled']),
+                                                            ('validate_management_structure', '=', True)],
+                                               'invisible': [
+                                                    ('is_coa', '=', True)
+                                               ]
+                                       }"/>
+                                <field name="document_number"
+                                       attrs="{'readonly': [('is_subscription', '=', True),('is_document_number_set','=',True)],
+                                                'required': [ ('no_filing_reason','=', False),'|', ('status', '=', 'ready_for_delivery'), ('status', '=', 'complete'),
+                                                           ('entity_unit_id', '!=', False)],
+                                                'invisible': [('entity_unit_id', '=', False)]}"/>
+                                <field name="filing_date"
+                                       attrs="{'readonly': [('is_fd_readonly', '=', True)],
+                                               'required': [('no_filing_reason','=', False), ('status', 'in', ['ready_for_delivery', 'complete']),
+                                                            '|', '|', ('is_ein', '=', True), ('is_subscription', '=', True), ('filing_type', '=', 'domestic')]}"/>
+                                <field name="qualification_date"
+                                       attrs="{'required': [('filing_type', '=', 'foreign'), ('no_filing_reason','=', False),
+                                                            ('status', 'in', ['ready_for_delivery', 'complete']),
+                                                            ('foreign_unit_id', '!=', False), ('is_cogs', '!=', True)],
+                                                'readonly': [('foreign_unit_id', '=', False)]}"/>
+                                <field name="fein" attrs="{'required': [('ein_required', '=', True)], 'invisible': [('is_coa', '=', True)]}"/>
+                                <field name="fiscal_month_day"/>
+                                <field name="ar_fiscal_year_verified" string="AR Fiscal Year reviewed"  attrs="{'invisible': [('is_ar_filing', '=', False)]}"/>
+
+                            </group>
+
+                            <!-- Column 2 -->
+                            <group class="line_height">
+                                <field name="specialist_id" options="{'no_create': True, 'no_create_edit': True}"/>
+                                <field name="filer_id" options="{'no_create': True, 'no_create_edit': True}"
+                                       attrs="{'invisible': [('filer_needed', '=', False)],
+                                               'required': [('filer_needed', '=', True), ('status', '=', 'complete')]}"/>
+                                <field name="fincen_id" attrs="{'invisible': [('filer_needed', '=', False)]}"/>
+                                <field name="supported_vendor_ids" invisible="True"/>
+                                <field name="vendor" options="{'no_create': True}" context="{'form_view_ref': 'cgs_account.cgs_account_view_form', 'default_cgs_type': 'vendor','default_size' : 'service_provider'}"/>
+                                <field name="vendor_emailed"/>
+                                <field name="company_id" invisible="True"/>
+                                <field name="create_date"/>
+                                <field name="parent_write_date"/>
+                                <field name="tat" attrs="{'invisible':[('is_ar_filing', '=', True )]}"/>
+                                <field name="date_expected"  attrs="{'invisible': [('is_ar_filing', '=', True)]}"/>
+                                <field name="coa_filing_date"
+                                       attrs="{'invisible':[('is_coa', '=', False )], 'required': ['&amp;', '|', ('status', '=', 'ready_for_delivery'), ('status', '=', 'complete'), ('is_coa','=',True)]}"/>
+                                <!-- In previous revisions, due date was conditionally required for AR products.  -->
+                                <!-- Per https://corpcreations.atlassian.net/browse/AGRF-4542 this field is not required at this point -->
+                                <field name="due_date"
+                                       attrs="{'invisible': [('is_due_date_required', '=', False)], 'required': False}"/>
+                                <separator colspan="2" class="o_horizontal_separator" attrs="{'invisible': [('is_ar_filing', '=', False)]}"/>
+                                <field name="ar_state_requirements" attrs="{'invisible': [('is_ar_filing', '=', False)]}"/>
+                                <field name="ar_state_req_notes" attrs="{'invisible': [('is_ar_filing', '=', False)]}"/>
+                                <separator colspan="2" class="o_horizontal_separator"/>
+                                <field name="exception_reason_id" attrs="{'readonly':[('status', '!=', 'waiting_for_client')], 'required': [('status', '=', 'waiting_for_client')]}"
+                                       widget="selection" options="{'no_create': True}"/>
+                                <field name="exception_description" attrs="{'readonly':[('status', '!=', 'waiting_for_client')]}"/>
+                                <separator colspan="2" class="o_horizontal_separator"/>
+
+                                 <div class="o_td_label">
+                                    <div class="internal-use-font-label">
+                                        <span class="internal-use-font">Internal Use</span>
+                                        <label for="action_required_reason_id" string="Action Required Reason"/>
+                                    </div>
+                                </div>
+                                <div class="o_row action_required_reason_box_css">
+                                    <field name="is_see_note" invisible="1" />
+                                    <field name="action_required_reason_id" attrs="{'readonly':[('status', '!=', 'action_required')]}" options="{'no_open': True}"/>
+                                    <button name="action_open_note_wizard" attrs="{'invisible':[('is_see_note', '=', False )]}" type="object" title="Open Note" class="btn-link o_icon_button oe_edit_only" icon="fa-external-link"/>
+                                    <button title="See Notes" attrs="{'invisible':[('is_see_note', '=', False )]}" class="btn-link o_icon_button oe_read_only btn-scroll-to-notes" icon="fa-external-link"/>
+                                </div>
+                                <separator colspan="2" class="o_horizontal_separator"/>
+
+                                <field name="automation_status"/>
+                                <field name="automation_exception_message"/>
+                                <field name="automation_exception_code"/>
+                                <field name="automation_exception_code_text"/>
+                                <separator colspan="2" class="o_horizontal_separator"/>
+
+                                <field name="liability_of_members" widget="radio"
+                                       attrs="{'invisible': [('show_liability_of_members', '=', False)]}"/>
+                                <field name="custom_liability_of_members" widget="textarea"
+                                       attrs="{'invisible': [('show_custom_liability_of_members', '=', False)]}"/>
+
+                            </group>
+
+                            <!-- Column 3 -->
+                            <group>
+                                <field name="payment_status" string="AR Filing Payment Status" attrs="{'invisible': [('is_ar_filing', '=', False)]}"/>
+                                <label for="implied_ar_pre_payment_required" string="AR Prepayment Required" attrs="{'invisible': [('is_ar_filing', '=', False)]}" />
+                                <div class="o_row" attrs="{'invisible': [('is_ar_filing', '=', False)]}">
+                                    <field name="implied_ar_pre_payment_required" attrs="{'invisible': [('is_ar_filing', '=', False)]}" options="{'no_open': True}"/>
+                                    <div attrs="{'invisible': [('ar_pre_payment_required_id', '!=', %(cgs.generic_inherit)d)]}">(<field name="ar_pre_payment_required_id" options='{"no_open": True}'/>)</div>
+                                </div>
+                                <separator colspan="2" class="o_horizontal_separator" attrs="{'invisible': [('is_ar_filing', '=', False)]}"/>
+                                <field name="date_sent_to_client" attrs="{'invisible': [('is_ar_filing', '=', False)]}"/>
+                                <field name="date_sent_to_state" attrs="{'invisible': [('is_ar_filing', '=', False)]}"/>
+                                <field name="date_filed" attrs="{'invisible': [('is_ar_filing', '=', False)]}"/>
+                                <field name="ra_name" />
+                                <field name="ra_address"  />
+                                <field name="agent_status" attrs="{'invisible': [('is_agent_service', '=', False)]}"/>
+                                <field name="ra_status" attrs="{'invisible': [('is_agent_service', '=', True)]}"/>
+                                <field name="ar_status" attrs="{'invisible': [('is_agent_service', '=', True)]}"/>
+                                <separator colspan="2" class="o_horizontal_separator" attrs="{'invisible': [('is_ar_filing', '=', False)]}"/>
+                                <field name="ar_custom_fee_one" attrs="{'invisible': [('is_ar_filing', '=', False)]}"/>
+                                <field name="ar_custom_fee_one_notes" attrs="{'invisible': [('is_ar_filing', '=', False)]}"/>
+                                <separator colspan="2" class="o_horizontal_separator" attrs="{'invisible': [('is_ar_filing', '=', False)]}"/>
+                                <field name="ar_filing_state_fee" attrs="{'invisible': [('is_ar_filing', '=', False)]}"/>
+                                <field name="ar_filing_state_fee_notes" attrs="{'invisible': [('is_ar_filing', '=', False)]}"/>
+                                <field name="ar_filing_state_tax_fee" attrs="{'invisible': [('is_ar_filing', '=', False)]}"/>
+                                <field name="ar_filing_state_convenience_fee" attrs="{'invisible': [('is_ar_filing', '=', False)]}"/>
+                                <field name="ar_filing_status_reviewed" string="AR filing reviewed"  attrs="{'invisible': [('is_ar_filing', '=', False)]}"/>
+                                <separator colspan="2" class="o_horizontal_separator" attrs="{'invisible': [('is_ar_filing', '=', False)]}"/>
+                                <field name="ar_filing_state_penalty" attrs="{'invisible': [('is_ar_filing', '=', False)]}"/>
+                                <field name="subscription_start_date"
+                                       attrs="{'invisible': [('is_subscription', '=', False)], 'required': [('is_subscription', '=', True),
+                                                '|', ('status', '=', 'ready_for_delivery'), ('status', '=', 'complete')]}"/>
+                                <field name="subscription_end_date"
+                                       attrs="{'invisible': [('is_subscription', '=', False)], 'required': [('is_subscription', '=', True),
+                                                '|', ('status', '=', 'ready_for_delivery'), ('status', '=', 'complete')]}"/>
+                                <separator colspan="2" class="o_horizontal_separator"/>
+                                <field name="confirmation_number"/>
+                                <field name="can_edit_base_cost" invisible="1"/>
+                                <field name="base_cost_changed" invisible="1"/>
+                                <field name="base_cost" attrs="{'readonly': [('can_edit_base_cost', '=', False)]}"/>
+                                <field name="base_cost_update_reason"
+                                    attrs="{
+                                        'readonly': [('can_edit_base_cost', '=', False)],
+                                        'required': [('base_cost_changed', '=', True)]
+                                    }"/>
+                                <field name="expedited_cost" attrs="{'invisible': [('is_ar_filing', '=', True)]}"/>
+                                <field name="state_cost"/>
+                                <separator colspan="2" class="o_horizontal_separator"/>
+
+                                <field name="business_activity" attrs="{'invisible': [('is_coa', '=', True)]}"/>
+                                <field name="business_purpose_specific" attrs="{'invisible': [('is_coa', '=', True)]}"/>
+                                <field name="business_license_required"  attrs="{'invisible': ['|', ('is_ar_filing', '=', True), ('is_coa', '=', True)]}"/>
+                                <separator colspan="2" class="o_horizontal_separator" attrs="{'invisible': [('is_coa', '=', True)]}"/>
+
+                                <field name="no_filing_reason"/>
+                                <field name="no_evidence_reason"
+                                       attrs="{'required': [('is_evidence_required', '=', True)]}"/>
+                                <separator colspan="2" class="o_horizontal_separator"/>
+
+                                <field name="pa_address_is_unit" invisible="1"/>
+                                <field name="pa_address" string="Entity Principal Address"  attrs="{'invisible': [('pa_address_is_unit', '=', True)]}"/>
+                                <field name="pa_address" string="Unit Principal Address"  attrs="{'invisible': [('pa_address_is_unit', '=', False)]}"/>
+
+                                <field name="ma_address_is_unit" invisible="1"/>
+                                <field name="ma_address" string="Entity Mailing Address"  attrs="{'invisible': [('ma_address_is_unit', '=', True)]}"/>
+                                <field name="ma_address" string="Unit Mailing Address"  attrs="{'invisible': [('ma_address_is_unit', '=', False)]}"/>
+                            </group>
+
+                        </group>
+
+                        <notebook>
+                            <page string="Evidence">
+                                <field name="entity_unit_jurisdiction_id" invisible="1"/>
+                                <field name="evidence_ids"
+                                       context="{'default_entity_id': entity_id, 'default_jurisdiction_id': entity_unit_jurisdiction_id, 'default_fulfillment_workflow_id': active_id}">
+                                    <tree>
+                                        <field name="attachment_ids" widget="many2many_binary" filename="filename"/>
+                                        <field name="visible_type"/>
+                                        <field name="write_date" string="Posted Date"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="Entity Notes">
+                                <field name="notes"/>
+                            </page>
+                            <page string="Order Notes">
+                                <field name="order_message_ids" options="{'no_create': True, 'no_open': True}">
+                                    <tree>
+                                        <field name="date"/>
+                                        <field name="author_id"/>
+                                        <field name="body" string="Note"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="Governance">
+                                <field name="governance_ids" context="{'default_order_id': order_id}"
+                                       options='{"always_reload": True}'>
+                                    <tree>
+                                        <field name="order_id" invisible="1"/>
+                                        <field name="account_id" invisible="1"/>
+                                        <field name="appointment_type"/>
+                                        <field name="title"/>
+                                        <field name="partner_id"
+                                               context="{'form_view_ref': 'cgs_account.cgs_account_view_contact_form', 'show_address': True, 'address_inline': True}"
+                                               options='{"always_reload": True, "highlight_first_line": True}'/>
+                                        <field name="address"/>
+                                    </tree>
+                                </field>
+
+                            </page>
+                            <page string="Ownership" attrs="{'invisible': [('is_ownership_visible', '=', False)]}">
+                                <field name="is_ownership_visible" invisible="1"/>
+                                <div><strong>Ownership Classes</strong><br/></div>
+                                <field name="ownership_classification_ids" options='{"always_reload": True}'
+                                       context="{'default_entity_id': entity_id, 'form_view_ref': 'cgs_entity.cgs_entity_ownership_classification_view_form'}">
+                                    <tree>
+                                        <field name="ownership_authorized_units_shares_required" invisible="1"/>
+                                        <field name="hide_ownership_par_value" invisible="1"/>
+                                        <field name="entity_id" invisible="1"/>
+                                        <field name="name"/>
+                                        <field name="series"/>
+                                        <field name="units_shares_authorized" attrs="{'required': [('ownership_authorized_units_shares_required', '=', True)]}"/>
+                                        <field name="units_shares_issued"/>
+                                        <field name="units_shares_outstanding"/>
+                                        <field name="par_value"
+                                           attrs="{'column_invisible': [('parent.entity_type', '!=', 'Corp' )]}"/>
+
+                                    </tree>
+                                </field>
+                                <div><strong>Ownership Contacts</strong><br/></div>
+                                <field name="ownership_ids" options='{"always_reload": True}'
+                                       context="{'default_entity_id': entity_id, 'form_view_ref': 'cgs_entity.cgs_entity_ownership_view_form_with_class'}">
+                                    <tree>
+                                        <field name="entity_id" invisible="1"/>
+                                        <field name="classification_id"/>
+                                        <field name="series"/>
+                                        <field name="status"/>
+                                        <field name="owner_id" string="Name"/>
+                                        <field name="units_shares_issued"/>
+                                        <field name="percentage"/>
+                                        <field name="owner_type" optional="hide"/>
+                                        <field name="date_issued" optional="hide"/>
+                                        <field name="date_canceled" optional="hide"/>
+                                        <field name="nationality" optional="hide"/>
+                                        <field name="tax_id" optional="hide"/>
+                                        <field name="notes" optional="hide"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="Filing Info">
+                                <group>
+                                    <group>
+                                        <field name="alternative_name"/>
+                                        <field name="effective_date"/>
+                                        <field name="veteran_owned"/>
+                                        <br/>
+                                    </group>
+                                    <group>
+                                        <field name="llc_members"/>
+                                        <field name="naics_code"/>
+                                        <field name="date_sent_to_state"/>
+                                         <field name="date_sent_to_client" attrs="{'invisible': [('is_ar_filing', '=', True)]}"/>
+                                         <field name="date_filed" attrs="{'invisible': [('is_ar_filing', '=', True)]}"/>
+                                        <br/>
+                                    </group>
+                                    <group>
+                                        <field name="cid"/>
+                                        <field name="pin"/>
+                                        <br/>
+                                    </group>
+                                    <group>
+                                        <field name="workersCompensationOption"/>
+                                        <field name="insuranceCompanyName"/>
+                                        <field name="policyNumber"/>
+                                        <field name="dateCoverageBeganDate"/>
+                                        <field name="tax_contact_id"
+                                       context="{'form_view_ref': 'cgs_account.cgs_account_view_contact_form',
+                                        'default_cgs_type': 'contact',
+                                        'filtered_account_ids': [account_id] }"
+                                       options="{'no_quick_create': True}"/>
+                                        <br/>
+                                    </group>
+                                </group>
+                            </page>
+                            <page string="Maryland Info"
+                                  attrs="{'invisible':[('entity_unit_jurisdiction_id', '!=', 41)]}">
+                                <group>
+                                    <group>
+                                        <field name="md_own_personal_property"/>
+                                        <field name="md_local_unit"/>
+                                        <field name="md_gross_sales"/>
+                                        <field name="md_dispose_personal_property"/>
+                                    </group>
+                                </group>
+                            </page>
+                            <page string="EIN" attrs="{'invisible':[('is_ein','=',False)]}">
+                                <group>
+                                    <group>
+                                        <field name="vehicle_55k_Pounds"/>
+                                        <br/>
+                                        <field name="gambling"/>
+                                        <br/>
+                                        <field name="highest_employee_count_next_twelve_months"/>
+                                        <br/>
+                                        <field name="members_married"/>
+                                        <br/>
+                                        <field name="multi_member_llc"/>
+                                        <br/>
+                                        <field name="veteran_owned"/>
+                                        <br/>
+                                        <field name="llc_members"/>
+                                        <br/>
+                                    </group>
+                                    <group>
+                                        <field name="is_w2_expected_in_next_twelve_months"/>
+                                        <br attrs="{'invisible':[('is_w2_expected_in_next_twelve_months','=',False)]}"/>
+                                        <field name="other_employees_count_next_twelve_months"
+                                               attrs="{'invisible':[('is_w2_expected_in_next_twelve_months','=',False)]}"/>
+                                        <br attrs="{'invisible':[('is_w2_expected_in_next_twelve_months','=',False)]}"/>
+                                        <field name="is_employee_tax_liability_1000_dollars"
+                                               attrs="{'invisible':[('is_w2_expected_in_next_twelve_months','=',False)]}"/>
+                                        <br attrs="{'invisible':[('is_w2_expected_in_next_twelve_months','=',False)]}"/>
+                                        <field name="first_wages_date"
+                                               attrs="{'invisible':[('is_w2_expected_in_next_twelve_months','=',False)]}"/>
+                                        <br attrs="{'invisible':[('is_w2_expected_in_next_twelve_months','=',False)]}"/>
+                                        <field name="agriculture_employees_count_next_twelve_months"
+                                               attrs="{'invisible':[('is_w2_expected_in_next_twelve_months','=',False)]}"/>
+                                        <br attrs="{'invisible':[('is_w2_expected_in_next_twelve_months','=',False)]}"/>
+                                        <field name="alcohol_tobacco_firearm"/>
+                                        <br/>
+                                        <field name="file_form720"/>
+                                        <br/>
+                                        <field name="ssn"/>
+                                        <field name="responsible_party"
+                                       context="{'form_view_ref': 'cgs_account.cgs_account_view_contact_form',
+                                        'default_cgs_type': 'contact',
+                                        'filtered_account_ids': [account_id] }"
+                                       options="{'no_quick_create': True}"/>
+                                        <br/>
+                                    </group>
+                                </group>
+                            </page>
+                            <page string="Disbursements">
+                                <field name="disbursement_ids">
+                                    <tree string="Disbursements"
+                                          editable="top" create="1" delete="0" no_open="1">
+                                        <field name="id" readonly="1" invisible="1"/>
+                                        <field name="company_id" readonly="1" invisible="1"/>
+                                        <field name="currency_id" invisible="1"/>
+                                        <field name="payment_method_id"/>
+                                        <field name="check_number"/>
+                                        <field name="date"/>
+                                        <field name="amount"/>
+                                        <field name="payee_id"/>
+                                        <field name="create_date" optional="show"/>
+                                        <field name="write_date" optional="show"/>
+                                        <field name="write_uid" optional="show"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="Exceptions Log">
+                                <field name="fulfillment_exceptions">
+                                    <tree string="Exceptions" default_order="exception_date desc"
+                                          editable="top" create="0" delete="0" no_open="1">
+                                        <field name="id" readonly="1" invisible="1"/>
+                                         <field name="exception_date" string="Date"
+                                               attrs="{'readonly':[('is_editable', '=', False)], 'required':True}" widget='date'/>
+                                        <field name="name" readonly="1" string="Reason"/>
+                                        <field name="description" readonly="1" string="Message"/>
+                                        <field name="is_editable" readonly="1" invisible="1"/>
+                                        <field name="resolved_date"
+                                               attrs="{'readonly':[('is_editable', '=', False)], 'required':False}"  widget='date'/>
+                                        <field name="emailed_date" string="Emailed Date"
+                                               attrs="{'readonly':True, 'required':False}"/>
+                                        <field name="is_resolved" readonly="0" invisible="1"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="Supporting Documents" eval_string="'Supporting Documents (' + str(record.supporting_document_ids.count) + ')'">
+                                <field name="supporting_document_ids"
+                                        context="{'default_fulfillment_workflow_id': parent_id}">
+                                    <tree>
+                                        <field name="entity_id" invisible="1"/>
+                                        <field name="fulfillment_workflow_id" invisible="1"/>
+                                        <field name="write_date" string="Uploaded Date"/>
+                                        <field name="jurisdiction_id" attrs="{'readonly': [('jurisdiction_id','=',True)]}"/>
+                                        <field name="type" required="1"/>
+                                        <field name="file" widget="binary" filename="filename" required="1"/>
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+
+    </data>
+</odoo>

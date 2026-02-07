@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_cgs_order_wizard_qualification" model="ir.ui.view">
+        <field name="name">cgs.order.wizard.qualification.form</field>
+        <field name="model">cgs.order.wizard.qualification</field>
+        <field name="arch" type="xml">
+            <form string="Quote Builder">
+                <header>
+                    <field name="state" widget="statusbar" options="{'clickable': '1'}"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group string="Jurisdictions">
+                            <field name="jurisdiction_attribute_ids" options="{'no_open': True, 'no_create': True}" nolabel="1">
+                                <tree>
+                                    <field name="name" nolabel="1"/>
+                                </tree>
+                            </field>
+                    </group>
+
+                        <group string="Additional Services" class="additional_services_ra_table">
+                            <field name="filing_speed_id"
+                                   options="{'no_open': True, 'no_create': True}"
+                                   attrs="{'required': [('jurisdiction_attribute_ids', '!=', [])]}"/>
+                            <field name="registered_agent_service"/>
+                            <field name="annual_report_service"/>
+                            <field name="good_standing_certificate"/>
+                            <field name="certified_copy"/>
+                        </group>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_previous" string="Previous" type="object"/>
+                    <button name="action_create_quote" string="Create Quote" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

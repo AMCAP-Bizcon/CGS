@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_cgs_audit_assignment" model="ir.ui.view">
+        <field name="name">Audit Assignments</field>
+        <field name="model">cgs.audit.assignment</field>
+        <field name="arch" type="xml">
+            <form string="Update Assignment">
+                <p>
+                    The selected audit tasks will be assigned to the specialist selected below.
+                </p>
+                <group>
+                    <field name="specialist_id"/>
+                    <field name="company_id" invisible="1"/>
+                </group>
+                <footer>
+                    <button name="update_assignments" string="Update" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_view_cgs_audit_assignment" model="ir.actions.act_window">
+        <field name="name">Update Assignment</field>
+        <field name="res_model">cgs.audit.assignment</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="model_cgs_fulfillment_audit"/>
+        <field name="binding_view_types">list</field>
+    </record>
+
+</odoo>

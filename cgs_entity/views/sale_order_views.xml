@@ -1,0 +1,97 @@
+<odoo>
+
+
+    <record id="view_order_form_inherit" model="ir.ui.view">
+        <field name="name">Sale Order Custom</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="/form/header/button[last()]" position="after">
+                <button name="action_details" class="btn-secondary" type="object" string="Entity Information"
+                        attrs="{'invisible': [('state', 'in', ['draft','sent'])]}"/>
+            </xpath>
+            <field name="matter_number" position="before">
+                <br/>
+                <label for="entity_id"/>
+                <div class="o_row">
+                    <field name="entity_id" class="copy_field" options="{'no_create_edit': '1'}"
+                       context="{'default_account_id': ordered_for_id, 'default_status' : 'transient',
+                                                    'default_entity_type' : 'Corp'}"
+                       domain="[('account_id', '=', ordered_for_id)]"
+                       required="1"/>
+                    <a onclick="copyToClipboard('entity_id')" attrs="{'invisible': [('entity_id', 'in', [False, ''])]}" href="#" title="Copy to Clipboard">
+                        <i class="fa fa-clipboard"/>
+                    </a>
+                </div>
+                <field name="entity_status" invisible="1"/>
+                <field name="entity_type"
+                       attrs="{'readonly' : [('entity_status', 'not in', ['transient', 'pending'])]}"
+                       required="1"/>
+                <field name="valid_prod_tmpl_ids" invisible="1"/>
+            </field>
+
+            <xpath expr="/form/sheet/notebook" position="before">
+                <group col="3">
+                    <group>
+                        <field name="ro_entity_name" string="Entity Name"/>
+                        <field name="ro_entity_type"/>
+                        <field name="order_priority" string="Order Priority"/>
+                    </group>
+                    <group>
+                        <field name="ro_ordered_by_id"
+                               context="{'form_view_ref': 'cgs_account.cgs_account_view_contact_form'}"/>
+                        <field name="ro_ordered_for_id"
+                               context="{'form_view_ref': 'cgs_account.cgs_account_view_form'}"/>
+                    </group>
+                    <group>
+                        <field name="ro_order_date"/>
+                        <field name="is_admin" invisible="1" />
+                        <field name="date_expected"/>
+                        <field name="ro_subscription_term"/>
+                    </group>
+                </group>
+
+            </xpath>
+            <field name="auto_convert" position="after">
+                <field name="notice_id" groups="base.group_system"/>
+                <field name="notice_attachment_name" readonly="1"/>
+                <field name="notice_attachment" readonly="1"/>
+            </field>
+        </field>
+    </record>
+    
+    <record id="view_sale_order_tree" model="ir.ui.view">
+        <field name="name">sale.order.tree</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_quotation_tree_with_onboarding"/>
+        <field name="arch" type="xml">
+            <field name="invoice_status" position="after">
+                <field name="billing_method_id" optional="hide"/>
+                <field name="billing_in_arrears_frequency_id" optional="hide"/>
+                <field name="bill_group_id" optional="hide"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="view_sale_order_search" model="ir.ui.view">
+        <field name="name">sale.order.search</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="cgs.view_sales_order_filter_cgs"/>
+        <field name="arch" type="xml">
+            <filter name="unpaid" position="after">
+                <separator/>
+                <field name="billing_method_id"/>
+                <separator/>
+                <field name="bill_group_id"/>
+                <separator/>
+                <field name="billing_in_arrears_frequency_id"/>
+            </filter>
+            <filter name="tag_ids" position="after">
+                <filter name="billing_method_id" domain="[]" context="{'group_by': 'billing_method_id'}"/>
+                <filter name="bill_group_id" domain="[]" context="{'group_by': 'bill_group_id'}"/>
+                <filter name="billing_in_arrears_frequency_id" domain="[]" context="{'group_by': 'billing_in_arrears_frequency_id'}"/>
+            </filter>
+        </field>
+    </record>
+
+</odoo>

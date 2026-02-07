@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_cgs_order_update_due_dates_wizard" model="ir.ui.view">
+        <field name="name">Update Due Dates</field>
+        <field name="model">cgs.order.update.due.dates</field>
+        <field name="arch" type="xml">
+            <form string="Update Due Dates">
+                <group>
+                    <field name="due_date"/>
+                </group>
+                <footer>
+                    <button name="action_update_due_dates" string="Update Due Dates" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_view_cgs_order_update_due_dates_wizard" model="ir.actions.act_window">
+        <field name="name">Update Due Dates</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">cgs.order.update.due.dates</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="sale.model_sale_order"/>
+        <field name="binding_view_types">list</field>
+    </record>
+
+    <record id="view_update_due_dates_popup_message" model="ir.ui.view">
+        <field name="name">Summary</field>
+        <field name="model">cgs.order.update.due.dates.message</field>
+        <field name="arch" type="xml">
+            <form string="Popup Message">
+                <field name="name" readonly="1"/>
+                <footer>
+                    <button string="Close" class="btn-default" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

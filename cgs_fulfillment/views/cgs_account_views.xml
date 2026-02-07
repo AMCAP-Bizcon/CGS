@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<odoo>
+
+    <record id="cgs_account_view_form_inherit" model="ir.ui.view">
+        <field name="name">cgs.account.form.short</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="cgs_account.cgs_account_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='customizations']/group[@name='account_custom_setting_groups']/group[@name='templates_group']" position="inside">
+                <field name="exception_email_template_unit_id" string="Exception Email Template - Unit"
+                       groups="base.group_system" options="{'no_open': True, 'no_create': True}" attrs="{'readonly': [('show_sub_account_fields','=', True)]}"/>
+                <field name="exception_email_template_dba_id" string="Exception Email Template - DBA"
+                       groups="base.group_system" options="{'no_open': True, 'no_create': True}" attrs="{'readonly': [('show_sub_account_fields','=', True)]}" />
+                <field name="exception_email_template_boat_id" string="Exception Email Template - Boat"
+                       groups="base.group_system" options="{'no_open': True, 'no_create': True}" invisible="1"/>
+                <field name="exception_reminder_email_template_unit_id" string="Exception Reminder Email Template - Unit"
+                       groups="base.group_system" options="{'no_open': True, 'no_create': True}" attrs="{'readonly': [('show_sub_account_fields','=', True)]}"/>
+                <field name="exception_reminder_email_template_dba_id" string="Exception Reminder Email Template - DBA"
+                       groups="base.group_system" options="{'no_open': True, 'no_create': True}" attrs="{'readonly': [('show_sub_account_fields','=', True)]}"/>
+                <field name="exception_reminder_email_template_boat_id" string="Exception Reminder Email Template - Boat"
+                           groups="base.group_system" options="{'no_open': True, 'no_create': True}" invisible="1"/>
+                <field name="exception_email_template_ucc_id"
+                       string="Exception Reminder Email Template - UCC"
+                       groups="base.group_system" options="{'no_open': True, 'no_create': True}" attrs="{'readonly': [('show_sub_account_fields','=', True)]}"/>
+            </xpath>
+            <xpath expr="//field[@name='user_id']" position="after">
+                 <field name="ar_filer_id" attrs="{'invisible': [('cgs_type', '!=', 'account')]}"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

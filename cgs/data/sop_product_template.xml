@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="product_template_excess_sops" model="product.template">
+            <field name="name">Excess SOPs</field>
+            <field name="type">service</field>
+        </record>
+    </data>
+</odoo>

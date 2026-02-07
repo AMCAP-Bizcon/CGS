@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_pricelist_rules_duplication_wizard_form" model="ir.ui.view">
+        <field name="name">pricelist.rules.duplication.wizard.form</field>
+        <field name="model">pricelist.rules.duplication.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Duplicate Pricelist Rules">
+
+                <group>
+                    <group>
+                        <field name="source_product_id"
+                               string="From Product"
+                               readonly="1"
+                               required="True" />
+                        <field name="target_product_id"
+                               string="To Product"
+                               options="{'no_create': True, 'no_create_edit': True}"
+                               required="True"
+                               domain="[('id', '!=', source_product_id)]" />
+                        <field name="pricelist_id"
+                               string="Pricelist"
+                               options="{'no_create': True, 'no_create_edit': True}" />
+
+                    </group>
+                </group>
+                <div class="alert alert-info" role="alert">
+                    <strong>Note:</strong> This will copy all pricelist rules from the source product variants to the matching variants in the target product,
+                    but only for the rules that belong to the currently selected Business Unit.
+                </div>
+                <footer>
+                    <button name="action_duplicate_rules" string="Duplicate" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_view_pricelist_rules_duplication_wizard_form" model="ir.actions.act_window">
+        <field name="name">Duplicate Pricelist Rules</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">pricelist.rules.duplication.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="product.model_product_template"/>
+        <field name="binding_view_types">form</field>
+    </record>
+</odoo>

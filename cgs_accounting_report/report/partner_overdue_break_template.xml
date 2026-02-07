@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+Copyright (C) 2015 DevIntelle Consulting Service Pvt.Ltd (<http://www.devintellecs.com>).
+
+For Module Support : devintelle@gmail.com  or Skype : devintelle 
+ -->
+<odoo>
+    <template id="dev_print_overdue_break_template" inherit_id="dev_partner_overdue_report.dev_print_overdue_break_template">
+			  <xpath expr="//table[hasclass('my_table')]/thead/tr/th[4]" position="replace">
+						<th style="width:08%" class="text-right">Amt</th>
+			  </xpath>
+    </template>
+</odoo>

@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_sale_report_tree" model="ir.ui.view">
+            <field name="name">sale.report.tree</field>
+            <field name="model">sale.report</field>
+            <field name="inherit_id" ref="sale.sale_report_view_tree"/>
+            <field name="arch" type="xml">
+                <field name="date" position="before">
+                    <field name="item_number"/>
+                </field>
+                <field name="price_subtotal" position="before">
+                    <field name="service_fee" optional="show" sum="Sum of Service Fee"/>
+                    <field name="base_cost" optional="show" sum="Sum of Base Cost"/>
+                    <field name="expedite_cost" optional="show" sum="Sum of Expedite Cost"/>
+                    <field name="product_uom_qty" optional="show" sum="Sum of Units"/>
+                    <field name="profit" optional="show" sum="Sum of Profit"/>
+                </field>
+                <field name="team_id" position="after">
+                    <field name="account_id" optional="show"/>
+                    <field name="entity_id" optional="show"/>
+                    <field name="product_tmpl_id" optional="show" string="Service"/>
+                    <field name="product_id" optional="hide" string="Service Variant"/>
+                    <field name="actual_jurisdiction_id" optional="show"/>
+                    <field name="actual_jurisdiction_type_id" optional="show"></field>
+                    <field name="actual_sub_jurisdiction_id" optional="show"></field>
+                    <field name="actual_filing_speed_id" optional="show"/>
+                    <field name="fulfillment_status" optional="show"/>
+                </field>
+            </field>
+        </record>
+
+        <record id="view_sale_report_search" model="ir.ui.view">
+            <field name="name">sale.report.search</field>
+            <field name="model">sale.report</field>
+            <field name="inherit_id" ref="sale.view_order_product_search"/>
+            <field name="arch" type="xml">
+                <field name="product_id" position="replace">
+                    <field name="product_tmpl_id" string="Service"/>
+                    <field name="product_id" string="Service Variant"/>
+                    <field name="item_number"/>
+                    <field name="account_id"/>
+                    <field name="entity_id"/>
+                    <field name="fulfillment_status"/>
+                    <field name="actual_jurisdiction_id"/>
+                    <field name="actual_filing_speed_id"/>
+                    <field name="actual_sub_jurisdiction_id"/>
+                    <field name="actual_jurisdiction_type_id"/>
+                    <field name="search_term"/>
+                    <field name="search_reference"/>
+                </field>
+                <filter name="filter_order_date" position="after">
+                    <separator/>
+                    <filter name="subscription_start_date" string="Subscription Start Date" date="subscription_start_date"/>
+                    <filter name="subscription_end_date" string="Subscription End Date" date="subscription_end_date"/>
+                </filter>
+                <filter name="Product" position="replace">
+                    <filter string="Account" name="groupby_account_id" context="{'group_by':'account_id'}"/>
+                    <filter string="Entity" name="groupby_entity_id" context="{'group_by':'entity_id'}"/>
+                    <filter string="Fulfillment Status" name="groupby_fulfillment_status" context="{'group_by':'fulfillment_status'}"/>
+                    <filter string="Service" name="groupby_product_tmpl_id" context="{'group_by':'product_tmpl_id'}"/>
+                    <filter string="Service Variant" name="Product" context="{'group_by':'product_id'}"/>
+                    <filter string="Jurisdiction" name="groupby_jurisdiction_id" context="{'group_by':'actual_jurisdiction_id'}"/>
+                    <filter string="Jurisdiction Type" name="groupby_jurisdiction_type_id" context="{'group_by':'actual_jurisdiction_type_id'}"/>
+                    <filter string="Sub Jurisdiction" name="groupby_sub_jurisdiction_id" context="{'group_by':'actual_sub_jurisdiction_id'}"/>
+                    <filter string="Filing Speed" name="groupby_filing_speed_id" context="{'group_by':'actual_filing_speed_id'}"/>
+                    <filter string="Search Term" name="groupby_search_term_id" context="{'group_by':'search_term_id'}"/>
+                </filter>
+                <filter name="User" position="attributes">
+                    <attribute name="string">Account Manager</attribute>
+                </filter>
+            </field>
+        </record>
+
+        <record id="action_sales_breakdown" model="ir.actions.act_window">
+            <field name="name">Sales Breakdown</field>
+            <field name="res_model">sale.report</field>
+            <field name="view_mode">pivot,tree,form</field>
+            <field name="domain">[('state','not in',('draft', 'cancel', 'sent'))]</field>
+            <field name="context">{
+                'group_by': ['user_id'],
+                'pivot_measures': ['price_total', 'base_cost', 'profit', 'product_uom_qty']}</field>
+            <field name="view_id" ref="sale.view_order_product_pivot"/>
+        </record>
+
+        <menuitem id="daily_collections_menu"
+                 parent="sale.menu_sale_report"
+                 sequence="2"
+                 action="action_sales_breakdown"/>
+    </data>
+</odoo>

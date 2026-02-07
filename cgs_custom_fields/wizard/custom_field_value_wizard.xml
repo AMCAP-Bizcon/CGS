@@ -1,0 +1,44 @@
+<odoo>
+  <record id="view_custom_field_value_wizard_form" model="ir.ui.view">
+    <field name="name">custom.field.value.wizard.form</field>
+    <field name="model">custom.field.value.wizard</field>
+    <field name="arch" type="xml">
+      <form string="Set Custom Fields">
+        <group>
+          <field name="line_ids" nolabel="1">
+            <tree editable="bottom" create="0" delete="0" default_order="field_id asc">
+              <field name="field_id"
+               required="1"
+               options="{'no_create': True, 'no_create_edit': True}"
+               domain="[('partner_id', '=', context.get('partner_id'))]" />
+              <field name="field_type" invisible="1"/>
+              <field name="parent_line_id" invisible="1"/>
+               <field name="value_selection_domain_ids" invisible="1"/>
+              <field name="value_text" widget="char"
+                     attrs="{'invisible': [('field_type', '!=', 'text')]}"/>
+              <field name="value_selection"
+                     domain="[('id', 'in', value_selection_domain_ids)]"
+                     attrs="{'invisible': [('field_type', '!=', 'dropdown')]}"
+                     options="{'no_create': True, 'no_create_edit': True}"
+              />
+              <field name="value_boolean"
+                   string="Checkbox Value"
+                   attrs="{'invisible': [('field_type', '!=', 'checkbox')]}"/>
+            </tree>
+          </field>
+        </group>
+        <footer>
+          <button string="Save" type="object" name="action_save" class="btn-primary"/>
+          <button string="Cancel" special="cancel"/>
+        </footer>
+      </form>
+    </field>
+  </record>
+
+  <record id="action_open_custom_field_wizard" model="ir.actions.act_window">
+    <field name="name">Set Custom Fields</field>
+    <field name="res_model">custom.field.value.wizard</field>
+    <field name="view_mode">form</field>
+    <field name="target">new</field>
+  </record>
+</odoo>

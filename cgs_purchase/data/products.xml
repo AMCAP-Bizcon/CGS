@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+<odoo>
+    <data noupdate="1">
+        <record id="product_vendor_adjustment" model="product.product">
+            <field name="name">Vendor Invoice Adjustment</field>
+        </record>
+    </data>
+</odoo>

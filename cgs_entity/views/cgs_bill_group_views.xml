@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+           <!-- Tree/List View -->
+        <record id="view_bill_group_tree" model="ir.ui.view">
+            <field name="name">cgs.bill.group.tree</field>
+            <field name="model">cgs.bill.group</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="name"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Form View -->
+        <record id="view_bill_group_form" model="ir.ui.view">
+            <field name="name">cgs.bill.group.form</field>
+            <field name="model">cgs.bill.group</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <field name="name"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,19 @@
+<odoo>
+    <data>
+        <record id="email_template_mas_monthly_report" model="mail.template">
+            <field name="name">MAS or Monthly Transactional Report</field>
+            <field name="model_id" ref="cgs_custom_fields.model_cgs_mas_report"/>
+            <field name="subject">{{ ctx['subject'] }}</field>
+            <field name="email_from">{{ user.email }}</field>
+            <field name="email_to">{{ ctx['email_to'] }}</field>
+            <field name="body_html" type="html">
+                <div class="emailBodyWrapper">
+                    <p style="margin: 0px; padding: 0px; font-size: 13px;">
+                        This is the email for the <t t-out="ctx.get('report_name')" /> generated automatically for date range <t t-out="ctx.get('start_date')" /> to <t t-out="ctx.get('end_date')" />
+                    </p>
+                </div>
+            </field>
+            <field name="auto_delete" eval="True"/>
+        </record>
+    </data>
+</odoo>

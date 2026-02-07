@@ -1,0 +1,75 @@
+<odoo noupdate="1">
+    <!-- Condition Fields for SOP Routing Type -->
+    <record id="condition_field_sop_case_type" model="cgs.routing.fields.mapping">
+        <field name="conditions_parameter">case_type_selection</field>
+        <field name="routing_type">sop</field>
+    </record>
+
+    <record id="condition_field_sop_document_type" model="cgs.routing.fields.mapping">
+        <field name="conditions_parameter">document_type_selection</field>
+        <field name="routing_type">sop</field>
+    </record>
+
+    <record id="condition_field_sop_entity" model="cgs.routing.fields.mapping">
+        <field name="conditions_parameter">entity_selection</field>
+        <field name="routing_type">sop</field>
+    </record>
+
+    <record id="condition_field_sop_jurisdiction" model="cgs.routing.fields.mapping">
+        <field name="conditions_parameter">jurisdiction_selection</field>
+        <field name="routing_type">sop</field>
+    </record>
+
+     <record id="condition_field_govdocs_document_type" model="cgs.routing.fields.mapping">
+        <field name="conditions_parameter">document_type_selection</field>
+        <field name="routing_type">gov</field>
+    </record>
+
+    <record id="condition_field_govdocs_entity" model="cgs.routing.fields.mapping">
+        <field name="conditions_parameter">entity_selection</field>
+        <field name="routing_type">gov</field>
+    </record>
+
+    <record id="condition_field_govdocs_jurisdiction" model="cgs.routing.fields.mapping">
+        <field name="conditions_parameter">jurisdiction_selection</field>
+        <field name="routing_type">gov</field>
+    </record>
+
+    <record id="condition_field_invoice_products_parameter" model="cgs.routing.fields.mapping">
+        <field name="conditions_parameter">products_parameter_selection</field>
+        <field name="routing_type">invoicing</field>
+    </record>
+
+     <record id="condition_field_invoice_matter_number_parameter" model="cgs.routing.fields.mapping">
+        <field name="conditions_parameter">matter_number_parameter_selection</field>
+        <field name="routing_type">invoicing</field>
+    </record>
+
+    <record id="condition_field_invoice_orderer_parameter" model="cgs.routing.fields.mapping">
+        <field name="conditions_parameter">orderer_parameter_selection</field>
+        <field name="routing_type">invoicing</field>
+    </record>
+
+     <record id="condition_field_invoice_entity" model="cgs.routing.fields.mapping">
+        <field name="conditions_parameter">entity_selection</field>
+        <field name="routing_type">invoicing</field>
+    </record>
+
+    <record id="condition_field_invoice_jurisdiction" model="cgs.routing.fields.mapping">
+        <field name="conditions_parameter">jurisdiction_selection</field>
+        <field name="routing_type">invoicing</field>
+    </record>
+
+    <record id="condition_field_invoice_custom_parameter" model="cgs.routing.fields.mapping">
+        <field name="conditions_parameter">custom_parameter_selection</field>
+        <field name="routing_type">invoicing</field>
+    </record>
+    <record id="condition_field_invoice_bill_group" model="cgs.routing.fields.mapping">
+        <field name="conditions_parameter">bill_group_selection</field>
+        <field name="routing_type">invoicing</field>
+    </record>
+    <record id="condition_field_invoice_invoice_type" model="cgs.routing.fields.mapping">
+        <field name="conditions_parameter">invoice_type_selection</field>
+        <field name="routing_type">invoicing</field>
+    </record>
+</odoo>

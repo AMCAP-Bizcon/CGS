@@ -1,0 +1,91 @@
+<?xml version="1.0"?>
+<odoo>
+    <record id="purchase.product_product_action" model="ir.actions.act_window">
+        <field name="context">{"search_default_filter_to_purchase": 1, "active_id": False}</field>
+    </record>
+    <record id="custom_product_supplierinfo_tree_view" model="ir.ui.view">
+        <field name="name">custom.product.supplierinfo.tree.view</field>
+        <field name="model">product.supplierinfo</field>
+        <field name="inherit_id" ref="product.product_supplierinfo_tree_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//tree" position="inside">
+                <header>
+                    <button string="Create PriceList" type="action" class="btn btn-primary"
+                            attrs="{'visible': 'always'}" name="%(purchase.product_product_action)d"/>
+                </header>
+            </xpath>
+            <xpath expr="//tree" position="attributes">
+                <attribute name="create">false</attribute>
+            </xpath>
+            <xpath expr="//field[@name='company_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='min_qty']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='price']" position="after">
+                <field name="jurisdiction_id"/>
+                <field name="sub_jurisdiction_id" optional="hide"/>
+                <field name="jurisdiction_type_id" optional="hide"/>
+                <field name="filing_speed_name" optional="show"/>
+                <field name="entity_type_name" optional="show"/>
+            </xpath>
+            <xpath expr="//field[@name='price']" position="attributes">
+                <attribute name="string">Vendor Service Fee</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="custom_product_supplierinfo_form_view" model="ir.ui.view">
+        <field name="name">custom.product.supplierinfo.form.view</field>
+        <field name="model">product.supplierinfo</field>
+        <field name="inherit_id" ref="product.product_supplierinfo_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="attributes">
+                <attribute name="domain">[('cgs_type', '=', 'vendor')]</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="custom_product_supplierinfo_search_view" model="ir.ui.view">
+        <field name="name">custom.product.supplierinfo.search.view</field>
+        <field name="model">product.supplierinfo</field>
+        <field name="inherit_id" ref="product.product_supplierinfo_search_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='product_tmpl_id']" position="after">
+                <field name="jurisdiction_id" domain="[('attribute_id.name', '=', 'Jurisdiction')]"/>
+                <field name="jurisdiction_id" domain="[('attribute_id.name', '=', 'Jurisdiction')]" string="Jurisdiction Including Empty" filter_domain="['|', ('jurisdiction_id', '=', False), ('jurisdiction_id', 'ilike' if self == raw_value else '=', raw_value)]"/>
+                <field name="sub_jurisdiction_id" domain="[('attribute_id.name', '=', 'Sub Jurisdiction')]"/>
+                <field name="sub_jurisdiction_id" domain="[('attribute_id.name', '=', 'Sub Jurisdiction')]" string="Sub Jurisdiction Including Empty" filter_domain="['|', ('sub_jurisdiction_id', '=', False), ('sub_jurisdiction_id', 'ilike' if self == raw_value else '=', raw_value)]"/>
+                <field name="jurisdiction_type_id" domain="[('attribute_id.name', '=', 'Jurisdiction Type')]"/>
+                <field name="jurisdiction_type_id" domain="[('attribute_id.name', '=', 'Jurisdiction Type')]" string="Jurisdiction Type Including Empty" filter_domain="['|', ('jurisdiction_type_id', '=', False), ('jurisdiction_type_id', 'ilike' if self == raw_value else '=', raw_value)]"/>
+                <field name="filing_speed_name"/>
+                <field name="filing_speed_name" string="Filing Speed Including Empty" filter_domain="['|', ('filing_speed_name', '=', ''), ('filing_speed_name', 'ilike', self)]"/>
+                <field name="entity_type_name"/>
+                <field name="entity_type_name" string="Entity Type Including Empty" filter_domain="['|', ('entity_type_name', '=', ''), ('entity_type_name', 'ilike', self)]"/>
+            </xpath>
+            <xpath expr="//filter[@name='archived']" position="after">
+                <separator/>
+                <filter string="Routine" name="routine" domain="[('filing_speed_name', '=', 'Routine')]"/>
+                <filter string="Expedited" name="expedited" domain="[('filing_speed_name', '=', 'Expedited')]"/>
+                <separator/>
+                <filter string="Corp" name="filter_corp_product" domain="[('entity_type_name', '=', 'Corp')]"/>
+                <filter string="LLC" name="filter_llc_product" domain="[('entity_type_name', '=', 'LLC')]"/>
+                <filter string="LP" name="filter_lp_product" domain="[('entity_type_name', '=', 'LP')]"/>
+                <filter string="Nonprofit" name="filter_nonprofit_product" domain="[('entity_type_name', '=', 'Nonprofit')]"/>
+                <separator/>
+            </xpath>
+            <xpath expr="//filter[@name='groupby_product']" position="replace" />
+            <xpath expr="//filter[@name='groupby_vendor']" position="after">
+                <filter string="Product" name="groupby_product" domain="[]" context="{'group_by': 'product_tmpl_id'}"/>
+                <filter name="jurisdiction_id" string="Jurisdiction" domain="[]" context="{'group_by': 'jurisdiction_id'}"/>
+                <filter name="jurisdiction_type_id" string="Jurisdiction Type" domain="[]" context="{'group_by': 'jurisdiction_type_id'}"/>
+                <filter name="filing_speed_name" string="Filing Speed" domain="[]" context="{'group_by': 'filing_speed_name'}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="product.product_supplierinfo_type_action" model="ir.actions.act_window">
+        <field name="context">{'visible_product_tmpl_id': False, 'search_default_groupby_vendor': 1, 'search_default_groupby_product': 1}</field>
+    </record>
+</odoo>

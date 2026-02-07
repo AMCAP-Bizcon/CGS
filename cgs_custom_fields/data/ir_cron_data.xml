@@ -1,0 +1,36 @@
+<odoo noupdate="1">
+    <data>
+        <record id="cgs_send_mas_report" model="ir.cron">
+            <field name="name">Scheduled process to send MAS report</field>
+            <field name="model_id" ref="model_cgs_mas_report"/>
+            <field name="state">code</field>
+            <field name="code">model.send_mas_monthly_files(report_type='mas')</field>
+            <field name="numbercall">-1</field>
+            <field name="doall" eval="False"/>
+            <field name="active" eval="False"/>
+            <field name="priority">1</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">months</field>
+        </record>
+        <record id="cgs_send_monthly_transactional_report" model="ir.cron">
+            <field name="name">Scheduled process to send Monthly Transactional report</field>
+            <field name="model_id" ref="model_cgs_mas_report"/>
+            <field name="state">code</field>
+            <field name="code">model.send_mas_monthly_files(report_type='monthly')</field>
+            <field name="numbercall">-1</field>
+            <field name="doall" eval="False"/>
+            <field name="active" eval="False"/>
+            <field name="priority">1</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">months</field>
+        </record>
+        <record id="cgs_config_mas_recipient_emails" model="ir.config_parameter">
+            <field name="key">cgs.mas_report_receiver_emails</field>
+            <field name="value">bill.schiappa@computershare.com, michael.sanderson@computershare.com, Jocelyn.Camacho@computershare.com</field>
+        </record>
+        <record id="cgs_config_monthly_transactional_recipient_emails" model="ir.config_parameter">
+            <field name="key">cgs.monthly_transactional_report_receiver_emails</field>
+            <field name="value">user-testing@corpcreations.com</field>
+        </record>
+    </data>
+</odoo>

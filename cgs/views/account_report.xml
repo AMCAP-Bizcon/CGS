@@ -1,0 +1,7 @@
+<odoo>
+    <data>
+        <record id="account.action_account_original_vendor_bill" model="ir.actions.report">
+            <field name="binding_model_id" eval="False"></field>
+        </record>
+    </data>
+</odoo>

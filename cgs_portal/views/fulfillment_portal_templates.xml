@@ -1,0 +1,845 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="portal_my_fulfillment_customer_detail" name="Customer Detail" inherit_id="cgs_portal.cgs_partner_portal_sidebar" primary="True">
+        <t t-set="is_partner_portal" t-value="True"/>
+        <t t-call="portal.portal_layout">
+            <xpath expr="//head/scripts" position="after">
+                <script type="text/javascript">
+                    var refreshLoop = setInterval(()=> {
+                        try {
+                            addPageExitValidation(['primary_contact_name', 'primary_contact_email',
+                                'primary_contact_phone', 'primary_contact_street', 'primary_contact_street2',
+                                'primary_contact_city', 'primary_contact_state_id', 'primary_contact_zipcode',
+                                'mailing_address_name', 'mailing_address_email',
+                                'mailing_address_phone', 'mailing_address_street', 'mailing_address_street2',
+                                'mailing_address_city', 'mailing_address_state_id', 'mailing_address_zipcode']);
+                            clearInterval(refreshLoop);
+                        } catch (e) {
+                            console.log('waiting for addPageExitValidation to be defined');
+                        }
+                    }
+                    ,500);
+                </script>
+            </xpath>
+            <t t-set="breadcrumbs_searchbar" t-value="True"/>
+            <t t-call="portal.portal_searchbar">
+                <t t-set="title">Customer Detail</t>
+            </t>
+            <t t-set="additional_title">Customer Detail</t>
+            <form method="post">
+                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div t-if="error_message" class="alert alert-danger" role="alert">
+                            <t t-foreach="error_message" t-as="err"><t t-esc="err"/><br /></t>
+                        </div>
+                    </div>
+                    <!-- Primary Contact -->
+                    <t t-set="primary_contact_data" t-value="partner_sale_order.ordered_for_id.child_ids.filtered(lambda c: 'Primary' in [cn.name for cn in c.category_id])[:1]"/>
+                    <t t-set="mailing_address_data" t-value="partner_sale_order.partner_shipping_id"/>
+                    <div class="col-lg-12">
+                        <h4 class="my-3">Primary Contact</h4>
+                    </div>
+                    <section>
+                        <div class="row pl-3">
+                            <div class="col-lg-6">
+                                <div t-attf-class="form-group #{error.get('primary_contact_name') and 'o_has_error' or ''} col-m-6">
+                                    <label class="col-form-label" for="primary_contact_name">Name</label>
+                                    <input id="primary_contact_name" type="text" name="primary_contact_name" t-attf-class="form-control #{error.get('primary_contact_name') and 'is-invalid' or ''}" t-att-value="primary_contact_name or primary_contact_data.name" />
+                                </div>
+                                <div t-attf-class="form-group #{error.get('primary_contact_email') and 'o_has_error' or ''} col-m-6">
+                                    <label class="col-form-label" for="primary_contact_email">Email</label>
+                                    <input id="primary_contact_email" type="email" name="primary_contact_email" t-attf-class="form-control #{error.get('primary_contact_email') and 'is-invalid' or ''}" t-att-value="primary_contact_email or primary_contact_data.email" />
+                                </div>
+                                <div t-attf-class="form-group #{error.get('primary_contact_phone') and 'o_has_error' or ''} col-m-6">
+                                    <label class="col-form-label" for="primary_contact_phone">Phone</label>
+                                    <input id="primary_contact_phone" type="tel" name="primary_contact_phone" t-attf-class="form-control #{error.get('primary_contact_phone') and 'is-invalid' or ''}" t-att-value="primary_contact_phone or primary_contact_data.phone" />
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div t-attf-class="form-group #{error.get('primary_contact_street') and 'o_has_error' or ''} col-m-6">
+                                    <label class="col-form-label" for="primary_contact_street">Street</label>
+                                    <input id="primary_contact_street" type="text" name="primary_contact_street" t-attf-class="form-control #{error.get('primary_contact_street') and 'is-invalid' or ''}" t-att-value="primary_contact_street or primary_contact_data.street"/>
+                                </div>
+                                <div t-attf-class="form-group #{error.get('primary_contact_street2') and 'o_has_error' or ''} col-m-6">
+                                    <label class="col-form-label" for="primary_contact_street2">Street 2</label>
+                                    <input id="primary_contact_street2" type="text" name="primary_contact_street2" t-attf-class="form-control #{error.get('primary_contact_street2') and 'is-invalid' or ''}" t-att-value="primary_contact_street2 or primary_contact_data.street2"/>
+                                </div>
+                                <div class="row">
+                                    <div t-attf-class="form-group #{error.get('primary_contact_city') and 'o_has_error' or ''} col-sm-5 pr-0">
+                                        <label class="col-form-label" for="primary_contact_city">City</label>
+                                        <input id="primary_contact_city" type="text" name="primary_contact_city" t-attf-class="form-control #{error.get('primary_contact_city') and 'is-invalid' or ''}" t-att-value="primary_contact_city or primary_contact_data.city" />
+                                    </div>
+                                    <div t-attf-class="form-group #{error.get('primary_contact_state_id') and 'o_has_error' or ''} col-sm-4 pr-0">
+                                        <label class="col-form-label label-optional" for="primary_contact_state_id">State</label>
+                                        <select id="primary_contact_state_id" name="primary_contact_state_id" t-attf-class="form-control #{error.get('primary_contact_state_id') and 'is-invalid' or ''}">
+                                            <option value="">State...</option>
+                                            <t t-foreach="states or []" t-as="state">
+                                                <option t-att-value="state.id" t-att-selected="state.id == int(primary_contact_state_id or 0) or state.id == primary_contact_data.state_id.id">
+                                                    <t t-esc="state.name" />
+                                                </option>
+                                            </t>
+                                        </select>
+                                    </div>
+                                    <div t-attf-class="form-group #{error.get('primary_contact_zipcode') and 'o_has_error' or ''} col-sm-3">
+                                        <label class="col-form-label label-optional" for="primary_contact_zipcode">Zip Code</label>
+                                        <input id="primary_contact_zipcode" type="text" name="primary_contact_zipcode" t-attf-class="form-control #{error.get('primary_contact_zipcode') and 'is-invalid' or ''}" t-att-value="primary_contact_zipcode or primary_contact_data.zip" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    <!-- separator line for section break -->
+                    <div class="col-lg-12 pt-3 pr-0"><hr/></div>
+                    <!-- Mailing Address (Ordered For Account Address) -->
+                    <div class="col-lg-12">
+                        <h4 class="my-3">Mailing Address</h4>
+                    </div>
+                    <section>
+                        <div class="row pl-3">
+                            <div class="col-lg-6">
+                                <div t-attf-class="form-group #{error.get('mailing_address_name') and 'o_has_error' or ''} col-m-6">
+                                    <label class="col-form-label" for="mailing_address_name">Name</label>
+                                    <input id="mailing_address_name" type="text" name="mailing_address_name" t-attf-class="form-control #{error.get('mailing_address_name') and 'is-invalid' or ''}" t-att-value="mailing_address_name or mailing_address_data.name" />
+                                </div>
+                                <div t-attf-class="form-group #{error.get('mailing_address_email') and 'o_has_error' or ''} col-m-6">
+                                    <label class="col-form-label" for="mailing_address_email">Email</label>
+                                    <input id="mailing_address_email" type="email" name="mailing_address_email" t-attf-class="form-control #{error.get('mailing_address_email') and 'is-invalid' or ''}" t-att-value="mailing_address_email or mailing_address_data.email" />
+                                </div>
+                                <div t-attf-class="form-group #{error.get('mailing_address_phone') and 'o_has_error' or ''} col-m-6">
+                                    <label class="col-form-label" for="mailing_address_phone">Phone</label>
+                                    <input id="mailing_address_phone" type="tel" name="mailing_address_phone" t-attf-class="form-control #{error.get('mailing_address_phone') and 'is-invalid' or ''}" t-att-value="mailing_address_phone or mailing_address_data.phone" />
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div t-attf-class="form-group #{error.get('mailing_address_street') and 'o_has_error' or ''} col-m-6">
+                                    <label class="col-form-label" for="mailing_address_street">Street</label>
+                                    <input id="mailing_address_street" type="text" name="mailing_address_street" t-attf-class="form-control #{error.get('mailing_address_street') and 'is-invalid' or ''}" t-att-value="mailing_address_street or mailing_address_data.street"/>
+                                </div>
+                                <div t-attf-class="form-group #{error.get('mailing_address_street2') and 'o_has_error' or ''} col-m-6">
+                                    <label class="col-form-label" for="mailing_address_street2">Street 2</label>
+                                    <input id="mailing_address_street2" type="text" name="mailing_address_street2" t-attf-class="form-control #{error.get('mailing_address_street2') and 'is-invalid' or ''}" t-att-value="mailing_address_street2 or mailing_address_data.street2"/>
+                                </div>
+                                <div class="row">
+                                    <div t-attf-class="form-group #{error.get('mailing_address_city') and 'o_has_error' or ''} col-sm-5 pr-0">
+                                        <label class="col-form-label" for="mailing_address_city">City</label>
+                                        <input id="mailing_address_city" type="text" name="mailing_address_city" t-attf-class="form-control #{error.get('mailing_address_city') and 'is-invalid' or ''}" t-att-value="mailing_address_city or mailing_address_data.city" />
+                                    </div>
+                                    <div t-attf-class="form-group #{error.get('mailing_address_state_id') and 'o_has_error' or ''} col-sm-4 pr-0">
+                                        <label class="col-form-label label-optional" for="mailing_address_state_id">State</label>
+                                        <select id="mailing_address_state_id" name="mailing_address_state_id" t-attf-class="form-control #{error.get('mailing_address_state_id') and 'is-invalid' or ''}">
+                                            <option value="">State...</option>
+                                            <t t-foreach="states or []" t-as="state">
+                                                <option t-att-value="state.id" t-att-selected="state.id == int(mailing_address_state_id or 0) or state.id == mailing_address_data.state_id.id">
+                                                    <t t-esc="state.name" />
+                                                </option>
+                                            </t>
+                                        </select>
+                                    </div>
+                                    <div t-attf-class="form-group #{error.get('mailing_address_zipcode') and 'o_has_error' or ''} col-sm-3">
+                                        <label class="col-form-label label-optional" for="mailing_address_zipcode">Zip Code</label>
+                                        <input id="mailing_address_zipcode" type="text" name="mailing_address_zipcode" t-attf-class="form-control #{error.get('mailing_address_zipcode') and 'is-invalid' or ''}" t-att-value="mailing_address_zipcode or mailing_address_data.zip" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+                <div class="row mt-5 pl-3">
+                    <!-- TODO: fix button left alignment - temporarily removing extra space with pl-0 on div -->
+                    <div class="col-lg-6 pl-0">
+                        <button type="submit" name="action" value="cancel" class="btn btn-secondary float-left mb32" onclick="removePageExitValidation()">
+                            Cancel
+                        </button>
+                    </div>
+                    <div class="col-lg-6">
+                        <!-- TODO: float-left if small and col wraps -->
+                        <button type="submit" name="action" value="save" class="btn btn-primary float-right mb32" onclick="removePageExitValidation()">
+                            Save
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </t>
+    </template>
+
+    <template id="portal_my_fulfillment_entity" name="Entity Detail" inherit_id="cgs_portal.cgs_partner_portal_sidebar"
+              primary="True">
+        <t t-set="is_partner_portal" t-value="True"/>
+        <t t-call="portal.portal_layout">
+            <xpath expr="//head/scripts" position="after">
+                <script type="text/javascript">
+                    var refreshLoop = setInterval(()=> {
+                        try {
+                                addPageExitValidation(['name', 'business_activity', 'business_purpose_specific',
+                                'fiscal_month_day', 'domestic_jurisdiction_id', 'veteran_owned', 'effective_date', 'naics_code',
+                                'tax_contact_name', 'tax_contact_email',
+                                'tax_contact_phone', 'tax_contact_street', 'tax_contact_street2',
+                                'tax_contact_city', 'tax_contact_state_id', 'tax_contact_zipcode',
+                                'primary_contact_name', 'primary_contact_email',
+                                'primary_contact_phone', 'primary_contact_street', 'primary_contact_street2',
+                                'primary_contact_city', 'primary_contact_state_id', 'primary_contact_zipcode',
+                                'mailing_address_name', 'mailing_address_email',
+                                'mailing_address_phone', 'mailing_address_street', 'mailing_address_street2',
+                                'mailing_address_city', 'mailing_address_state_id', 'mailing_address_zipcode']);
+
+                            clearInterval(refreshLoop);
+                        } catch (e) {
+                            console.log('waiting for addPageExitValidation to be defined');
+                        }
+                    }
+                    ,500);
+                </script>
+            </xpath>
+            <t t-set="breadcrumbs_searchbar" t-value="True"/>
+            <t t-call="portal.portal_searchbar">
+                <t t-set="title">Entity Details</t>
+            </t>
+            <t t-set="additional_title">Entity Details</t>
+            <t t-set="entity" t-value="partner_sale_order.entity_id"/>
+            <t t-set="filing_info" t-value="partner_sale_order.filing_info_id"/>
+            <form method="post">
+                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                <div class="row o_portal_details">
+                    <div class="col-lg-12">
+                        <div t-if="error_message" class="alert alert-danger" role="alert">
+                            <t t-foreach="error_message" t-as="err"><t t-esc="err"/><br /></t>
+                        </div>
+                    </div>
+                    <div class="col-lg-12">
+                            <h4 class="my-3">Entity Details</h4>
+                    </div>
+                    <div class="col-lg-6">
+                        <div t-attf-class="form-group #{error.get('name') and 'o_has_error' or ''} col-xl-6">
+                            <label class="col-form-label" for="name">Name</label>
+                            <input id="name" type="text" name="name" t-attf-class="form-control #{error.get('name') and 'is-invalid' or ''}" t-att-value="name or entity.name" />
+                        </div>
+                        <div t-attf-class="form-group #{error.get('business_activity') and 'o_has_error' or ''} col-xl-6">
+                            <label class="col-form-label" for="business_activity">Business Activity</label>
+                            <input id="business_activity" type="text" name="business_activity" t-attf-class="form-control #{error.get('business_activity') and 'is-invalid' or ''}" t-att-value="business_activity or entity.business_activity"/>
+                        </div>
+                        <div t-attf-class="form-group #{error.get('business_purpose_specific') and 'o_has_error' or ''} col-xl-6">
+                            <label class="col-form-label" for="business_purpose_specific">Business Purpose Specific</label>
+                            <input id="business_purpose_specific" type="text" name="business_purpose_specific" t-attf-class="form-control #{error.get('business_purpose_specific') and 'is-invalid' or ''}" t-att-value="business_purpose_specific or entity.business_purpose_specific" />
+                        </div>
+                        <div t-attf-class="form-group #{error.get('veteran_owned') and 'o_has_error' or ''} col-xl-6">
+                            <div class="row">
+                                <div class="col-2">
+                                    <input id="veteran_owned" type="checkbox" name="veteran_owned" t-attf-class="form-control #{error.get('veteran_owned') and 'is-invalid' or ''}" t-att-checked="veteran_owned or filing_info.veteran_owned"/>
+                                </div>
+                                <div class="col-6 pl-0">
+                                    <label class="col-form-label" for="veteran_owned">Veteran Owned</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div t-attf-class="form-group #{error.get('filing_date') and 'o_has_error' or ''} col-xl-6">
+                            <label class="col-form-label" for="filing_date">Filing Date</label>
+                            <input id="filing_date" type="date" name="filing_date" t-att-disabled="'1'" t-attf-class="form-control #{error.get('filing_date') and 'is-invalid' or ''}" t-att-value="filing_date"/>
+                        </div>
+                        <div t-attf-class="form-group #{error.get('fiscal_month_day') and 'o_has_error' or ''} col-xl-6">
+                            <label class="col-form-label" for="fiscal_month_day">Fiscal Year End</label>
+                            <input id="fiscal_month_day" type="text" name="fiscal_month_day" t-attf-class="form-control #{error.get('fiscal_month_day') and 'is-invalid' or ''}" t-att-value="fiscal_month_day or entity.fiscal_month_day"/>
+                        </div>
+                        <div t-attf-class="form-group #{error.get('domestic_jurisdiction_id') and 'o_has_error' or ''} col-xl-6">
+                            <label class="col-form-label" for="domestic_jurisdiction_id">Domestic Jurisdiction</label>
+                            <select id="domestic_jurisdiction_id" name="domestic_jurisdiction_id" t-attf-class="form-control #{error.get('domestic_jurisdiction_id') and 'is-invalid' or ''}">
+                                <option value="">State...</option>
+                                <t t-foreach="states or []" t-as="state">
+                                    <option t-att-value="state.id" t-att-selected="state.id == int(domestic_jurisdiction_id or 0) or state.id == entity.domestic_jurisdiction_id.id">
+                                        <t t-esc="state.name" />
+                                    </option>
+                                </t>
+                            </select>
+                        </div>
+                        <div t-attf-class="form-group #{error.get('entity_type') and 'o_has_error' or ''} col-xl-6">
+                            <label class="col-form-label" for="entity_type">Type</label>
+                            <input type="text" name="entity_type" t-att-disabled="'1'" t-attf-class="form-control #{error.get('entity_type') and 'is-invalid' or ''}" t-att-value="entity_type or entity.entity_type" />
+                        </div>
+                        <div t-attf-class="form-group #{error.get('naics_code') and 'o_has_error' or ''} col-xl-6">
+                            <label class="col-form-label" for="naics_code">NAICS Code</label>
+                            <input id="naics_code" type="text" name="naics_code"
+                                   t-attf-class="form-control #{error.get('naics_code') and 'is-invalid' or ''}"
+                                   t-att-value="naics_code or filing_info.naics_code"/>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- reusing code from Customer Detail for 3 contact addresses, so mapping primary to principal -->
+                <t t-set="tax_contact_data" t-value="partner_sale_order.entity_id.tax_contact_id"/>
+                <t t-set="primary_contact_data" t-value="partner_sale_order.entity_id.principal_address"/>
+                <t t-set="mailing_address_data" t-value="partner_sale_order.entity_id.mailing_address"/>
+                <!-- separator line for section break -->
+                <div class="col-lg-12 pt-3 pr-0"><hr/></div>
+                <!-- Tax Contact -->
+                <div class="col-lg-12">
+                    <h4 class="my-3">Tax Contact Address</h4>
+                </div>
+                <section>
+                    <div class="row pl-3">
+                        <div class="col-lg-6">
+                            <div t-attf-class="form-group #{error.get('tax_contact_name') and 'o_has_error' or ''} col-m-6">
+                                <label class="col-form-label" for="tax_contact_name">Name</label>
+                                <input id="tax_contact_name" type="text" name="tax_contact_name" t-attf-class="form-control #{error.get('tax_contact_name') and 'is-invalid' or ''}" t-att-value="tax_contact_name or tax_contact_data.name" />
+                            </div>
+                            <div t-attf-class="form-group #{error.get('tax_contact_email') and 'o_has_error' or ''} col-m-6">
+                                <label class="col-form-label" for="tax_contact_email">Email</label>
+                                <input id="tax_contact_email" type="email" name="tax_contact_email" t-attf-class="form-control #{error.get('tax_contact_email') and 'is-invalid' or ''}" t-att-value="tax_contact_email or tax_contact_data.email" />
+                            </div>
+                            <div t-attf-class="form-group #{error.get('tax_contact_phone') and 'o_has_error' or ''} col-m-6">
+                                <label class="col-form-label" for="tax_contact_phone">Phone</label>
+                                <input id="tax_contact_phone" type="tel" name="tax_contact_phone" t-attf-class="form-control #{error.get('tax_contact_phone') and 'is-invalid' or ''}" t-att-value="tax_contact_phone or tax_contact_data.phone" />
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div t-attf-class="form-group #{error.get('tax_contact_street') and 'o_has_error' or ''} col-m-6">
+                                <label class="col-form-label" for="tax_contact_street">Street</label>
+                                <input id="tax_contact_street" type="text" name="tax_contact_street" t-attf-class="form-control #{error.get('tax_contact_street') and 'is-invalid' or ''}" t-att-value="tax_contact_street or tax_contact_data.street"/>
+                            </div>
+                            <div t-attf-class="form-group #{error.get('tax_contact_street2') and 'o_has_error' or ''} col-m-6">
+                                <label class="col-form-label" for="tax_contact_street2">Street 2</label>
+                                <input id="tax_contact_street2" type="text" name="tax_contact_street2" t-attf-class="form-control #{error.get('tax_contact_street2') and 'is-invalid' or ''}" t-att-value="tax_contact_street2 or tax_contact_data.street2"/>
+                            </div>
+                            <div class="row">
+                                <div t-attf-class="form-group #{error.get('tax_contact_city') and 'o_has_error' or ''} col-sm-5 pr-0">
+                                    <label class="col-form-label" for="tax_contact_city">City</label>
+                                    <input id="tax_contact_city" type="text" name="tax_contact_city" t-attf-class="form-control #{error.get('tax_contact_city') and 'is-invalid' or ''}" t-att-value="tax_contact_city or tax_contact_data.city" />
+                                </div>
+                                <div t-attf-class="form-group #{error.get('tax_contact_state_id') and 'o_has_error' or ''} col-sm-4 pr-0">
+                                    <label class="col-form-label label-optional" for="tax_contact_state_id">State</label>
+                                    <select id="tax_contact_state_id" name="tax_contact_state_id" t-attf-class="form-control #{error.get('tax_contact_state_id') and 'is-invalid' or ''}">
+                                        <option value="">State...</option>
+                                        <t t-foreach="states or []" t-as="state">
+                                            <option t-att-value="state.id" t-att-selected="state.id == int(tax_contact_state_id or 0) or state.id == tax_contact_data.state_id.id">
+                                                <t t-esc="state.name" />
+                                            </option>
+                                        </t>
+                                    </select>
+                                </div>
+                                <div t-attf-class="form-group #{error.get('tax_contact_zipcode') and 'o_has_error' or ''} col-sm-3">
+                                    <label class="col-form-label label-optional" for="tax_contact_zipcode">Zip Code</label>
+                                    <input id="tax_contact_zipcode" type="text" name="tax_contact_zipcode" t-attf-class="form-control #{error.get('tax_contact_zipcode') and 'is-invalid' or ''}" t-att-value="tax_contact_zipcode or tax_contact_data.zip" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <!-- separator line for section break -->
+                <div class="col-lg-12 pt-3 pr-0"><hr/></div>
+                <!-- Primary Contact -->
+                <div class="col-lg-12">
+                    <h4 class="my-3">Principal Address</h4>
+                </div>
+                <section>
+                    <div class="row pl-3">
+                        <div class="col-lg-6">
+                            <div t-att-hidden="'1'" t-attf-class="form-group #{error.get('primary_contact_name') and 'o_has_error' or ''} col-m-6">
+                                <label class="col-form-label" for="primary_contact_name">Name</label>
+                                <input id="primary_contact_name" t-att-disabled="'1'" type="text" name="primary_contact_name" t-attf-class="form-control #{error.get('primary_contact_name') and 'is-invalid' or ''}" t-att-value="primary_contact_name or primary_contact_data.name" />
+                            </div>
+                            <div t-att-hidden="'1'" t-attf-class="form-group #{error.get('primary_contact_email') and 'o_has_error' or ''} col-m-6">
+                                <label class="col-form-label" for="primary_contact_email">Email</label>
+                                <input id="primary_contact_email" t-att-disabled="'1'" type="email" name="primary_contact_email" t-attf-class="form-control #{error.get('primary_contact_email') and 'is-invalid' or ''}" t-att-value="primary_contact_email or primary_contact_data.email" />
+                            </div>
+                            <div t-attf-class="form-group #{error.get('primary_contact_phone') and 'o_has_error' or ''} col-m-6">
+                                <label class="col-form-label" for="primary_contact_phone">Phone</label>
+                                <input id="primary_contact_phone" type="tel" name="primary_contact_phone" t-attf-class="form-control #{error.get('primary_contact_phone') and 'is-invalid' or ''}" t-att-value="primary_contact_phone or primary_contact_data.phone" />
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div t-attf-class="form-group #{error.get('primary_contact_street') and 'o_has_error' or ''} col-m-6">
+                                <label class="col-form-label" for="primary_contact_street">Street</label>
+                                <input id="primary_contact_street" type="text" name="primary_contact_street" t-attf-class="form-control #{error.get('primary_contact_street') and 'is-invalid' or ''}" t-att-value="primary_contact_street or primary_contact_data.street"/>
+                            </div>
+                            <div t-attf-class="form-group #{error.get('primary_contact_street2') and 'o_has_error' or ''} col-m-6">
+                                <label class="col-form-label" for="primary_contact_street2">Street 2</label>
+                                <input id="primary_contact_street2" type="text" name="primary_contact_street2" t-attf-class="form-control #{error.get('primary_contact_street2') and 'is-invalid' or ''}" t-att-value="primary_contact_street2 or primary_contact_data.street2"/>
+                            </div>
+                            <div class="row">
+                                <div t-attf-class="form-group #{error.get('primary_contact_city') and 'o_has_error' or ''} col-sm-5 pr-0">
+                                    <label class="col-form-label" for="primary_contact_city">City</label>
+                                    <input id="primary_contact_city" type="text" name="primary_contact_city" t-attf-class="form-control #{error.get('primary_contact_city') and 'is-invalid' or ''}" t-att-value="primary_contact_city or primary_contact_data.city" />
+                                </div>
+                                <div t-attf-class="form-group #{error.get('primary_contact_state_id') and 'o_has_error' or ''} col-sm-4 pr-0">
+                                    <label class="col-form-label label-optional" for="primary_contact_state_id">State</label>
+                                    <select id="primary_contact_state_id" name="primary_contact_state_id" t-attf-class="form-control #{error.get('primary_contact_state_id') and 'is-invalid' or ''}">
+                                        <option value="">State...</option>
+                                        <t t-foreach="states or []" t-as="state">
+                                            <option t-att-value="state.id" t-att-selected="state.id == int(primary_contact_state_id or 0) or state.id == primary_contact_data.state_id.id">
+                                                <t t-esc="state.name" />
+                                            </option>
+                                        </t>
+                                    </select>
+                                </div>
+                                <div t-attf-class="form-group #{error.get('primary_contact_zipcode') and 'o_has_error' or ''} col-sm-3">
+                                    <label class="col-form-label label-optional" for="primary_contact_zipcode">Zip Code</label>
+                                    <input id="primary_contact_zipcode" type="text" name="primary_contact_zipcode" t-attf-class="form-control #{error.get('primary_contact_zipcode') and 'is-invalid' or ''}" t-att-value="primary_contact_zipcode or primary_contact_data.zip" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <!-- separator line for section break -->
+                <div class="col-lg-12 pt-3 pr-0"><hr/></div>
+                <!-- Mailing Address (Ordered For Account Address) -->
+                <div class="col-lg-12">
+                    <h4 class="my-3">Mailing Address</h4>
+                </div>
+                <section>
+                    <div class="row pl-3">
+                        <div class="col-lg-6">
+                            <div t-att-hidden="'1'" t-attf-class="form-group #{error.get('mailing_address_name') and 'o_has_error' or ''} col-m-6">
+                                <label class="col-form-label" for="mailing_address_name">Name</label>
+                                <input id="mailing_address_name" t-att-disabled="'1'" type="text" name="mailing_address_name" t-attf-class="form-control #{error.get('mailing_address_name') and 'is-invalid' or ''}" t-att-value="mailing_address_name or mailing_address_data.name" />
+                            </div>
+                            <div t-att-hidden="'1'" t-attf-class="form-group #{error.get('mailing_address_email') and 'o_has_error' or ''} col-m-6">
+                                <label class="col-form-label" for="mailing_address_email">Email</label>
+                                <input id="mailing_address_email" type="email" t-att-disabled="'1'" name="mailing_address_email" t-attf-class="form-control #{error.get('mailing_address_email') and 'is-invalid' or ''}" t-att-value="mailing_address_email or mailing_address_data.email" />
+                            </div>
+                            <div t-attf-class="form-group #{error.get('mailing_address_phone') and 'o_has_error' or ''} col-m-6">
+                                <label class="col-form-label" for="mailing_address_phone">Phone</label>
+                                <input id="mailing_address_phone" type="tel" name="mailing_address_phone" t-attf-class="form-control #{error.get('mailing_address_phone') and 'is-invalid' or ''}" t-att-value="mailing_address_phone or mailing_address_data.phone" />
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div t-attf-class="form-group #{error.get('mailing_address_street') and 'o_has_error' or ''} col-m-6">
+                                <label class="col-form-label" for="mailing_address_street">Street</label>
+                                <input id="mailing_address_street" type="text" name="mailing_address_street" t-attf-class="form-control #{error.get('mailing_address_street') and 'is-invalid' or ''}" t-att-value="mailing_address_street or mailing_address_data.street"/>
+                            </div>
+                            <div t-attf-class="form-group #{error.get('mailing_address_street2') and 'o_has_error' or ''} col-m-6">
+                                <label class="col-form-label" for="mailing_address_street2">Street 2</label>
+                                <input id="mailing_address_street2" type="text" name="mailing_address_street2" t-attf-class="form-control #{error.get('mailing_address_street2') and 'is-invalid' or ''}" t-att-value="mailing_address_street2 or mailing_address_data.street2"/>
+                            </div>
+                            <div class="row">
+                                <div t-attf-class="form-group #{error.get('mailing_address_city') and 'o_has_error' or ''} col-sm-5 pr-0">
+                                    <label class="col-form-label" for="mailing_address_city">City</label>
+                                    <input id="mailing_address_city" type="text" name="mailing_address_city" t-attf-class="form-control #{error.get('mailing_address_city') and 'is-invalid' or ''}" t-att-value="mailing_address_city or mailing_address_data.city" />
+                                </div>
+                                <div t-attf-class="form-group #{error.get('mailing_address_state_id') and 'o_has_error' or ''} col-sm-4 pr-0">
+                                    <label class="col-form-label label-optional" for="mailing_address_state_id">State</label>
+                                    <select id="mailing_address_state_id" name="mailing_address_state_id" t-attf-class="form-control #{error.get('mailing_address_state_id') and 'is-invalid' or ''}">
+                                        <option value="">State...</option>
+                                        <t t-foreach="states or []" t-as="state">
+                                            <option t-att-value="state.id" t-att-selected="state.id == int(mailing_address_state_id or 0) or state.id == mailing_address_data.state_id.id">
+                                                <t t-esc="state.name" />
+                                            </option>
+                                        </t>
+                                    </select>
+                                </div>
+                                <div t-attf-class="form-group #{error.get('mailing_address_zipcode') and 'o_has_error' or ''} col-sm-3">
+                                    <label class="col-form-label label-optional" for="mailing_address_zipcode">Zip Code</label>
+                                    <input id="mailing_address_zipcode" type="text" name="mailing_address_zipcode" t-attf-class="form-control #{error.get('mailing_address_zipcode') and 'is-invalid' or ''}" t-att-value="mailing_address_zipcode or mailing_address_data.zip" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="row mt-5 pl-3">
+                    <div class="col-lg-6">
+                        <button type="submit" name="action" value="cancel" class="btn btn-secondary float-left mb32" onclick="removePageExitValidation()">
+                            Cancel
+                        </button>
+                    </div>
+                    <div class="col-lg-6">
+<!--                        TODO: float-left if small and col wraps -->
+                        <button type="submit" name="action" value="save" class="btn btn-primary float-right mb32" onclick="removePageExitValidation()">
+                            Save
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </t>
+    </template>
+
+    <template id="portal_my_fulfillment_appointee" name="Appointee Detail" inherit_id="cgs_portal.cgs_partner_portal_sidebar" primary="True">
+        <t t-set="is_partner_portal" t-value="True"/>
+        <t t-call="portal.portal_layout">
+            <xpath expr="//head/scripts" position="after">
+                <script type="text/javascript">
+                    var refreshLoop = setInterval(()=> {
+                        try {
+                            addPageExitValidation(['management_structure', 'llc_members']);
+                            clearInterval(refreshLoop);
+                        } catch (e) {
+                            console.log('waiting for addPageExitValidation to be defined');
+                        }
+                    }
+                    ,500);
+                </script>
+            </xpath>
+            <t t-set="breadcrumbs_searchbar" t-value="True"/>
+            <t t-call="portal.portal_searchbar">
+                <t t-set="title">Appointee Details</t>
+            </t>
+            <t t-set="additional_title">Appointee Details</t>
+            <form method="post">
+                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div t-if="error_message" class="alert alert-danger" role="alert">
+                            <t t-foreach="error_message" t-as="err"><t t-esc="err"/><br /></t>
+                        </div>
+                    </div>
+                    <div class="col-lg-12">
+                        <h4 class="my-3">Appointee Details</h4>
+                    </div>
+                    <div class="col-lg-6">
+                        <div t-attf-class="form-group #{error.get('management_structure') and 'o_has_error' or ''} col-xl-6">
+                            <label class="col-form-label" for="management_structure">Management Structure</label>
+                            <select id="management_structure" name="management_structure" t-attf-class="form-control #{error.get('management_structure') and 'is-invalid' or ''}">
+                                <option value="">Management Structure...</option>
+                                <t t-foreach="management_structures or []" t-as="_management_structure">
+                                    <option t-att-value="_management_structure['id']" t-att-selected="_management_structure['id'] == int(management_structure or 0) or _management_structure['id'] == partner_sale_order.entity_id.management_structure">
+                                        <t t-esc="_management_structure['name']" />
+                                    </option>
+                                </t>
+                            </select>
+                        </div>
+                        <div t-attf-class="form-group #{error.get('llc_members') and 'o_has_error' or ''} col-xl-6">
+                            <label class="col-form-label" for="llc_members">Number of LLC Members</label>
+                            <input id="llc_members" type="text" name="llc_members" t-attf-class="form-control #{error.get('llc_members') and 'is-invalid' or ''}" t-att-value="llc_members or partner_sale_order.filing_info_id.llc_members" />
+                        </div>
+                    </div>
+                    <!-- Start of Second Column -->
+                    <div class="col-lg-6">
+                    </div>
+                </div>
+                <div class="row mt-5 pl-3">
+                    <div class="col-lg-6">
+                        <button type="submit" name="action" value="cancel" class="btn btn-secondary float-left mb32" onclick="removePageExitValidation()">
+                            Cancel
+                        </button>
+                    </div>
+                    <div class="col-lg-6">
+                        <!--                        TODO: float-left if small and col wraps -->
+                        <button type="submit" name="action" value="save" class="btn btn-primary float-right mb32" onclick="removePageExitValidation()">
+                            Save
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </t>
+    </template>
+
+    <template id="portal_my_fulfillment_appointee_contact" name="Appointee Contact Info" inherit_id="cgs_portal.cgs_partner_portal_sidebar" primary="True">
+        <t t-set="is_partner_portal" t-value="True"/>
+        <t t-call="portal.portal_layout">
+            <xpath expr="//head/scripts" position="after">
+                <script type="text/javascript">
+                    var refreshLoop = setInterval(()=> {
+                    try {
+                    addPageExitValidation(['appointment_type', 'title', 'primary_contact_name',
+                    'primary_contact_street', 'primary_contact_street2',
+                    'primary_contact_city', 'primary_contact_state_id', 'primary_contact_zipcode']);
+                    clearInterval(refreshLoop);
+                    } catch (e) {
+                    console.log('waiting for addPageExitValidation to be defined');
+                    }
+                    }
+                    ,500);
+                </script>
+            </xpath>
+            <t t-set="breadcrumbs_searchbar" t-value="True"/>
+            <t t-call="portal.portal_searchbar">
+                <t t-set="title">Appointment Detail</t>
+            </t>
+            <t t-set="additional_title">Appointment Detail</t>
+            <form method="post">
+                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div t-if="error_message" class="alert alert-danger" role="alert">
+                            <t t-foreach="error_message" t-as="err"><t t-esc="err"/><br /></t>
+                        </div>
+                    </div>
+                    <div class="col-lg-12">
+                        <h4 class="my-3">Appointment Detail</h4>
+                    </div>
+                    <div class="col-lg-6">
+                        <div t-attf-class="form-group #{error.get('appointment_type') and 'o_has_error' or ''} col-xl-6">
+                            <label class="col-form-label" for="appointment_type">Appointment Type</label>
+                            <select id="appointment_type" name="appointment_type" t-attf-class="form-control #{error.get('appointment_type') and 'is-invalid' or ''}">
+                                <option value="">Appointment Type...</option>
+                                <t t-foreach="appointment_types or []" t-as="_appointment_type">
+                                    <t t-if="appointment_type" t-set="appointment_type_int" t-value="appointment_type if appointment_type else 0"/>
+                                    <option t-att-value="_appointment_type['id']" t-att-selected="_appointment_type['id'] == (appointment_type_int or _appointment_type['id']) == (governance_id.appointment_type if governance_id else 0)">
+                                        <t t-esc="_appointment_type['name']" />
+                                    </option>
+                                </t>
+                            </select>
+                        </div>
+                        <div t-attf-class="form-group #{error.get('title') and 'o_has_error' or ''} col-xl-6">
+                            <label class="col-form-label" for="title">Title</label>
+                            <input id="title" type="text" name="title" t-attf-class="form-control #{error.get('title') and 'is-invalid' or ''}" t-att-value="title or (governance_id.partner_id.function if governance_id else None)" />
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <!-- reusing code from Customer Detail for contact address, so mapping primary to appointee contact -->
+                    <!-- Primary Contact -->
+                    <t t-set="primary_contact_data" t-value="(governance_id.partner_id if governance_id else None)"/>
+                    <!-- separator line for section break -->
+                    <div class="col-lg-12 pt-3 pr-0"><hr/></div>
+                    <div class="col-lg-12">
+                        <h4 class="my-3">Appointee Address</h4>
+                    </div>
+                    <section>
+                        <div class="row pl-3">
+                            <div class="col-lg-6">
+                                <div t-attf-class="form-group #{error.get('primary_contact_name') and 'o_has_error' or ''} col-m-6">
+                                    <label class="col-form-label" for="primary_contact_name">Name</label>
+                                    <input id="primary_contact_name" type="text" name="primary_contact_name" t-attf-class="form-control #{error.get('primary_contact_name') and 'is-invalid' or ''}" t-att-value="primary_contact_name or (primary_contact_data.name if primary_contact_data else None)" />
+                                </div>
+                                <div t-att-hidden="'1'" t-attf-class="form-group #{error.get('primary_contact_email') and 'o_has_error' or ''} col-m-6">
+                                    <label class="col-form-label" for="primary_contact_email">Email</label>
+                                    <input id="primary_contact_email" t-att-disabled="'1'" type="email" name="primary_contact_email" t-attf-class="form-control #{error.get('primary_contact_email') and 'is-invalid' or ''}" t-att-value="primary_contact_email or (primary_contact_data.email if primary_contact_data else None)" />
+                                </div>
+                                <div t-attf-class="form-group #{error.get('primary_contact_phone') and 'o_has_error' or ''} col-m-6">
+                                    <label class="col-form-label" for="primary_contact_phone">Phone</label>
+                                    <input id="primary_contact_phone" type="tel" name="primary_contact_phone" t-attf-class="form-control #{error.get('primary_contact_phone') and 'is-invalid' or ''}" t-att-value="primary_contact_phone or (primary_contact_data.phone if primary_contact_data else None)" />
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div t-attf-class="form-group #{error.get('primary_contact_street') and 'o_has_error' or ''} col-m-6">
+                                    <label class="col-form-label" for="primary_contact_street">Street</label>
+                                    <input id="primary_contact_street" type="text" name="primary_contact_street" t-attf-class="form-control #{error.get('primary_contact_street') and 'is-invalid' or ''}" t-att-value="primary_contact_street or (primary_contact_data.street if primary_contact_data else None)"/>
+                                </div>
+                                <div t-attf-class="form-group #{error.get('primary_contact_street2') and 'o_has_error' or ''} col-m-6">
+                                    <label class="col-form-label" for="primary_contact_street2">Street 2</label>
+                                    <input id="primary_contact_street2" type="text" name="primary_contact_street2" t-attf-class="form-control #{error.get('primary_contact_street2') and 'is-invalid' or ''}" t-att-value="primary_contact_street2 or (primary_contact_data.street2 if primary_contact_data else None)"/>
+                                </div>
+                                <div class="row">
+                                    <div t-attf-class="form-group #{error.get('primary_contact_city') and 'o_has_error' or ''} col-sm-5 pr-0">
+                                        <label class="col-form-label" for="primary_contact_city">City</label>
+                                        <input id="primary_contact_city" type="text" name="primary_contact_city" t-attf-class="form-control #{error.get('primary_contact_city') and 'is-invalid' or ''}" t-att-value="primary_contact_city or (primary_contact_data.city if primary_contact_data else None)" />
+                                    </div>
+                                    <div t-attf-class="form-group #{error.get('primary_contact_state_id') and 'o_has_error' or ''} col-sm-4 pr-0">
+                                        <label class="col-form-label label-optional" for="primary_contact_state_id">State</label>
+                                        <select id="primary_contact_state_id" name="primary_contact_state_id" t-attf-class="form-control #{error.get('primary_contact_state_id') and 'is-invalid' or ''}">
+                                            <option value="">State...</option>
+                                            <t t-foreach="states or []" t-as="state">
+                                                <option t-att-value="state.id" t-att-selected="state.id == int(primary_contact_state_id or 0) or state.id == (primary_contact_data.state_id.id if primary_contact_data else None)">
+                                                    <t t-esc="state.name" />
+                                                </option>
+                                            </t>
+                                        </select>
+                                    </div>
+                                    <div t-attf-class="form-group #{error.get('primary_contact_zipcode') and 'o_has_error' or ''} col-sm-3">
+                                        <label class="col-form-label label-optional" for="primary_contact_zipcode">Zip Code</label>
+                                        <input id="primary_contact_zipcode" type="text" name="primary_contact_zipcode" t-attf-class="form-control #{error.get('primary_contact_zipcode') and 'is-invalid' or ''}" t-att-value="primary_contact_zipcode or (primary_contact_data.zip if primary_contact_data else None)" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+                <div class="row mt-5 pl-3">
+                    <div class="col-lg-6">
+                        <button type="submit" name="action" value="cancel" class="btn btn-secondary float-left mb32" onclick="removePageExitValidation()">
+                            Cancel
+                        </button>
+                    </div>
+                    <div class="col-lg-6">
+                        <!--                        TODO: float-left if small and col wraps -->
+                        <button type="submit" name="action" value="save" class="btn btn-primary float-right mb32" onclick="removePageExitValidation()">
+                            Save
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </t>
+    </template>
+
+    <template id="portal_my_fulfillment_ra" name="Registered Agent" inherit_id="cgs_portal.cgs_partner_portal_sidebar" primary="True">
+        <t t-set="is_partner_portal" t-value="True"/>
+        <t t-call="portal.portal_layout">
+            <xpath expr="//head/scripts" position="after">
+                <script type="text/javascript">
+                    var refreshLoop = setInterval(()=> {
+                        try {
+                            addPageExitValidation(['name', 'email', 'phone', 'street', 'street2', 'city', 'state_id', 'zipcode']);
+                            clearInterval(refreshLoop);
+                        } catch (e) {
+                            console.log('waiting for addPageExitValidation to be defined');
+                        }
+                    }
+                    ,500);
+                </script>
+            </xpath>
+            <t t-set="breadcrumbs_searchbar" t-value="True"/>
+            <t t-call="portal.portal_searchbar">
+                <t t-set="title">Registered Agent</t>
+            </t>
+            <t t-set="additional_title">Registered Agent</t>
+            <form method="post">
+                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div t-if="error_message" class="alert alert-danger" role="alert">
+                            <t t-foreach="error_message" t-as="err"><t t-esc="err"/><br /></t>
+                        </div>
+                    </div>
+                    <div class="col-lg-12">
+                        <h4 class="my-3">Registered Agent</h4>
+                    </div>
+                    <section>
+                        <div class="row pl-3">
+                            <div class="col-lg-6">
+                                <div t-attf-class="form-group #{error.get('name') and 'o_has_error' or ''} col-m-6">
+                                    <label class="col-form-label" for="name">Name</label>
+                                    <input id="name" type="text" name="name" t-attf-class="form-control #{error.get('name') and 'is-invalid' or ''}" t-att-value="name or partner.name" />
+                                </div>
+                                <div t-attf-class="form-group #{error.get('email') and 'o_has_error' or ''} col-m-6">
+                                    <label class="col-form-label" for="email">Email</label>
+                                    <input id="email" type="email" name="email" t-attf-class="form-control #{error.get('email') and 'is-invalid' or ''}" t-att-value="email or partner.email" />
+                                </div>
+                                <div t-attf-class="form-group #{error.get('phone') and 'o_has_error' or ''} col-m-6">
+                                    <label class="col-form-label" for="phone">Phone</label>
+                                    <input id="phone" type="tel" name="phone" t-attf-class="form-control #{error.get('phone') and 'is-invalid' or ''}" t-att-value="phone or partner.phone" />
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div t-attf-class="form-group #{error.get('street') and 'o_has_error' or ''} col-m-6">
+                                    <label class="col-form-label" for="street">Street</label>
+                                    <input id="street" type="text" name="street" t-attf-class="form-control #{error.get('street') and 'is-invalid' or ''}" t-att-value="street or partner.street"/>
+                                </div>
+                                <div t-attf-class="form-group #{error.get('street2') and 'o_has_error' or ''} col-m-6">
+                                    <label class="col-form-label" for="street2">Street 2</label>
+                                    <input id="street2" type="text" name="street2" t-attf-class="form-control #{error.get('street2') and 'is-invalid' or ''}" t-att-value="street2 or partner.street2"/>
+                                </div>
+                                <div class="row">
+                                    <div t-attf-class="form-group #{error.get('city') and 'o_has_error' or ''} col-sm-5 pr-0">
+                                        <label class="col-form-label" for="city">City</label>
+                                        <input id="city" type="text" name="city" t-attf-class="form-control #{error.get('city') and 'is-invalid' or ''}" t-att-value="city or partner.city" />
+                                    </div>
+                                    <div t-attf-class="form-group #{error.get('state_id') and 'o_has_error' or ''} col-sm-4 pr-0">
+                                        <label class="col-form-label label-optional" for="state_id">State</label>
+                                        <select id="state_id" name="state_id" t-attf-class="form-control #{error.get('state_id') and 'is-invalid' or ''}">
+                                            <option value="">State...</option>
+                                            <t t-foreach="states or []" t-as="state">
+                                                <option t-att-value="state.id" t-att-selected="state.id == int(state_id or 0) or state.id == partner.state_id.id">
+                                                    <t t-esc="state.name" />
+                                                </option>
+                                            </t>
+                                        </select>
+                                    </div>
+                                    <div t-attf-class="form-group #{error.get('zipcode') and 'o_has_error' or ''} col-sm-3">
+                                        <label class="col-form-label label-optional" for="zipcode">Zip Code</label>
+                                        <input id="zipcode" type="text" name="zipcode" t-attf-class="form-control #{error.get('zipcode') and 'is-invalid' or ''}" t-att-value="zipcode or partner.zip" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+                <div class="row mt-5 pl-3">
+                    <!-- TODO: fix button left alignment - temporarily removing extra space with pl-0 on div -->
+                    <div class="col-lg-6 pl-0">
+                        <button type="submit" name="action" value="cancel" class="btn btn-secondary float-left mb32" onclick="removePageExitValidation()">
+                            Cancel
+                        </button>
+                    </div>
+                    <div class="col-lg-6">
+                        <!-- TODO: float-left if small and col wraps -->
+                        <button type="submit" name="action" value="save" class="btn btn-primary float-right mb32" onclick="removePageExitValidation()">
+                            Save
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </t>
+    </template>
+
+    <template id="portal_my_fulfillment_ein" name="EIN" inherit_id="cgs_portal.cgs_partner_portal_sidebar"
+              primary="True">
+        <t t-set="is_partner_portal" t-value="True"/>
+        <t t-call="portal.portal_layout">
+            <xpath expr="//head/scripts" position="after">
+                <script type="text/javascript">
+                    var refreshLoop = setInterval(()=> {
+                    try {
+                    addPageExitValidation(['management_structure', 'business_activity', 'llc_members',
+                                           'highest_employee_count_next_twelve_months', 'responsible_party'])
+                    clearInterval(refreshLoop);
+                    } catch (e) {
+                    console.log('waiting for addPageExitValidation to be defined');
+                    }
+                    }
+                    ,500);
+                </script>
+            </xpath>
+            <t t-set="breadcrumbs_searchbar" t-value="True"/>
+            <t t-call="portal.portal_searchbar">
+                <t t-set="title">EIN</t>
+            </t>
+            <t t-set="additional_title">EIN</t>
+            <t t-set="entity" t-value="partner_sale_order.entity_id"/>
+            <t t-set="filing_info" t-value="partner_sale_order.filing_info_id"/>
+            <form method="post">
+                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                <div class="row o_portal_details">
+                    <div class="col-lg-12">
+                        <div t-if="error_message" class="alert alert-danger" role="alert">
+                            <t t-foreach="error_message" t-as="err"><t t-esc="err"/><br /></t>
+                        </div>
+                    </div>
+                    <div class="col-lg-12">
+                        <h4 class="my-3">EIN</h4>
+                    </div>
+                    <div class="col-lg-6">
+                        <div t-attf-class="form-group #{error.get('business_activity') and 'o_has_error' or ''} col-xl-6">
+                            <label class="col-form-label" for="business_activity">Business Activity</label>
+                            <input id="business_activity" type="text" name="business_activity" t-attf-class="form-control #{error.get('business_activity') and 'is-invalid' or ''}" t-att-value="business_activity or entity.business_activity" />
+                        </div>
+                        <div t-attf-class="form-group #{error.get('management_structure') and 'o_has_error' or ''} col-xl-6">
+                            <label class="col-form-label" for="management_structure">Management Structure</label>
+                            <select id="management_structure" name="management_structure" t-attf-class="form-control #{error.get('management_structure') and 'is-invalid' or ''}">
+                                <option value="">Management Structure...</option>
+                                <t t-foreach="management_structures or []" t-as="_management_structure">
+                                    <option t-att-value="_management_structure['id']" t-att-selected="_management_structure['id'] == int(management_structure or 0) or _management_structure['id'] == entity.management_structure">
+                                        <t t-esc="_management_structure['name']" />
+                                    </option>
+                                </t>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+<!--                        <t t-set="first_officer" t-value="partner_sale_order.governance_ids[0].partner_id if partner_sale_order.governance_ids else None"/>-->
+                        <div t-attf-class="form-group #{error.get('llc_members') and 'o_has_error' or ''} col-xl-6">
+                            <label class="col-form-label" for="llc_members">Number of Members</label>
+                            <input id="llc_members" type="text" name="llc_members" t-attf-class="form-control #{error.get('llc_members') and 'is-invalid' or ''}" t-att-value="llc_members or filing_info.llc_members"/>
+                        </div>
+                        <div t-attf-class="form-group #{error.get('highest_employee_count_next_twelve_months') and 'o_has_error' or ''} col-xl-6">
+                            <label class="col-form-label" for="highest_employee_count_next_twelve_months">Expected Employees</label>
+                            <input id="highest_employee_count_next_twelve_months" type="text" name="highest_employee_count_next_twelve_months" t-attf-class="form-control #{error.get('highest_employee_count_next_twelve_months') and 'is-invalid' or ''}" t-att-value="highest_employee_count_next_twelve_months or filing_info.highest_employee_count_next_twelve_months"/>
+                        </div>
+                        <div t-attf-class="form-group #{error.get('responsible_party') and 'o_has_error' or ''} col-xl-6">
+                            <label class="col-form-label" for="responsible_party">Responsible Party</label>
+                            <input id="responsible_party" type="text" name="responsible_party" t-attf-class="form-control #{error.get('responsible_party') and 'is-invalid' or ''}" t-att-value="responsible_party or filing_info.responsible_party" />
+                        </div>
+<!--                        <strong>Officer Name: </strong><span t-esc="first_officer.name if first_officer else ''"/><br/>-->
+<!--                        <strong>Officer Title: </strong><span t-esc="first_officer.function if first_officer else ''"/><br/>-->
+<!--                        <strong>Officer Phone: </strong><span t-esc="first_officer.phone if first_officer else ''"/><br/>-->
+                    </div>
+                </div>
+                <div class="row mt-5 pl-3">
+                    <div class="col-lg-6">
+                        <button type="submit" name="action" value="cancel" class="btn btn-secondary float-left mb32" onclick="removePageExitValidation()">
+                            Cancel
+                        </button>
+                    </div>
+                    <div class="col-lg-6">
+                        <!--                        TODO: float-left if small and col wraps -->
+                        <button type="submit" name="action" value="save" class="btn btn-primary float-right mb32" onclick="removePageExitValidation()">
+                            Save
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </t>
+    </template>
+
+</odoo>

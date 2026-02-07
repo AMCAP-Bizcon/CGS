@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<odoo>
+    <menuitem id="fulfillment_menu_root" name="Fulfillment" action="cgs_fulfillment_workflow_model_action"
+              web_icon="cgs_fulfillment,static/description/icon.png" sequence="11">
+
+    </menuitem>
+    <menuitem id="fulfillment_ar_menu_root" name="Annual Report" action="cgs_fulfillment_annual_report_workflow_model_action"
+          web_icon="cgs_fulfillment,static/description/icon.png" sequence="12">
+
+    </menuitem>
+</odoo>

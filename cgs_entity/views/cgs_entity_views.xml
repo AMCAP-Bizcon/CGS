@@ -1,0 +1,645 @@
+<?xml version="1.0"?>
+<odoo>
+
+    <record id="cgs_entity_model_action" model="ir.actions.act_window">
+        <field name="name">Entity Information</field>
+        <field name="res_model">cgs.entity</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('status', 'in', ['pending', 'active', 'cancelled'])]</field>
+    </record>
+
+    <record id="cgs_entity_view_search" model="ir.ui.view">
+        <field name="name">cgs.entity.view.search</field>
+        <field name="model">cgs.entity</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" filter_domain="[
+                        '|',
+                        ('name', 'ilike', self),
+                        ('previous_name', 'ilike', self)
+                    ]"
+                />
+                <field name="account_id"/>
+                <field name="entity_type"/>
+                <field name="domestic_jurisdiction_id"/>
+                <filter string="Active" name="active"
+                        domain="[('status', '=', 'active')]" groups="base.group_system"></filter>
+                <filter string="Pending" name="pending"
+                        domain="[('status', '=', 'pending')]" groups="base.group_system"></filter>
+                <filter string="Managed Units" name="managed_units"
+                        domain="[('managed_unit_count', '>', 0)]" groups="base.group_system"></filter>
+                <group expand="0" string="Group By">
+                    <filter name="account_id" domain="[]" context="{'group_by': 'account_id'}"/>
+                    <filter name="name" domain="[]" context="{'group_by': 'name'}"/>
+                    <filter name="entity_type" domain="[]" context="{'group_by': 'entity_type'}"/>
+                    <filter name="domestic_jurisdiction" domain="[]"
+                            context="{'group_by': 'domestic_jurisdiction_id'}"/>
+                    <filter name="status" domain="[]" context="{'group_by': 'status'}" groups="base.group_system"/>
+                    <filter name="unit_count" domain="[]" context="{'group_by': 'total_unit_count'}"
+                            groups="base.group_system"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="cgs_entity_view_tree" model="ir.ui.view">
+        <field name="name">cgs.entity.tree</field>
+        <field name="model">cgs.entity</field>
+        <field name="arch" type="xml">
+            <tree default_order="account_id, name">
+                <field name="account_id" optional="show"/>
+                <field name="name" optional="show"/>
+                <field name="previous_name" optional="hide"/>
+                <field name="entity_type" optional="show"/>
+                <field name="domestic_jurisdiction_id" optional="show"/>
+                <field name="managed_unit_count" optional="show"/>
+                <field name="total_unit_count" optional="hide"/>
+                <field name="status" optional="hide" groups="base.group_system"/>
+                <field name="bill_group_id" optional="show"/>
+            </tree>
+        </field>
+    </record>
+
+
+    <record id="cgs_entity_view_form" model="ir.ui.view">
+        <field name="name">cgs.entity.form</field>
+        <field name="model">cgs.entity</field>
+        <field name="arch" type="xml">
+            <form string="Entity Information" duplicate="false">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" type="object" name="action_entity_orders"
+                                icon="fa-hashtag">
+                            <field string="Orders" name="filtered_order_count" widget="statinfo"/>
+                        </button>
+                    </div>
+                    <group colspan="4" col="4">
+                        <group colspan="2">
+                            <label for="account_id"/>
+                            <div class="o_row">
+                                <field name="account_id" class="copy_field"
+                                   options="{'no_create': True, 'no_quick_create' : True}"
+                                   context="{'form_view_ref': 'cgs_account.cgs_account_view_form'}"/>
+                                <a onclick="copyToClipboard('account_id')" attrs="{'invisible': [('account_id', 'in', [False, ''])]}" href="#" title="Copy to Clipboard">
+                                    <i class="fa fa-clipboard"/>
+                                </a>
+                            </div>
+                            <field name="name"/>
+                            <field name="previous_name"/>
+                            <field name="failed_entity_name"/>
+                            <field name="entity_type"/>
+                            <field name="domestic_jurisdiction_id"
+                                   options="{'no_create': True, 'no_open': True, 'no_quick_create' : True}"/>
+                            <field name="status" groups="base.group_system"/>
+                            <field name="principal_address"
+                                   widget="res_partner_many2one"
+                                   context="{'show_address_only': True, 'address_inline': True,'without_company': True, 'form_view_ref': 'cgs_entity.res_partner_form_address', 'default_cgs_type': 'address', 'default_account_id': account_id}"
+                                   options="{'always_reload': True, 'no_quick_create' : True}"/>
+                            <field name="mailing_address"
+                                   widget="res_partner_many2one"
+                                   context="{'show_address_only': True, 'form_view_ref': 'cgs_entity.res_partner_form_address', 'default_cgs_type': 'address', 'default_account_id': account_id}"
+                                   options="{'always_reload': True, 'no_quick_create' : True, 'highlight_first_line': True}"/>
+                        </group>
+                        <group colspan="2">
+                            <field name="start_bill_date"/>
+                            <label for="fiscal_month_day" class="font-weight-bold oe_edit_only"/>
+                            <div class="o_row oe_edit_only col-6 pl-0">
+                                <field name="fiscal_year_end_month"/>/<field name="fiscal_year_end_day"/>
+                            </div>
+                            <field name="fiscal_month_day" class="oe_read_only"/>
+                            <field name="date_of_formation"/>
+                            <field name="business_activity"/>
+                            <field name="tax_contact_id"
+                                   context="{'form_view_ref': 'cgs_account.cgs_account_view_contact_form',
+                                        'default_cgs_type': 'contact',
+                                        'filtered_account_ids': [account_id] }"
+                                   options="{'no_quick_create': True}"/>
+                            <field name="responsible_party_contact_id"
+                                   context="{'form_view_ref': 'cgs_account.cgs_account_view_contact_form',
+                                        'default_cgs_type': 'contact',
+                                        'filtered_account_ids': [account_id] }"
+                                   options="{'no_quick_create': True}"/>
+                            <field name="naics_code" readonly="1"/>
+                            <field name="create_date" options="{'format': 'DD/MM/YYYY'}"/>
+                            <field name="bill_group_id" context="{'default_account_id': account_id}"/>
+                        </group>
+
+                    </group>
+                    <notebook>
+                        <field name="has_boats" invisible="1"/>
+                        <page string="Units">
+                            <field name="unit_ids">
+                                <tree>
+                                    <field name="forced_name"/>
+                                    <field name="filing_type"/>
+                                    <field name="jurisdiction_id"
+                                           options="{'no_create': True, 'no_open': True, 'no_quick_create' : True}"/>
+                                    <field name="status" optional="hide"/>
+                                    <field name="ar"/>
+                                    <field name="ra"/>
+                                    <field name="next_filing_date"/>
+                                    <field name="registration_date"/>
+                                    <field name="state_file_number"/>
+                                </tree>
+                                <form string="Units" duplicate="false">
+                                    <sheet>
+                                        <group colspan="4" col="4">
+                                            <field name="account_id" invisible="1"/>
+                                            <group colspan="2">
+                                                <field name="jurisdiction_id" options="{'no_create': True, 'no_open': True}"/>
+                                                <field name="county"/>
+                                                <field name="filing_type"/>
+                                                <field name="status"/>
+                                                <field name="forced_name"/>
+                                                <field name="country_id" options="{'no_create': True, 'no_open': True}"/>
+                                                <field name="principal_address"
+                                                    widget="res_partner_many2one"
+                                                    context="{'show_address_only': True, 'address_inline': True,'without_company': True, 'form_view_ref': 'cgs_entity.res_partner_form_address', 'default_cgs_type': 'address', 'default_account_id': account_id}"
+                                                    options="{'always_reload': True, 'no_quick_create' : True}"/>
+                                                <field name="mailing_address"
+                                                    widget="res_partner_many2one"
+                                                    context="{'show_address_only': True, 'form_view_ref': 'cgs_entity.res_partner_form_address', 'default_cgs_type': 'address', 'default_account_id': account_id}"
+                                                    options="{'always_reload': True, 'no_quick_create' : True, 'highlight_first_line': True}"/>
+                                            </group>
+                                            <group colspan="2">
+                                                <field name="ra_id" context="{'form_view_ref': 'cgs_account.cgs_account_view_contact_form',
+                                                        'default_cgs_type': 'address', 'default_type': 'contact',
+                                                        'filtered_account_ids': [account_id] }" />
+                                                <field name="sos_ra_id" context="{'form_view_ref': 'cgs_account.cgs_account_view_contact_form'}" options="{'no_create': True, 'no_edit': True, 'no_quick_create': True, 'no_create_edit': True}"/>
+                                                <field name="state_file_number"/>
+                                                <field name="registration_date"/>
+                                                <field name="effective_date"/>
+                                                <field name="next_filing_date"/>
+                                                <field name="termination_date"/>
+                                                <field name="prior_registered_agent_name"/>
+                                                <field name="prior_registered_agent_address"
+                                                    widget="res_partner_many2one"
+                                                    context="{'show_address_only': True, 'form_view_ref': 'cgs_entity.res_partner_form_address', 'default_cgs_type': 'address', 'default_account_id': account_id}"
+                                                    options="{'always_reload': True, 'no_quick_create' : True, 'highlight_first_line': True}"/>
+                                                <field name="ar_applicable"/>
+                                                <field name="company_id" invisible="1"/>
+                                            </group>
+                                            <label for="notes"/>
+                                            <field name="notes"/>
+                                        </group>
+                                        <notebook>
+                                            <page string="Additional Agent Services">
+                                                <field name="agent_service_ids" options="{'no_create': True, 'no_open': True}" delete="false">
+                                                    <tree editable="bottom" delete="false">
+                                                        <field name="entity_account_id" invisible="1"/>
+                                                        <field name="entity_company_id" invisible="1"/>
+                                                        <field name="product_template_id" string="Agent Service" readonly="True"/>
+                                                        <field name="agent_id"
+                                                               context="{'form_view_ref': 'cgs_account.cgs_account_view_contact_form',
+                                                                        'default_cgs_type': 'address', 'default_type': 'contact',
+                                                                        'default_company_id': entity_company_id,
+                                                                        'default_company_id': entity_account_id,
+                                                                        'filtered_account_ids': [entity_account_id] }"
+                                                        />
+                                                        <field name="state_file_number"/>
+                                                        <field name="registration_date"/>
+                                                        <field name="effective_date"/>
+                                                        <field name="termination_date"/>
+                                                        <field name="prior_agent_name" />
+                                                        <field name="prior_agent_address"
+                                                                widget="res_partner_many2one"
+                                                                context="{'show_address_only': True, 'form_view_ref': 'cgs_entity.res_partner_form_address',
+                                                                        'default_cgs_type': 'address', 'default_account_id': entity_account_id}"
+                                                        />
+                                                    </tree>
+                                                </field>
+                                            </page>
+                                        </notebook>
+                                    </sheet>
+                                    <div class="oe_chatter">
+                                        <field name="message_follower_ids"/>
+                                        <field name="activity_ids"/>
+                                        <field name="message_ids"/>
+                                    </div>
+                                </form>
+                            </field>
+                        </page>
+                        <page string="Evidence">
+                            <field name="evidence_ids" context="{'default_entity_id': active_id}">
+                                <tree>
+                                    <field name="jurisdiction_id"/>
+                                    <field name="type"/>
+                                    <field name="write_date" string="Posted Date"/>
+                                    <field name="attachment_ids" widget="many2many_binary"/>
+                                </tree>
+                            </field>
+                        </page>
+
+                        <page string="Governance">
+                            <field name="governance_ids" attrs="{'readonly': [('id', '!=', False)]}">
+                                <tree>
+                                    <field name="order_name" string="Order Reference Number" />
+                                    <field name="order_date" />
+                                    <field name="appointment_type"/>
+                                    <field name="title"/>
+                                    <field name="partner_id"
+                                           context="{'form_view_ref': 'cgs_account.cgs_account_view_contact_form', 'show_address': True, 'address_inline': True}"
+                                           options='{"always_reload": True, "highlight_first_line": True}'/>
+                                    <field name="address"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Ownership">
+                            <div><strong>Ownership Classes</strong><br/></div>
+                            <field name="ownership_classification_ids" context="{'default_entity_id': active_id}">
+                                <tree>
+                                    <field name="ownership_authorized_units_shares_required" invisible="1"/>
+                                    <field name="hide_ownership_par_value" invisible="1"/>
+                                    <field name="entity_id" invisible="1"/>
+                                    <field name="name"/>
+                                    <field name="series"/>
+                                    <field name="units_shares_authorized" attrs="{'required': [('ownership_authorized_units_shares_required', '=', True)]}"/>
+                                    <field name="units_shares_issued"/>
+                                    <field name="units_shares_outstanding"/>
+                                    <field name="par_value"
+                                       attrs="{'column_invisible': [('parent.entity_type', '!=', 'Corp' )]}"/>
+
+                                </tree>
+                            </field>
+                            <div><strong>Ownership Contacts</strong><br/></div>
+                            <field name="ownership_ids"
+                                       context="{'default_entity_id': active_id, 'form_view_ref': 'cgs_entity.cgs_entity_ownership_view_form_with_class'}">
+                                <tree>
+                                    <field name="entity_id" invisible="1"/>
+                                    <field name="classification_id"/>
+                                    <field name="series"/>
+                                    <field name="status"/>
+                                    <field name="owner_id" string="Name"/>
+                                    <field name="units_shares_issued"/>
+                                    <field name="percentage"/>
+                                    <field name="owner_type" optional="hide"/>
+                                    <field name="date_issued" optional="hide"/>
+                                    <field name="date_canceled" optional="hide"/>
+                                    <field name="nationality" optional="hide"/>
+                                    <field name="tax_id" optional="hide"/>
+                                    <field name="notes" optional="hide"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Notes">
+                            <field name="notes"/>
+                        </page>
+                        <page string="DBAs">
+                            <div class="alert alert-info" role="alert">
+                                <p>
+                                    Please visit <a
+                                        href="https://www.corporatecreations.us/fictitiousfilings/index.lasso"
+                                        target="new"><strong>DBA Resources</strong></a> for jurisdictional filing
+                                    requirements.
+                                </p>
+                            </div>
+                            <field name="dba_ids" context="{'default_entity_id': active_id}">
+                                <tree>
+                                    <field name="jurisdiction_id"/>
+                                    <field name="name"/>
+                                    <field name="authority_type"/>
+                                    <field name="authority"/>
+                                    <field name="posted_date"/>
+                                    <field name="expiration_date"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Boats" attrs="{'invisible': [('has_boats', '=', False)]}">
+                            <field name="boat_ids" context="{'default_entity_id': active_id}">
+                                <tree>
+                                    <field name="name"/>
+                                    <field name="dl_number"/>
+                                    <field name="expiration_date"/>
+                                    <field name="length"/>
+                                    <field name="duration"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Subscriptions" name="subscriptions">
+                            <field name="is_admin" invisible="1"/>
+                            <field name="subscription_ids" options="{'no_create': True, 'no_open': True}"
+                                   attrs="{'readonly': [('is_admin', '=', False)]}">
+                                <tree editable="bottom" create="0" delete="0">
+                                    <field name="jurisdiction_id" readonly="True"/>
+                                    <field name="product_template_id" string="Service" readonly="True"/>
+                                    <field name="subscription_start_date" string="Start Date" readonly="True"/>
+                                    <field name="subscription_end_date" string="End Date" readonly="True"/>
+                                    <field name="order_id" readonly="True"/>
+                                    <field name="sub_renewal_default" string="Renewal Setting"/>
+                                    <field name="parent_renewal" string="Renewal Implied"/>
+                                    <field name="is_active_subscription" string="Active" readonly="False"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Supporting Documents" eval_string="'Supporting Documents (' + str(record.supporting_document_ids.count) + ')'">
+                             <field name="supporting_document_ids" context="{'default_entity_id': active_id}">
+                                <tree>
+                                        <field name="entity_id" invisible="1"/>
+                                        <field name="write_date" string="Uploaded Date"/>
+                                        <field name="jurisdiction_id" attrs="{'readonly': [('jurisdiction_id','=',True)]}"/>
+                                        <field name="type" required="1"/>
+                                        <field name="file" widget="binary" filename="filename" required="1"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="cgs_entity_view_form_modal" model="ir.ui.view">
+        <field name="name">cgs.entity.form.modal</field>
+        <field name="model">cgs.entity</field>
+        <field name="priority" eval="20"/>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group colspan="4" col="4">
+                        <group colspan="2">
+                            <field name="account_id" invisible="1"/>
+                            <field name="name"/>
+                            <field name="previous_name"/>
+                            <field name="is_domestic_defined" invisible="1"/>
+                            <field name="domestic_jurisdiction_id" string="Domestic Jurisdiction" required="1"
+                                   attrs="{'readonly': [('is_domestic_defined', '=', True)]}"
+                                   options="{'no_create': True, 'no_open': True, 'no_quick_create' : True}"/>
+                            <field name="entity_type" readonly="1"/>
+                            <field name="management_structure" required="context.get('validate_management_structure', False)"/>
+                        </group>
+                        <group colspan="2">
+                            <label for="fiscal_month_day" class="font-weight-bold oe_edit_only"/>
+                            <div class="o_row oe_edit_only col-6 pl-0">
+                                <field name="fiscal_year_end_month"/>/<field name="fiscal_year_end_day"/>
+                            </div>
+                            <field name="fiscal_month_day" class="oe_read_only"/>
+
+                            <field name="business_activity"/>
+                            <field name="tax_contact_id"
+                                   context="{'form_view_ref': 'cgs_account.cgs_account_view_contact_form',
+                                        'default_cgs_type': 'contact',
+                                        'filtered_account_ids': [account_id] }"
+                                   options="{'no_quick_create': True}"/>
+                            <field name="responsible_party_contact_id"
+                                   context="{'form_view_ref': 'cgs_account.cgs_account_view_contact_form',
+                                        'default_cgs_type': 'contact',
+                                        'filtered_account_ids': [account_id] }"
+                                   options="{'no_quick_create': True}"/>
+                            <field name="principal_address"
+                                   widget="res_partner_many2one"
+                                   context="{'show_address_only': True, 'address_inline': True,'without_company': True, 'form_view_ref': 'cgs_entity.res_partner_form_address', 'default_cgs_type': 'address', 'default_account_id': account_id}"
+                                   options="{'always_reload': True, 'no_quick_create' : True}"/>
+                            <field name="mailing_address"
+                                   widget="res_partner_many2one"
+                                   context="{'show_address_only': True, 'form_view_ref': 'cgs_entity.res_partner_form_address', 'default_cgs_type': 'address', 'default_account_id': account_id}"
+                                   options="{'always_reload': True, 'no_quick_create' : True, 'highlight_first_line': True}"/>
+                            <field name="bill_group_id" context="{'default_account_id': account_id}"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Notes">
+                            <field name="notes"/>
+                        </page>
+                        <page string="DBAs">
+                            <div class="alert alert-info" role="alert">
+                                <p>
+                                    Please visit <a
+                                        href="https://www.corporatecreations.us/fictitiousfilings/index.lasso"
+                                        target="new"><strong>DBA Resources</strong></a> for jurisdictional filing
+                                    requirements.
+                                </p>
+                            </div>
+                            <field name="dba_ids" create="false"
+                                   context="{'default_entity_id': active_id, 'hide_status': '1'}">
+                                <tree>
+                                    <field name="item_number"/>
+                                    <field name="jurisdiction_id"/>
+                                    <field name="name"/>
+                                    <field name="authority_type"/>
+                                    <field name="authority"/>
+                                    <field name="posted_date"/>
+                                    <field name="expiration_date"/>
+                                    <field name="status"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Governance">
+                            <button
+                                name="action_open_governance_selection_modal"
+                                string="Add Historical Governance"
+                                class="btn-primary"
+                                style="margin:12px 0px 12px 12px;"
+                                icon="fa-plus-circle"
+                                type="object"
+                            />
+                            <field name="governance_ids"
+                                   options='{"always_reload": True}'
+                                  context="{'default_order_id': active_id}"
+                            >
+                                <tree>
+                                    <field name="order_id" invisible="1"/>
+                                    <field name="account_id" invisible="1"/>
+                                    <field name="appointment_type"/>
+                                    <field name="title"/>
+                                    <field name="partner_id"
+                                           context="{'form_view_ref': 'cgs_account.cgs_account_view_contact_form', 'show_address': True, 'address_inline': True}"
+                                           options='{"always_reload": True, "highlight_first_line": True}'/>
+                                    <field name="address"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Ownership" attrs="{'invisible': [('show_ownership_tab', '=', False)]}">
+                            <field name="show_ownership_tab" invisible="1"/>
+                            <div><strong>Ownership Classes</strong><br/></div>
+                             <field name="ownership_classification_ids" create="false"
+                                       context="{'default_entity_id': id, 'form_view_ref': 'cgs_entity.cgs_entity_ownership_classification_view_form'}">
+                                <tree>
+                                    <field name="ownership_authorized_units_shares_required" invisible="1"/>
+                                    <field name="hide_ownership_par_value" invisible="1"/>
+                                    <field name="entity_id" invisible="1"/>
+                                    <field name="name"/>
+                                    <field name="series"/>
+                                    <field name="units_shares_authorized" attrs="{'required': [('ownership_authorized_units_shares_required', '=', True)]}"/>
+                                    <field name="units_shares_issued"/>
+                                    <field name="units_shares_outstanding"/>
+                                    <field name="par_value"
+                                       attrs="{'column_invisible': [('parent.entity_type', '!=', 'Corp' )]}"/>
+
+                                </tree>
+                            </field>
+                            <div><strong>Ownership Contacts</strong><br/></div>
+                            <field name="ownership_ids" create="false"
+                                   context="{'default_entity_id': id, 'form_view_ref': 'cgs_entity.cgs_entity_ownership_view_form_with_class'}">
+                                <tree>
+                                    <field name="entity_id" invisible="1"/>
+                                    <field name="classification_id"/>
+                                    <field name="series"/>
+                                    <field name="status"/>
+                                    <field name="owner_id" string="Name"/>
+                                    <field name="units_shares_issued"/>
+                                    <field name="percentage"/>
+                                    <field name="owner_type" optional="hide"/>
+                                    <field name="date_issued" optional="hide"/>
+                                    <field name="date_canceled" optional="hide"/>
+                                    <field name="nationality" optional="hide"/>
+                                    <field name="tax_id" optional="hide"/>
+                                    <field name="notes" optional="hide"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Filing Info">
+                                <group>
+                                    <group>
+                                        <field name="alternative_name"/>
+                                        <field name="veteran_owned"/>
+                                        <br/>
+                                        <field name="workersCompensationOption"/>
+                                        <field name="insuranceCompanyName"/>
+                                        <field name="policyNumber"/>
+                                        <field name="dateCoverageBeganDate"/>
+                                        <field name="tax_contact_id"
+                                               context="{'form_view_ref': 'cgs_account.cgs_account_view_contact_form',
+                                                         'default_cgs_type': 'contact',
+                                                         'filtered_account_ids': [account_id] }"
+                                               options="{'no_quick_create': True}"/>
+                                        <br/>
+                                    </group>
+                                    <group>
+                                        <field name="llc_members"/>
+                                        <field name="naics_code"/>
+                                        <br/>
+                                    </group>
+                                </group>
+                        </page>
+                        <page string="EIN" attrs="{'invisible':[('active_order_has_ein','=',False)]}">
+                                <group>
+                                    <group>
+                                        <field name="active_order_has_ein" invisible="1"/>
+                                        <field name="vehicle_55k_Pounds"/>
+                                        <br/>
+                                        <field name="gambling"/>
+                                        <br/>
+                                        <field name="highest_employee_count_next_twelve_months"/>
+                                        <br/>
+                                        <field name="members_married"/>
+                                        <br/>
+                                        <field name="multi_member_llc"/>
+                                        <br/>
+                                        <field name="veteran_owned"/>
+                                        <br/>
+                                        <field name="llc_members"/>
+                                        <br/>
+                                    </group>
+                                    <group>
+                                        <field name="is_w2_expected_in_next_twelve_months"/>
+                                        <br attrs="{'invisible':[('is_w2_expected_in_next_twelve_months','=',False)]}"/>
+                                        <field name="other_employees_count_next_twelve_months"
+                                               attrs="{'invisible':[('is_w2_expected_in_next_twelve_months','=',False)]}"/>
+                                        <br attrs="{'invisible':[('is_w2_expected_in_next_twelve_months','=',False)]}"/>
+                                        <field name="is_employee_tax_liability_1000_dollars"
+                                               attrs="{'invisible':[('is_w2_expected_in_next_twelve_months','=',False)]}"/>
+                                        <br attrs="{'invisible':[('is_w2_expected_in_next_twelve_months','=',False)]}"/>
+                                        <field name="first_wages_date"
+                                               attrs="{'invisible':[('is_w2_expected_in_next_twelve_months','=',False)]}"/>
+                                        <br attrs="{'invisible':[('is_w2_expected_in_next_twelve_months','=',False)]}"/>
+                                        <field name="agriculture_employees_count_next_twelve_months"
+                                               attrs="{'invisible':[('is_w2_expected_in_next_twelve_months','=',False)]}"/>
+                                        <br attrs="{'invisible':[('is_w2_expected_in_next_twelve_months','=',False)]}"/>
+                                        <field name="alcohol_tobacco_firearm"/>
+                                        <br/>
+                                        <field name="file_form720"/>
+                                        <br/>
+                                        <field name="ssn"/>
+                                        <field name="responsible_party_contact_id"
+                                       context="{'form_view_ref': 'cgs_account.cgs_account_view_contact_form',
+                                        'default_cgs_type': 'contact',
+                                        'filtered_account_ids': [account_id] }"
+                                       options="{'no_quick_create': True}"/>
+                                        <br/>
+                                    </group>
+                                </group>
+                            </page>
+                        <page string="Boats" attrs="{'invisible': [('has_boats', '=', False)]}">
+                            <field name="has_boats" invisible="1"/>
+                            <field name="boat_ids" context="{'default_entity_id': active_id, 'hide_status': '1'}">
+                                <tree>
+                                    <field name="item_number"/>
+                                    <field name="name"/>
+                                    <field name="dl_number"/>
+                                    <field name="expiration_date"/>
+                                    <field name="length"/>
+                                    <field name="duration"/>
+                                    <field name="status"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Supporting Documents" eval_string="'Supporting Documents (' + str(record.supporting_document_ids.count) + ')'">
+                             <field name="supporting_document_ids" context="{'default_entity_id': active_id}">
+                                <tree>
+                                        <field name="entity_id" invisible="1"/>
+                                        <field name="write_date" string="Uploaded Date"/>
+                                        <field name="jurisdiction_id" attrs="{'readonly': [('jurisdiction_id','=',True)]}"/>
+                                        <field name="type" required="1"/>
+                                        <field name="file" widget="binary" filename="filename" required="1"/>
+                                        <field name="client_prepared" />
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+                <footer>
+                    <button string="Save" class="btn-primary" type="object" name="action_save_from_quote_view"/>
+                    <button string="Discard" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="cgs_entity_view_form_min" model="ir.ui.view">
+        <field name="name">cgs.entity.form.min</field>
+        <field name="model">cgs.entity</field>
+        <field name="priority" eval="20"/>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="account_id" invisible="True"/>
+                        <field name="status" invisible="True"/>
+                        <field name="name"/>
+                        <field name="entity_type"/>
+                        <field name="bill_group_id" context="{'default_account_id': account_id}"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_cgs_entity_governance_tree" model="ir.ui.view">
+        <field name="name">cgs.entity.governance.tree</field>
+        <field name="model">cgs.entity.governance</field>
+        <field name="arch" type="xml">
+            <tree create="false" export_xlsx="0">
+                <header>
+                    <button name="add_historical_data" type="object" string="Select"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </header>
+                <field name="order_id" string="Order Reference Number"/>
+                <field name="order_date" />
+                <field name="appointment_type"/>
+                <field name="title"/>
+                <field name="partner_id"/>
+                <field name="address"/>
+            </tree>
+        </field>
+    </record>
+</odoo>

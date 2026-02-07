@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_cgs_fulfillment_vendor_assignment" model="ir.ui.view">
+        <field name="name">Fulfillment Vendor Assignment</field>
+        <field name="model">cgs.fulfillment.vendor.assignment</field>
+        <field name="arch" type="xml">
+            <form string="Update Vendor Assignment">
+                <p>
+                    The selected fulfillment tasks will be assigned to the selected vendor below.
+                </p>
+                <group>
+                    <field name="vendor_id" options="{'no_create': True}"/>
+                    <field name="company_id" invisible="1"/>
+                </group>
+                <footer>
+                    <button name="update_assignments" string="Update" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_view_cgs_fulfillment_vendor_assignment" model="ir.actions.act_window">
+        <field name="name">Vendor Assignment</field>
+        <field name="res_model">cgs.fulfillment.vendor.assignment</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="model_cgs_fulfillment_workflow"/>
+        <field name="binding_view_types">list</field>
+    </record>
+
+</odoo>

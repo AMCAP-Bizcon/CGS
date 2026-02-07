@@ -1,0 +1,12 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_cgs_custom_field_user,cgs.custom.field.user,model_cgs_custom_field,base.group_user,1,1,1,1
+access_cgs_custom_field_option_user,cgs.custom.field.option.user,model_cgs_custom_field_option,base.group_user,1,1,1,1
+access_cgs_custom_field_value_user,cgs.custom.field.value.user,model_cgs_custom_field_value,base.group_user,1,1,1,1,
+access_cgs_custom_fields_wizard_user,cgs.custom.fields.wizard.user,model_cgs_custom_fields_wizard,base.group_user,1,1,1,1,
+access_cgs_custom_fields_options_wizard_user,cgs.custom.fields.options.wizard.user,model_cgs_custom_fields_options_wizard,base.group_user,1,1,1,1,
+access_custom_field_value_wizard_user,custom.field.value.wizard.user,model_custom_field_value_wizard,base.group_user,1,1,1,1,
+access_custom_field_value_wizard_line_user,custom.field.value.wizard.line.user,model_custom_field_value_wizard_line,base.group_user,1,1,1,1,
+access_cgs_custom_field_export_user,cgs.custom.field.export.user,model_cgs_custom_field_export,base.group_user,1,1,1,1,
+access_cgs_mas_report_user,cgs.mas.report.user,model_cgs_mas_report,base.group_user,1,1,1,1,
+access_cgs_mas_report_export_user,cgs.mas.report.export.user,model_cgs_mas_report_export,base.group_user,1,1,1,1,
+access_cgs_custom_fields_import_admin,cgs.custom.fields.import.admin,model_cgs_custom_fields_import,base.group_system,1,1,1,1

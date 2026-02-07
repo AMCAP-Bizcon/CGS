@@ -1,0 +1,93 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<odoo noupdate="1">
+    <record id="unit_recompute_subscriptions" model="ir.cron">
+        <field name="name">Scheduled process to update subscription status fields</field>
+        <field name="model_id" ref="model_cgs_entity_unit"/>
+        <field name="state">code</field>
+        <field name="code">model._update_subscription_status()</field>
+        <!--        Run every day at 12:05 AM ET-->
+        <field name="interval_number">1</field>
+        <field name="nextcall" eval="(DateTime.now() + timedelta(days=1)).strftime('%Y-%m-%d 04:05:00')"/>
+        <field name="interval_type">days</field>
+        <field name="numbercall">-1</field>
+        <field name="doall" eval="True"/>
+    </record>
+
+    <record id="sale_recompute_renewal" model="ir.cron">
+        <field name="name">Scheduled process to update renewal order status fields</field>
+        <field name="model_id" ref="model_sale_order"/>
+        <field name="state">code</field>
+        <field name="code">model._update_renewable_status()</field>
+        <!--        Run every day at 12:15 AM ET-->
+        <field name="interval_number">1</field>
+        <field name="nextcall" eval="(DateTime.now() + timedelta(days=1)).strftime('%Y-%m-%d 04:15:00')"/>
+        <field name="interval_type">days</field>
+        <field name="numbercall">-1</field>
+        <field name="doall" eval="True"/>
+    </record>
+
+    <record id="cgs_quote_reminder" model="ir.cron">
+        <field name="name">Scheduled process to send reminders for quotes</field>
+        <field name="model_id" ref="model_cgs_quote_reminder"/>
+        <field name="state">code</field>
+        <field name="code">model._send_quote_reminders([15, 30], renewal_only=True, batch_size=None)</field>
+        <field name="numbercall">-1</field>
+        <field name="doall" eval="False"/>
+        <field name="active" eval="True"/>
+        <field name="priority">5</field>
+
+<!--                Run every day at 12:00 PM ET-->
+        <field name="interval_number">1</field>
+        <field name="nextcall" eval="(DateTime.now() + timedelta(days=1)).strftime('%Y-%m-%d 17:00:00')"/>
+        <field name="interval_type">days</field>
+
+    </record>
+
+    <record id="update_evidence_attachments" model="ir.cron">
+        <field name="name">Process to update evidence attachment res_id fields</field>
+        <field name="model_id" ref="model_cgs_evidence_attachment_util"/>
+        <field name="state">code</field>
+        <field name="active">False</field>
+        <field name="code">model._update_attachments()</field>
+
+        <!--        <field name="interval_number">1</field>-->
+        <!--        <field name="nextcall" eval="(DateTime.now() + timedelta(days=1)).strftime('%Y-%m-%d 04:05:00')" />-->
+        <!--        <field name="interval_type">days</field>-->
+        <!--        <field name="numbercall">-1</field>-->
+        <field name="doall" eval="True"/>
+    </record>
+
+    <record id="cgs_renewal_invoice_reminder_emails" model="ir.cron">
+        <field name="name">Scheduled process to send reminder emails for all unpaid invoices</field>
+        <field name="model_id" ref="model_cgs_invoice_reminder"/>
+        <field name="state">code</field>
+        <field name="code">model._send_invoice_reminders_for_all([3, 7, 15, 30, 60, 120, 180], batch_size=None)</field>
+        <field name="numbercall">-1</field>
+        <field name="doall" eval="False"/>
+        <field name="active" eval="False"/>
+        <field name="priority">5</field>
+
+<!--                Run every day at 12:00 PM ET-->
+        <field name="interval_number">1</field>
+        <field name="nextcall" eval="(DateTime.now() + timedelta(days=1)).strftime('%Y-%m-%d 17:00:00')"/>
+        <field name="interval_type">days</field>
+    </record>
+
+    <record id="cgs_renewal_quote_reminder_emails" model="ir.cron">
+        <field name="name">Scheduled process to send reminder emails for all quotes</field>
+        <field name="model_id" ref="model_cgs_quote_reminder"/>
+        <field name="state">code</field>
+        <field name="code">model._send_quote_reminders_for_all([15, 2], batch_size=None)</field>
+        <field name="numbercall">-1</field>
+        <field name="doall" eval="False"/>
+        <field name="active" eval="False"/>
+        <field name="priority">5</field>
+
+<!--                Run every day at 12:00 PM ET-->
+        <field name="interval_number">1</field>
+        <field name="nextcall" eval="(DateTime.now() + timedelta(days=1)).strftime('%Y-%m-%d 17:00:00')"/>
+        <field name="interval_type">days</field>
+    </record>
+
+
+</odoo>

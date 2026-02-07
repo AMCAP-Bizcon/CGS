@@ -1,0 +1,52 @@
+<odoo>
+    <data>
+        <record id="cgs_fulfillment_mas_order_line_view_tree" model="ir.ui.view">
+            <field name="name">cgs.fulfillment.mas.order.line.tree</field>
+            <field name="model">sale.order.line</field>
+            <field name="inherit_id" ref="cgs_fulfillment.cgs_fulfillment_order_line_view_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='write_date']" position="after">
+                    <field name="date_sent_monthly_transactional" optional="show" invisible="not context.get('show_mas_fields', False)"/>
+                    <field name="is_monthly_transactional_failed" optional="show" invisible="not context.get('show_mas_fields', False)"/>
+                </xpath>
+            </field>
+        </record>
+        <record id="cgs_fulfillment_order_line_view_search_mas" model="ir.ui.view">
+            <field name="name">cgs.fulfillment.mas.order.line.search</field>
+            <field name="model">sale.order.line</field>
+            <field name="inherit_id" ref="cgs_fulfillment.cgs_fulfillment_order_line_view_search"/>
+            <field name="arch" type="xml">
+                <xpath expr="//filter[@name='filter_create_date']" position="after">
+                    <separator/>
+                    <filter name="filter_date_sent_monthly_transactional" string="Sent to COSMOS"
+                            domain="[('date_sent_monthly_transactional', '!=', False)]" invisible="not context.get('show_mas_fields', False)"/>
+                    <filter name="filter_monthly_transactional_failed_lines" string="Monthly Transactional Report - failed lines"
+                            domain="[('is_monthly_transactional_failed', '!=', False)]" invisible="not context.get('show_mas_fields', False)"/>
+                    <separator/>
+                </xpath>
+            </field>
+        </record>
+        <record id="action_get_transactional_report_order_lines" model="ir.actions.server">
+            <field name="name">Order Line Items (MAS)</field>
+            <field name="model_id" ref="sale.model_sale_order_line"/>
+            <field name="state">code</field>
+            <field name="code">action = env["sale.order.line"].get_transactional_report_order_lines_action()</field>
+        </record>
+        <menuitem name="Monthly Transactional Report"
+              id="cgs_order_line_item_mas_menu"
+              parent="account.account_reports_management_menu"
+              groups="account.group_account_readonly,account.group_account_invoice"
+              action="action_get_transactional_report_order_lines"
+              sequence="40"/>
+        <record model="ir.actions.server" id="cgs_send_cosmos_file">
+            <field name="name">Send Transactional Report</field>
+            <field name="model_id" ref="model_sale_order_line"/>
+            <field name="binding_model_id" ref="model_sale_order_line"/>
+            <field name="binding_view_types">list</field>
+            <field name="state">code</field>
+            <field name="code">
+                action = records.send_file_for_failed_monthly_transactional_lines()
+            </field>
+        </record>
+    </data>
+</odoo>

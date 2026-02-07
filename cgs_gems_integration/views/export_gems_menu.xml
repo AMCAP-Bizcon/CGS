@@ -1,0 +1,10 @@
+<odoo>
+    <menuitem id="cgs_reporting_menu"
+              name="Reporting"
+              parent="cgs_entity.cgs_entity_menu_root"/>
+
+    <menuitem id="menu_export_entity_changes_gems"
+              name="Export for Entity Changes for GEMS"
+              parent="cgs_reporting_menu"
+              action="action_export_entity_changes_gems"/>
+</odoo>

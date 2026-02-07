@@ -1,0 +1,31 @@
+<odoo>
+    <data>
+
+        <record id="cgs_view_quote_tree_fulfillment_project" model="ir.ui.view">
+            <field name="name">Order Tree</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="cgs_fulfillment.cgs_view_quote_tree_fulfillment"/>
+            <field name="arch" type="xml">
+                <field name="date_order" position="before">
+                    <field name="project_id" optional="show"/>
+                </field>
+            </field>
+        </record>
+
+        <record id="view_sales_order_filter_inherit_project" model="ir.ui.view">
+            <field name="name">sale.order.cgs.search.view.inherited</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="cgs_fulfillment.view_sales_order_filter_inherit"/>
+            <field name="arch" type="xml">
+                <xpath expr="//filter[@name='filter_orders_to_invoice']" position="after">
+                    <field name="project_id"/>
+                </xpath>
+                <search>
+                    <group expand="0" string="Group By">
+                        <filter name="project_id" string="Project" domain="[]" context="{'group_by': 'project_id'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+    </data>
+</odoo>

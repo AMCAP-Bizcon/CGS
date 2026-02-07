@@ -1,0 +1,81 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<odoo noupdate="1">
+    <record id="cgs_renewal_generate_quote_expired" model="ir.cron">
+        <field name="name">Scheduled process to create RA renewals for expired or expiring RA subscriptions</field>
+        <field name="model_id" ref="model_cgs_auto_renewal"/>
+        <field name="state">code</field>
+        <field name="code">model._create_ra_ar_renewal_quotes('curt@worldwideinc.net', jurisdictions=None,
+                                                              convert_date=None, subscription_start_date=None,
+                                                              batch_size=5, send=False)
+        </field>
+
+        <field name="numbercall">-1</field>
+        <field name="doall" eval="False"/>
+        <field name="active" eval="False"/>
+        <field name="priority">1</field>
+    </record>
+
+    <record id="cgs_renewal_generate_quote" model="ir.cron">
+        <field name="name">Scheduled process to create RA renewals for imports units</field>
+        <field name="model_id" ref="model_cgs_auto_renewal"/>
+        <field name="state">code</field>
+        <field name="code">model._create_imported_renewal_quotes(['Corp', 'Nonprofit'], 'curt@worldwideinc.net', 'DE',
+                                                                 '2022-10-01',
+                                                                 '2023-03-01', 2, False)</field>
+
+        <field name="numbercall">-1</field>
+        <field name="doall" eval="False"/>
+        <field name="active" eval="False"/>
+        <field name="priority">1</field>
+    </record>
+
+    <record id="cgs_renewal_auto_convert" model="ir.cron">
+        <field name="name">Scheduled process to auto charge and convert renewal quotes</field>
+        <field name="model_id" ref="model_cgs_auto_renewal"/>
+        <field name="state">code</field>
+        <field name="code">model._convert_renewal_quotes(2)</field>
+        <field name="numbercall">-1</field>
+        <field name="doall" eval="False"/>
+        <field name="active" eval="False"/>
+        <field name="priority">1</field>
+    </record>
+
+    <record id="fix_subscription_dates" model="ir.cron">
+        <field name="name">Scheduled process to fix subscription date for DE</field>
+        <field name="model_id" ref="model_cgs_auto_renewal"/>
+        <field name="state">code</field>
+        <field name="code">model._fix_de_subs_date()</field>
+        <field name="numbercall">-1</field>
+        <field name="doall" eval="False"/>
+        <field name="active" eval="False"/>
+        <field name="priority">1</field>
+    </record>
+
+     <record id="cgs_renewal_auto_convert_for_all" model="ir.cron">
+        <field name="name">Scheduled process to auto convert renewal quotes and invoice</field>
+        <field name="model_id" ref="model_cgs_auto_renewal"/>
+        <field name="state">code</field>
+        <field name="code">model._convert_renewal_quotes_for_all(batch_size=None, dry_run=False)</field>
+        <field name="numbercall">-1</field>
+        <field name="doall" eval="False"/>
+        <field name="active" eval="False"/>
+        <field name="priority">1</field>
+    </record>
+
+
+
+    <record id="cgs_renewal_generate_quote_for_all_expired" model="ir.cron">
+        <field name="name">Scheduled process to create quotes for expiring RA and AR subscriptions</field>
+        <field name="model_id" ref="model_cgs_auto_renewal"/>
+        <field name="state">code</field>
+        <field name="code">model._create_ra_ar_renewal_orders_for_all_accounts(jurisdictions=None,
+                                                              entity_types=None,
+                                                              batch_size=2, dry_run=False)</field>
+        <field name="numbercall">-1</field>
+        <field name="doall" eval="False"/>
+        <field name="active" eval="False"/>
+        <field name="priority">1</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+    </record>
+</odoo>

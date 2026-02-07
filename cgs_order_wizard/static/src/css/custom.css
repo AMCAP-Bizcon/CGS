@@ -1,0 +1,47 @@
+.additional_services_ra_table .o_td_label {
+    width: 56% !important;
+}
+
+.width-65 {
+   width: 65% !important
+}
+
+/* Config wizard for Extended Agent Services flow */
+
+.ML-200 {
+    margin-left: 200px !important
+ }
+
+ #additional-service-container div.custom-checkbox {
+     margin-bottom: 15px !important
+ }
+
+ #special-representation-container div.custom-checkbox {
+     margin-bottom: 15px !important
+ }
+
+ #enroll-services-container div.custom-checkbox {
+     margin-bottom: 15px !important
+ }
+
+
+#jurisdiction-container div.o_horizontal_separator {
+    border: none
+}
+
+#jurisdiction-container table {
+    margin-top: 10px;
+}
+
+#jurisdiction-container table tbody tr > td:nth-child(2) {
+    width: 100%
+}
+
+#generated-lines-container div.o_horizontal_separator {
+    border: none
+}
+
+#generated-lines-container td.o_td_label {
+  display: none;
+}
+

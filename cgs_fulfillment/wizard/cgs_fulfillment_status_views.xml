@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_cgs_fulfillment_status" model="ir.ui.view">
+        <field name="name">Fulfillment Status</field>
+        <field name="model">cgs.fulfillment.status</field>
+        <field name="arch" type="xml">
+            <form string="Update Status">
+                <p>
+                    The selected fulfillment tasks will be updated with the status selected below.
+                </p>
+                <group>
+                    <field name="status" required="1"/>
+                    <field name="is_admin" invisible="1"/>
+                    <field name="force_update" string="Force Update(Admin Only)" attrs="{'invisible': [('is_admin', '=', False)]}"/>
+                </group>
+                <footer>
+                    <button name="action_update_statuses" string="Update" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_cgs_fulfillment_status_validation" model="ir.ui.view">
+        <field name="name">Fulfillment Status</field>
+        <field name="model">cgs.fulfillment.status</field>
+        <field name="arch" type="xml">
+            <form string="Update Status">
+                <field name="validation_message"/>
+                <field name="invalid_workflow_ids">
+                    <tree>
+                        <field name="item_number"/>
+                        <field name="name"/>
+                        <field name="order_id"/>
+                    </tree>
+                </field>
+
+                <footer>
+                    <button string="Close" class="btn btn-primary" special="save"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_view_cgs_fulfillment_status" model="ir.actions.act_window">
+        <field name="name">Update Status</field>
+        <field name="res_model">cgs.fulfillment.status</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="model_cgs_fulfillment_workflow"/>
+        <field name="binding_view_types">list</field>
+    </record>
+
+</odoo>

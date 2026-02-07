@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="cgs_mas_report_view" model="ir.ui.view">
+        <field name="name">cgs.mas.report.form</field>
+        <field name="model">cgs.mas.report</field>
+        <field name="arch" type="xml">
+            <form string="Report">
+                <group col="1">
+                    <field name="partner_id"
+                       options="{
+                           'no_create': True,
+                           'no_create_edit': True,
+                           'no_quick_create': True,
+                           'no_edit': True,
+                           'no_open': True
+                       }"/>
+                </group>
+                <hr />
+                <group col="4">
+                    <field name="date_from" />
+                    <field name="date_to" />
+                </group>
+                <group col="2">
+                    <group string="Group By">
+                        <field name="group_by_account" />
+                        <field name="group_by_service" />
+                    </group>
+                    <group string="Reports">
+                        <field name="report_type" widget="radio" nolabel="1"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="generate_report" string="Generate" type="object" default_focus="1" class="oe_highlight" data-hotkey="q" />
+                    <button string="Cancel" class="btn btn-secondary" special="cancel" data-hotkey="z" />
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_mas_report" model="ir.actions.act_window">
+        <field name="name">GEMS Reports</field>
+        <field name="res_model">cgs.mas.report</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem name="GEMS Reports" id="menu_action_mas_report" parent="sale.menu_sale_report" action="action_mas_report" sequence="6" />
+
+    <record id="mas_report_export_form_view" model="ir.ui.view">
+        <field name="name">cgs.partner.invoice.report.export.form</field>
+        <field name="model">cgs.partner.invoice.report.export</field>
+        <field name="arch" type="xml">
+            <form string="Export">
+                <group>
+                    <field name="excel_download" filename="name" />
+                </group>
+                <footer/>
+            </form>
+        </field>
+    </record>
+</odoo>

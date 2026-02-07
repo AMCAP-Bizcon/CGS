@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_pricelist_item_wizard,access_pricelist_item_wizard,model_pricelist_item_wizard,base.group_user,1,1,1,1
+access_cgs_vendor_price_list_bulk_update_price,access_cgs_vendor_price_list_bulk_update_price,model_cgs_vendor_price_list_bulk_update_price,base.group_user,1,1,1,1

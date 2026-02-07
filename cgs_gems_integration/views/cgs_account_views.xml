@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<odoo>
+
+    <record id="cgs_account_view_form_inherit" model="ir.ui.view">
+        <field name="name">cgs.account.form.short</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="cgs_account.cgs_account_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='paid_referrer_ids']" position="after">
+                <field name="is_gems_enabled" groups="cgs_gems_integration.cgs_uag_admin" attrs="{'invisible': [('cgs_type', '=', 'vendor')]}"/>
+            </xpath>
+
+            <xpath expr="//page[@name='internal_notes']" position="after">
+                <page string="Other" attrs="{'invisible': [('cgs_type', '=', 'vendor')]}">
+                    <group string="GEMS">
+                        <field name="gems_account_id" attrs="{'required': [('is_gems_enabled', '=', True)]}" groups="cgs_gems_integration.cgs_uag_admin"/>
+                        <field name="gems_account_id" attrs="{'required': [('is_gems_enabled', '=', True)]}" readonly="1" force_save="1" groups="!cgs_gems_integration.cgs_uag_admin"/>
+                    </group>
+                    <group string="Legacy">
+                        <field name="legacy_id" string="Legacy ID"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

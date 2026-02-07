@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<odoo>
+    <record model="ir.actions.act_window" id="action_open_product_pricelist_item_tree_view_from_product">
+        <field name="view_id" ref="product.product_pricelist_item_tree_view_from_product"/>
+        <field name="res_model">product.pricelist.item</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{'search_default_pricelist_id': active_id}</field>
+    </record>
+
+    <record id="view_product_pricelist_form_inherit" model="ir.ui.view">
+        <field name="name">Pricelist Form Custom</field>
+        <field name="model">product.pricelist</field>
+        <field name="inherit_id" ref="product.product_pricelist_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <p class="mt-5">
+                    <button type="action"
+                        name="%(action_open_product_pricelist_item_tree_view_from_product)d"
+                        string="Update Pricing"
+                    />
+                </p>
+            </xpath>
+        </field>
+    </record>
+</odoo>

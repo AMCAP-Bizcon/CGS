@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_custom_webhook_form" model="ir.ui.view">
+        <field name="name">Custom Webhook Form</field>
+        <field name="model">cgs.fulfillment.custom.webhook</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="webhook_option"
+                           domain="[('status', 'in', ['default', context.get('status')])]"
+                           required="1"
+                           widget="selection"
+                           options="{'always_reload': True}"/>
+                </group>
+                <footer>
+                    <button name="action_send_webhook" string="Send Webhook" class="oe_highlight" type="object"/>
+                    <button string="Cancel" class="oe_highlight" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

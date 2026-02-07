@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+       <record id="invoice_email_integration_enable" model="ir.config_parameter">
+           <field name="key">cgs_rules_engine.invoice_email_integration_enable</field>
+           <field name="value">1</field>
+       </record>
+    </data>
+</odoo>

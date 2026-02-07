@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="sequence_cgs_project_ww" model="ir.sequence">
+            <field name="name">WW Project numbers</field>
+            <field name="code">cgs.project</field>
+            <field name="prefix">WWP-%(y)s-</field>
+            <field name="padding">4</field>
+            <field name="number_increment">1</field>
+            <field name="company_id">1</field>
+        </record>
+        <record id="sequence_cgs_project_cp" model="ir.sequence">
+            <field name="name">CP Project numbers</field>
+            <field name="code">cgs.project</field>
+            <field name="prefix">CPP-%(y)s-</field>
+            <field name="padding">4</field>
+            <field name="number_increment">1</field>
+            <field name="company_id">2</field>
+        </record>
+        <record id="sequence_cgs_project_cc" model="ir.sequence">
+            <field name="name">CC Project numbers</field>
+            <field name="code">cgs.project</field>
+            <field name="prefix">CCP-%(y)s-</field>
+            <field name="padding">4</field>
+            <field name="number_increment">1</field>
+            <field name="company_id">3</field>
+        </record>
+        <record id="sequence_cgs_project_sd" model="ir.sequence">
+            <field name="name">SD Project numbers</field>
+            <field name="code">cgs.project</field>
+            <field name="prefix">SDP-%(y)s-</field>
+            <field name="padding">4</field>
+            <field name="number_increment">1</field>
+            <field name="company_id">35</field>
+        </record>
+    </data>
+</odoo>

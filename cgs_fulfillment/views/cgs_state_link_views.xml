@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<odoo>
+    <data>
+        <record id="cgs_state_link_custom_duplicate" model="ir.actions.server">
+            <field name="name">Duplicate</field>
+            <field name="model_id" ref="cgs.model_cgs_state_link"/>
+            <field name="binding_model_id" ref="cgs.model_cgs_state_link"/>
+            <field name="binding_view_types">form</field>
+            <field name="state">code</field>
+            <field name="code">
+                action = record.get_duplicate_form_view()
+            </field>
+            <field name="groups_id" eval="[Command.set([ref('cgs_fulfillment.group_fulfillment_admin')])]"/>
+        </record>
+    </data>
+</odoo>

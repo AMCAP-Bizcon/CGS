@@ -1,0 +1,27 @@
+<odoo>
+    <data>
+        <record id="cgs_fulfillment_unit_form_inherited" model="ir.ui.view">
+            <field name="name">cgs.fulfillment.unit.form.inherited</field>
+            <field name="model">cgs.fulfillment.unit</field>
+            <field name="inherit_id" ref="cgs_fulfillment.cgs_fulfillment_unit_form"/>
+            <field name="arch" type="xml">
+
+                <xpath expr="//field[@name='automation_exception_code_text']" position="replace">
+                    <label for="automation_exception_code_text"/>
+                    <div>
+                        <field name="automation_exception_code_text"/>
+                        <field name="is_error_screenshot_present" invisible="True"/>
+                        <button name="action_open_error_screenshot" string="View Error Screenshot" type="object"
+                                icon="fa-eye"
+                                class="btn-link"
+                                attrs="{'invisible': ['|', ('automation_status', '!=', 'error'), ('is_error_screenshot_present', '==', False)]}"
+                        />
+                    </div>
+                </xpath>
+                <xpath expr="//button[@name='action_resubmit']" position="after">
+                            <field name="resubmit_button_label" class="oe_inline o_form_label o_field_widget o_input resubmit_button"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

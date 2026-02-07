@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_cgs_visit_state_link" model="ir.ui.view">
+        <field name="name">Visit State Link</field>
+        <field name="model">cgs.visit.state.link.wizard</field>
+        <field name="arch" type="xml">
+            <form string="State link">
+                <field name="state_id" invisible="True"/>
+                <field name="state_link_ids" nolabel="1" options='{"no_open": True}' >
+                    <tree class="state-links-tree">
+                        <field name="link_type"/>
+                        <field name="link" widget="url"/>
+                    </tree>
+                </field>
+                <footer>
+                    <button string="Close" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

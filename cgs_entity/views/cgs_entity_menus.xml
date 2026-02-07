@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<odoo>
+    <menuitem id="cgs_entity_menu_root" name="Entities" action="cgs_entity_model_action"
+              web_icon="cgs_entity,static/description/icon.png">
+    </menuitem>
+
+    <menuitem id="cgs_entity_menu"
+              name="Entities"
+              action="cgs_entity_model_action"
+              parent="cgs_entity_menu_root"
+              sequence="1"
+    />
+
+    <menuitem id="cgs_unit_menu"
+                name="Units"
+                action="cgs_entity_units_action"
+                parent="cgs_entity_menu_root"
+                sequence="2"
+    />
+
+    <menuitem id="cgs_evidence_menu"
+              name="Evidence"
+              action="cgs_entity_evidence_action"
+              parent="cgs_entity_menu_root"
+              sequence="3"
+    />
+</odoo>

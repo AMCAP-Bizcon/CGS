@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_fulfillment_unit_form" model="ir.ui.view">
+            <field name="name">cgs.fulfillment.unit.form</field>
+            <field name="model">cgs.fulfillment.unit</field>
+            <field name="inherit_id" ref="cgs_fulfillment.cgs_fulfillment_unit_form"/>
+            <field name="arch" type="xml">
+                <field name="name" position="after">
+                    <widget
+                    name="web_ribbon"
+                    bg_color="bg-warning"
+                    title="Waiting on e-commerce"
+                    style="text-wrap: balance;"
+                    tooltip='The order is waiting to be complete on e-commerce.'
+                    attrs="{'invisible': [('waiting_for_ecommerce', '=', False)]}"
+                    />
+                    <field name="waiting_for_ecommerce" invisible="1"/>
+                </field>
+            </field>
+        </record>
+        <record id="view_fulfillment_dba_form" model="ir.ui.view">
+            <field name="name">cgs.fulfillment.dba.form</field>
+            <field name="model">cgs.fulfillment.dba</field>
+            <field name="inherit_id" ref="cgs_fulfillment.cgs_fulfillment_dba_form"/>
+            <field name="arch" type="xml">
+                <field name="name" position="after">
+                    <widget
+                    name="web_ribbon"
+                    bg_color="bg-warning"
+                    title="Waiting on e-commerce"
+                    style="text-wrap: balance;"
+                    tooltip='The order is waiting to be complete on e-commerce.'
+                    attrs="{'invisible': [('waiting_for_ecommerce', '=', False)]}"
+                    />
+                    <field name="waiting_for_ecommerce" invisible="1"/>
+                </field>
+            </field>
+        </record>
+        <record id="view_fulfillment_ucc_form" model="ir.ui.view">
+            <field name="name">cgs.fulfillment.ucc.form</field>
+            <field name="model">cgs.fulfillment.ucc</field>
+            <field name="inherit_id" ref="cgs_fulfillment.cgs_fulfillment_ucc_form"/>
+            <field name="arch" type="xml">
+                <field name="name" position="after">
+                    <widget
+                    name="web_ribbon"
+                    bg_color="bg-warning"
+                    title="Waiting on e-commerce"
+                    style="text-wrap: balance;"
+                    tooltip='The order is waiting to be complete on e-commerce.'
+                    attrs="{'invisible': [('waiting_for_ecommerce', '=', False)]}"
+                    />
+                    <field name="waiting_for_ecommerce" invisible="1"/>
+                </field>
+            </field>
+        </record>
+        <record id="view_fulfillment_boat_form" model="ir.ui.view">
+            <field name="name">cgs.fulfillment.boat.form</field>
+            <field name="model">cgs.fulfillment.boat</field>
+            <field name="inherit_id" ref="cgs_fulfillment.cgs_fulfillment_boat_form"/>
+            <field name="arch" type="xml">
+                <field name="name" position="after">
+                    <widget
+                    name="web_ribbon"
+                    bg_color="bg-warning"
+                    title="Waiting on e-commerce"
+                    style="text-wrap: balance;"
+                    tooltip='The order is waiting to be complete on e-commerce.'
+                    attrs="{'invisible': [('waiting_for_ecommerce', '=', False)]}"
+                    />
+                    <field name="waiting_for_ecommerce" invisible="1"/>
+                </field>
+            </field>
+        </record>
+    </data>
+</odoo>

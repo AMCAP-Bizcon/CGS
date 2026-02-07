@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<odoo>
+    <record id="view_order_form_inherit_discount" model="ir.ui.view">
+        <field name="name">Sale Order Custom Discount</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='global_discount_type']" position="attributes">
+                <attribute name="invisible">True</attribute>
+            </xpath>
+            <xpath expr="//field[@name='order_line']//tree//field[@name='discount_type']" position="attributes">
+                <attribute name="invisible">True</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- We need to inherit from an inherited form in the discount sale order module because whoever created that module did
+    replaced the footer with a copy/paste job rather than creating a new widget and replacing the old one. -->
+    <record id="discount_sale_view_order_form_inherit" model="ir.ui.view">
+        <field name="name">Discount Sale Order Custom</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="discount_sale_order.inherit_sale_order_line_tree_view"/>
+        <field name="arch" type="xml">
+            <field name="amount_untaxed" position="replace"/>
+            <field name="amount_tax" position="replace"/>
+        </field>
+    </record>
+
+</odoo>

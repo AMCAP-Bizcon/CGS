@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+       <record id="view_account_move_line_tree" model="ir.ui.view">
+           <field name="name">account.move.line.tree</field>
+           <field name="model">account.move.line</field>
+           <field name="inherit_id" ref="account.view_move_line_tree_grouped_bank_cash"/>
+           <field name="arch" type="xml">
+               <field name="ref" position="after">
+                 <field name="payment_reference" optional="show"/>
+               </field>
+           </field>
+       </record>
+    </data>
+</odoo>

@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_dba_rules_tree" model="ir.ui.view">
+            <field name="name">cgs.dba.rules.tree</field>
+            <field name="model">cgs.dba.rules</field>
+            <field name="arch" type="xml">
+            <tree create="true">
+                <field name="jurisdiction_id"/>
+                <field name="filing_type"/>
+                <field name="term" optional="show"/>
+                <field name="signature_requirement" optional="show"/>
+                <field name="address_requirement" optional="show"/>
+                <field name="name_availability" optional="show"/>
+                <field name="original_signature" optional="show"/>
+            </tree>
+            </field>
+        </record>
+
+        <record id="view_dba_rules_form" model="ir.ui.view">
+            <field name="name">cgs.dba.rules.form</field>
+            <field name="model">cgs.dba.rules</field>
+            <field name="arch" type="xml">
+                <form>
+                    <group>
+                        <group col="1">
+                            <field name="jurisdiction_id" options="{'no_create': True, 'no_open': True, 'required' : True}"/>
+                            <field name="signature_requirement"/>
+                            <field name="term"/>
+                        </group>
+                        <group col="2">
+                            <field name="filing_type"/>
+                            <field name="original_signature"/>
+                            <field name="address_requirement"/>
+                            <field name="name_availability"/>
+                        </group>
+                        <group cols="1">
+                            <field name="notes"/>
+                        </group>
+                    </group>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_dba_rules_search" model="ir.ui.view">
+            <field name="name">cgs.dba.rules.search</field>
+            <field name="model">cgs.dba.rules</field>
+            <field name="arch" type="xml">
+            <search>
+                <field name="jurisdiction_id" select="1"/>
+                <field name="filing_type"/>
+                <separator/>
+                <group expand="0" string="Group By...">
+                    <filter string="Jurisdiction" name="jurisdiction_id" domain="[]" context="{'group_by': 'jurisdiction_id'}"/>
+                    <filter  name="filing_type" domain="[]" context="{'group_by': 'filing_type'}"/>
+                </group>
+            </search>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="act_open_dba_rules_view">
+            <field name="name">DBA Rules</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">cgs.dba.rules</field>
+            <field name="view_mode">tree,form</field>
+            <field name="search_view_id" ref="view_dba_rules_search"/>
+            <field name="domain">[]</field>
+            <field name="context">{}</field>
+        </record>
+
+        <menuitem id="menu_dba_rules"
+                  parent="cgs_fulfillment.menu_ra_config"
+                  name="Manage DBA Rules"
+                  sequence="230" action="act_open_dba_rules_view"/>
+
+    </data>
+</odoo>

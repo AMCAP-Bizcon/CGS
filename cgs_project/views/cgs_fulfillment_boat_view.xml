@@ -1,0 +1,20 @@
+<odoo>
+    <data>
+        <record id="cgs_fulfillment_boat_view_form_inherit" model="ir.ui.view">
+            <field name="name">cgs.fulfillment.boat.form</field>
+            <field name="model">cgs.fulfillment.boat</field>
+            <field name="inherit_id" ref="cgs_fulfillment.cgs_fulfillment_boat_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//div[field[@name='item_number']]" position="after">
+                    <label for="project_id"/>
+                    <div class="o_row project_copy_row">
+                        <field name="project_id" class="copy_field"/>
+                        <a onclick="copyToClipboard('project_id')" attrs="{'invisible': [('project_id', 'in', [False, ''])]}" href="#" title="Copy to Clipboard">
+                            <i class="fa fa-clipboard"/>
+                        </a>
+                    </div>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

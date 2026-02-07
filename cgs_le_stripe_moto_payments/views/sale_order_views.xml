@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<odoo>
+    <record id="view_order_form_inherit_cgs_moto" model="ir.ui.view">
+        <field name="name">Sale Order Custom CGS Moto</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <!--This code is required to show the moto plugin's Take Card Payment button when a quote is in 'sent'
+                    status, which is a customization made in the CGS module-->
+            <xpath expr="//button[@name='action_sale_take_stripe_payment' and not (hasclass('btn-secondary'))]"
+                   position="attributes">
+                <attribute name="attrs">{'invisible': ['|', ('state', 'not in', ['draft', 'sent', 'sale']),
+                                                       ('le_payment_taken', '=', True)]}</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_sale_take_stripe_payment' and hasclass('btn-secondary')]"
+                   position="attributes">
+                <attribute name="attrs">{'invisible': ['|', ('state', 'not in', ['draft', 'sent', 'sale']),
+                                                       ('le_payment_taken', '=', False)]}</attribute>
+            </xpath>
+        </field>
+    </record>
+
+
+</odoo>

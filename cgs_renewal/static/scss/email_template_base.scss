@@ -1,0 +1,13 @@
+.partner-logo{
+    max-width: 100%;
+    height: auto;
+}
+
+@media screen and (max-width: 620px) {
+    .partner-logo {
+        height: auto !important;
+        max-width: 40% !important;
+        width: auto !important;
+        min-width: unset !important;
+    }
+}

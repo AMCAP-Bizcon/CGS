@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="cgs_partner_portal_preview_button_sale_order" model="ir.ui.view">
+            <field name="inherit_id" ref="sale.view_order_form"/>
+            <field name="model">sale.order</field>
+            <field name="arch" type="xml">
+                <xpath expr="//button[@name='preview_sale_order']" position="before">
+                    <button name="preview_partner_sale_order"
+                            type="object"
+                            class="oe_stat_button"
+                            icon="fa-globe icon">
+                        <div class="o_field_widget o_stat_info">
+                            <span class="o_stat_text">Partner</span>
+                            <span class="o_stat_text">Preview</span>
+                        </div>
+                    </button>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="cgs_partner_portal_preview_button_fulfillment_unit" model="ir.ui.view">
+            <field name="inherit_id" ref="cgs_fulfillment.cgs_fulfillment_unit_form"/>
+            <field name="model">cgs.fulfillment.unit</field>
+            <field name="arch" type="xml">
+                <xpath expr="//button[@name='action_exception_send']" position="before">
+                    <button name="action_partner_portal_preview" class="btn-secondary" type="object"
+                            string="Partner Portal Preview"/>
+                    <button name="action_expected_by_update_send_mail" class="btn-secondary" type="object"
+                            string="Send Expected By Update Email"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="cgs_partner_portal_preview_button_fulfillment_boat" model="ir.ui.view">
+            <field name="inherit_id" ref="cgs_fulfillment.cgs_fulfillment_boat_form"/>
+            <field name="model">cgs.fulfillment.boat</field>
+            <field name="arch" type="xml">
+                <xpath expr="//button[@name='action_exception_send']" position="before">
+                    <button name="action_partner_portal_preview" class="btn-secondary" type="object"
+                            string="Partner Portal Preview"/>
+                    <button name="action_expected_by_update_send_mail" class="btn-secondary" type="object"
+                            string="Send Expected By Update Email"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="cgs_partner_portal_preview_button_fulfillment_dba" model="ir.ui.view">
+            <field name="inherit_id" ref="cgs_fulfillment.cgs_fulfillment_dba_form"/>
+            <field name="model">cgs.fulfillment.dba</field>
+            <field name="arch" type="xml">
+                <xpath expr="//button[@name='action_exception_send']" position="before">
+                    <button name="action_partner_portal_preview" class="btn-secondary" type="object"
+                            string="Partner Portal Preview"/>
+                    <button name="action_expected_by_update_send_mail" class="btn-secondary" type="object"
+                            string="Send Expected By Update Email"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="cgs_partner_portal_preview_button_fulfillment_ucc" model="ir.ui.view">
+            <field name="inherit_id" ref="cgs_fulfillment.cgs_fulfillment_ucc_form"/>
+            <field name="model">cgs.fulfillment.ucc</field>
+            <field name="arch" type="xml">
+                <xpath expr="//button[@name='action_exception_send']" position="before">
+                    <button name="action_partner_portal_preview" class="btn-secondary" type="object"
+                            string="Partner Portal Preview"/>
+                </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>

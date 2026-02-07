@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<odoo>
+    <record id="product_template_cgs_fulfillment_form" model="ir.ui.view">
+        <field name="name">product.template.cgs.fulfillment.form</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="cgs.product_template_cgs_form"/>
+        <field name="arch" type="xml">
+            <field name="fulfillment_model" position="after">
+                <field name="default_fulfillment_status"/>
+                <field name="default_action_required_reason_id" attrs="{'invisible':[('default_fulfillment_status', '!=', 'action_required')]}" options="{'no_open': True}"/>
+            </field>
+        </field>
+    </record>
+</odoo>

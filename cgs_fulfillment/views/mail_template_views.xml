@@ -1,0 +1,28 @@
+<odoo>
+    <record id="email_compose_message_wizard_form_custom" model="ir.ui.view">
+        <field name="name">mail.compose.message.form.inherit</field>
+        <field name="model">cgs.fulfillment.mail.compose.message</field>
+        <field name="inherit_id" ref="cgs.email_compose_message_wizard_form_inherited"/>
+        <field name="arch" type="xml">
+            <field name="email_from" position="before">
+                <p><strong>Please check the AutoGRAF dashboard for the error message</strong></p><br/>
+                <field name="cta_url_required" invisible="1" options="{'no_create': True}" />
+                <field name="exception_reason_id" required="1" readonly="0" widget="selection" options="{'no_create': True}"/>
+                <field name="exception_description" required="1" readonly="0" options="{'no_create': True}"/>
+                <field name="cta_url"
+                       attrs="{'invisible':[('cta_url_required', '=', False)],
+                       'required':[('cta_url_required', '==', True)]}"/>
+            </field>
+            <field name="partner_ids" position="attributes"><attribute name="domain">[('email', '!=', False),('email', '!=', ''), ('type', '!=', 'private')]</attribute></field>
+        </field>
+    </record>
+
+    <record id="expected_by_update_email_compose_message_wizard_form" model="ir.ui.view">
+        <field name="name">mail.compose.message.form.inherit.date.expected.update</field>
+        <field name="model">cgs.fulfillment.mail.compose.message</field>
+        <field name="inherit_id" ref="cgs.email_compose_message_wizard_form_inherited"/>
+        <field name="arch" type="xml">
+            <field name="partner_ids" position="attributes"><attribute name="domain">[('email', '!=', False),('email', '!=', ''), ('type', '!=', 'private')]</attribute></field>
+        </field>
+    </record>
+</odoo>

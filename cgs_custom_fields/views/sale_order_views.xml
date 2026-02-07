@@ -1,0 +1,28 @@
+<odoo>
+  <record id="view_order_form_inherit_custom_field_values" model="ir.ui.view">
+    <field name="name">sale.order.form.inherit.custom.field.values</field>
+    <field name="model">sale.order</field>
+    <field name="inherit_id" ref="sale.view_order_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="/form/sheet/notebook/page/field[@name='order_line']/tree/field[@name='price_total']" position="after">
+        <field name="is_order_line_custom_field_available" invisible="1" />
+        <button  name="action_open_custom_field_wizard"
+                 type="object"
+                 string="Custom Fields"
+                 icon="fa-list"
+                 attrs="{'invisible': [('is_order_line_custom_field_available', '=', False)]}"
+        />
+      </xpath>
+      <xpath expr="//notebook" position="inside">
+        <page string="Custom Fields">
+          <button name="action_open_custom_field_wizard"
+        type="object"
+        string="Set Custom Field Values"
+        class="btn-primary"/>
+            <field name="custom_field_html" readonly="1" widget="html"/>
+
+        </page>
+      </xpath>
+    </field>
+  </record>
+</odoo>

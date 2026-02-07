@@ -1,0 +1,518 @@
+<?xml version="1.0"?>
+<odoo>
+
+    <record model="ir.ui.menu" id="sale.menu_sale_quotations">
+        <field name="active">False</field>
+    </record>
+
+    <record model="ir.ui.menu" id="sale.res_partner_menu">
+        <field name="active">False</field>
+    </record>
+
+    <record model="ir.ui.menu" id="sale.menu_sale_order">
+        <field name="active">False</field>
+    </record>
+
+    <!--    Product configuration and invoice menus only visible for admins    -->
+    <record model='ir.ui.menu' id='sale.product_menu_catalog'>
+        <field name="groups_id" eval="[(6,0,[ref('base.group_system'), ref('cgs.cgs_pricing_admin')])]"/>
+    </record>
+    <record model='ir.ui.menu' id='sale.menu_sale_invoicing'>
+        <field name="groups_id" eval="[(6,0,[ref('base.group_system')])]"/>
+    </record>
+
+    <menuitem id="cgs_orders_menu"
+              name="Orders"
+              action="sale.action_quotations_with_onboarding"
+              parent="sale.sale_menu_root"
+              sequence="2"
+    />
+
+    <menuitem id="report_sales_team"
+              name="Sales Teams"
+              parent="sale.menu_sale_report"
+              groups="sales_team.group_sale_manager"
+              action="sales_team.crm_team_action_sales"
+              sequence="3"/>
+
+    <record model="ir.ui.menu" id="sale.report_sales_team">
+        <field name="active">False</field>
+    </record>
+
+    <record id="sale_order_import_form" model="ir.ui.view">
+        <field name="name">Sale.order.button</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <field name="order_line" position="before">
+                <button
+                        name="action_open_ucc_order_wizard"
+                        string="Add UCC services"
+                        class="btn-primary"
+                        style="margin:12px 0px 12px 12px;"
+                        icon="fa-plus-circle"
+                        type="object"
+                />
+            </field>
+        </field>
+    </record>
+
+    <record id="view_order_form_inherit" model="ir.ui.view">
+        <field name="name">Sale Order Custom</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+
+            <div name="button_box" position="after">
+                <widget
+                name="web_ribbon"
+                title="Paid"
+                attrs="{'invisible': [('payment_status', '!=', 'paid')]}"
+                />
+                <widget
+                name="web_ribbon"
+                title="Partial"
+                attrs="{'invisible': [('payment_status', '!=', 'partially_paid')]}"
+                />
+            </div>
+
+            <field name="partner_id" position="attributes">
+                <attribute name="context">{'form_view_ref': 'cgs_account.cgs_account_view_contact_form',
+                                           'default_cgs_type': 'contact', 'show_address': 1}</attribute>
+            </field>
+
+            <field name="partner_shipping_id" position="attributes">
+                <attribute name="invisible">True</attribute>
+            </field>
+            <field name="partner_invoice_id" position="attributes">
+                <attribute name="invisible">True</attribute>
+            </field>
+            <field name="payment_term_id" position="attributes">
+                <attribute name="readonly">True</attribute>
+            </field>
+
+            <field name="pricelist_id" position="attributes">
+                <attribute name="readonly">True</attribute>
+            </field>
+
+            <xpath expr="//button[@name='action_cancel']" position="attributes">
+                <attribute name="string">Set to Cancelled</attribute>
+                <attribute name="confirm">Cancelling an order is permanent. Are you sure you want to cancel this
+                    order?</attribute>
+            </xpath>
+
+            <xpath expr="//button[@name='action_draft']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+
+            <xpath expr="//field[@name='date_order']" position="after">
+                <field name="ordered_by_parent_id" invisible="1"/>
+
+                <field name="partner_shipping_ids"
+                       options="{'no_quick_create': True, 'always_reload': True}"
+                       context="{'form_view_ref': 'cgs_account.cgs_account_view_contact_form',
+                            'default_cgs_type': 'contact', 'show_address': 1, 'address_inline': 1,
+                            'filtered_account_ids': [ordered_by_parent_id, ordered_for_id] }"
+                       widget="many2many_tags"
+                       domain="['|', ('parent_id', '=', ordered_by_parent_id), ('parent_id', '=', ordered_for_id),'|', ('company_id', '=', False), ('company_id', '=', company_id), ('id', 'not in', partner_shipping_cc_ids)]"
+                       string="Delivery Contact(s) - To"/>
+
+                <field name="partner_shipping_cc_ids"
+                       options="{'no_quick_create': True, 'always_reload': True}"
+                       context="{'form_view_ref': 'cgs_account.cgs_account_view_contact_form',
+                            'default_cgs_type': 'contact', 'show_address': 1, 'address_inline': 1,
+                            'filtered_account_ids': [ordered_by_parent_id, ordered_for_id] }"
+                       widget="many2many_tags"
+                       string="Delivery Contact(s) - Cc"/>
+
+                <field name="partner_invoice_ids"
+                       options="{'no_quick_create': True}"
+                       context="{'form_view_ref': 'cgs_account.cgs_account_view_contact_form',
+                            'default_cgs_type': 'contact',
+                            'filtered_account_ids': [ordered_by_parent_id, ordered_for_id] }"
+                       widget="many2many_tags"
+                       string="Invoice Contact(s)"/>
+
+                <field name="group_by" string="Group Line Items By"/>
+                <field name="subscription_start_type" widget="radio"/>
+                <field name="subscription_start_date"
+                       attrs="{'invisible': [('subscription_start_type', '=', 'jurisdiction_default')],
+                                'required': [('subscription_start_type', '!=', 'jurisdiction_default')]}"/>
+                <field name="subscription_end_type" widget="radio"/>
+                <field name="subscription_end_date"
+                       attrs="{'invisible': [('subscription_end_type', '=', 'anniversary')],
+                                'required': [('subscription_end_type', '!=', 'anniversary')]}"/>
+            </xpath>
+
+            <xpath expr="//label[@for='pricelist_id']" position="attributes">
+                <attribute name="invisible">True</attribute>
+            </xpath>
+
+
+            <!-- Here we are hiding the Add a product/Add a section/Add a note btns -->
+            <xpath expr="//tree/control" position="replace">
+            </xpath>
+
+            <xpath expr="//field[@name='order_line']" position="attributes">
+                <attribute name="attrs">{'readonly': [('state', 'in', ('done', 'cancel'))]}</attribute>
+            </xpath>
+
+            <xpath expr="//tree/field[@name='product_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+                <attribute name="string">Product Variant</attribute>
+            </xpath>
+            <xpath expr="//tree/field[@name='name']" position="replace">
+                <field name="name" string=" " attrs="{'invisible': [('display_type', '!=', 'line_section')]}"/>
+            </xpath>
+
+            <xpath expr="/form/sheet/notebook/page/field[@name='order_line']/tree/field[@name='price_unit']"
+                   position="replace">
+                <field name="price_unit" attrs="{'readonly': True}" force_save='1'/>
+            </xpath>
+
+            <xpath expr="//tree/field[@name='qty_delivered']" position="attributes">
+                <attribute name="invisible">True</attribute>
+            </xpath>
+
+            <xpath expr="/form/sheet/notebook/page/field[@name='order_line']/tree/field[@name='tax_id']"
+                   position="attributes">
+                <attribute name="invisible">True</attribute>
+            </xpath>
+
+            <xpath expr="/form/sheet/notebook/page/field[@name='order_line']/tree/field[@name='name']" position="after">
+                <field name="valid_jurisdiction_ids" invisible="1"/>
+                <field name="valid_filing_speed_ids" invisible="1"/>
+                <field name="valid_sub_jurisdiction_ids" invisible="1"/>
+                <field name="valid_jurisdiction_type_ids" invisible="1"/>
+                <field name="prod_tmpl_jurisdiction_enabled" invisible="1"/>
+                <field name="prod_tmpl_filing_speed_enabled" invisible="1"/>
+                <field name="prod_tmpl_sub_jurisdiction_enabled" invisible="1"/>
+                <field name="prod_tmpl_jurisdiction_type_enabled" invisible="1"/>
+                <field name="search_term_id" invisible="1"/>
+                <field name="price_editable" invisible="1"/>
+
+                <field name="jurisdiction_id"
+                       attrs="{'invisible': ['|', ('product_template_id', '==', False), ('prod_tmpl_jurisdiction_enabled', '==', False)],
+                                'required': [('prod_tmpl_jurisdiction_enabled', '==', True)],
+                                'readonly': [('state', 'in', ('sale','done', 'cancel'))]}"
+                       options="{'no_create': True, 'no_open': True}"
+                       domain="[('id', 'in', valid_jurisdiction_ids)]"/>
+
+                <field name="filing_speed_id"
+                       attrs="{'invisible': [('prod_tmpl_filing_speed_enabled', '==', False)], 'required':[('prod_tmpl_filing_speed_enabled', '==', True)]}"
+                       options="{'no_create': True, 'no_open': True}"
+                       domain="[('id', 'in', valid_filing_speed_ids)]"/>
+
+                <field name="sub_jurisdiction_id"
+                       attrs="{'invisible': [('prod_tmpl_sub_jurisdiction_enabled', '==', False)], 'required':[('prod_tmpl_sub_jurisdiction_enabled', '==', True)]}"
+                       options="{'no_create': True, 'no_open': True}"
+                       optional="hide"
+                       domain="[('id', 'in', valid_sub_jurisdiction_ids)]"
+                       />
+
+                <field name="jurisdiction_type_id"
+                       attrs="{'invisible': [('prod_tmpl_jurisdiction_type_enabled', '==', False)], 'required':[('prod_tmpl_jurisdiction_type_enabled', '==', True)]}"
+                       options="{'no_create': True, 'no_open': True}"
+                       optional="hide"
+                       domain="[('id', 'in', valid_jurisdiction_type_ids)]"
+                       />
+
+                <field name="search_term"
+                       attrs="{'readonly': [('search_term_id', '=', False)]}"
+                       optional="hide"
+                       />
+                <field name="search_reference"
+                       attrs="{'readonly': [('search_term_id', '=', False)]}"
+                       optional="hide"
+                       />
+                <field name="search_timeframe"
+                       attrs="{'readonly': [('search_term_id', '=', False)]}"
+                       optional="hide"
+                       />
+                <field name="search_from_date"
+                       attrs="{'readonly': [('search_term_id', '=', False)]}"
+                       optional="hide"
+                       />
+                <field name="search_through_date"
+                       attrs="{'readonly': [('search_term_id', '=', False)]}"
+                       optional="hide"
+                       />
+                <field name="search_copies"
+                       attrs="{'readonly': [('search_term_id', '=', False)]}"
+                       optional="hide"
+                       />
+                <field name="item_number"/>
+                <field name="service_fee" attrs="{'readonly': [('price_editable', '=', False)]}" force_save="1"/>
+                <field name="base_cost" attrs="{'readonly': [('price_editable', '=', False)]}" force_save="1" />
+                <field name="expedite_cost" attrs="{'readonly': [('price_editable', '=', False)]}" force_save="1" />
+                <field name="state_cost" invisible="1"/>
+                <field name="invoice_status" optional="hide"/>
+                <xpath expr="//tree/field[@name='product_uom_qty']" position="move"/>
+                <field name="profit"/>
+            </xpath>
+
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <br/>
+                <field name="ordered_for_id"
+                       context="{'form_view_ref': 'cgs_account.cgs_account_view_form',
+                                           'default_cgs_type': 'account', 'show_address': 0}"
+                       options='{"always_reload": True, "highlight_first_line": True}'/>
+                <br/>
+                <field name="matter_number"/>
+                <xpath expr="//field[@name='pricelist_id']" position="move"/>
+                <xpath expr="//field[@name='payment_term_id']" position="move"/>
+            </xpath>
+            <xpath expr="//field[@name='pricelist_id']" position="attributes">
+                <attribute name="force_save">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='payment_term_id']" position="attributes">
+                <attribute name="force_save">1</attribute>
+            </xpath>
+            <xpath expr="//button[@name='update_prices']" position="attributes">
+                <attribute name="invisible">True</attribute>
+            </xpath>
+            <xpath expr="//notebook/page[2]" position="attributes">
+                <attribute name="invisible">False</attribute>
+            </xpath>
+            <xpath expr="//group[@name='sale_shipping']" position="attributes">
+                <attribute name="groups">base.group_system</attribute>
+            </xpath>
+            <xpath expr="//group[@name='sale_reporting']" position="attributes">
+                <attribute name="groups">base.group_system</attribute>
+            </xpath>
+            <xpath expr="//group[@name='sale_info']" position="attributes">
+                <attribute name="groups">base.group_system</attribute>
+            </xpath>
+            <xpath expr="//field[@name='team_id']"
+                   position="attributes">
+                <attribute name="groups">base.group_system</attribute>
+            </xpath>
+            <xpath expr="//field[@name='require_signature']"
+                   position="attributes">
+                <attribute name="groups">base.group_system</attribute>
+            </xpath>
+            <xpath expr="//field[@name='require_payment']"
+                   position="attributes">
+                <attribute name="groups">base.group_system</attribute>
+            </xpath>
+            <xpath expr="//field[@name='reference']"
+                   position="attributes">
+                <attribute name="groups">base.group_system</attribute>
+            </xpath>
+            <xpath expr="//page[@name='order_lines']" position="after">
+                <page string="Account" name="account">
+                </page>
+            </xpath>
+            <xpath expr="//page[@name='account']" position="inside">
+                <xpath expr="//group[@name='sale_header']" position="move"/>
+            </xpath>
+            <xpath expr="//field[@name='user_id']" position="after">
+                <xpath expr="//field[@name='validity_date']" position="move"/>
+                <field name="auto_convert" attrs="{'invisible': [('state', 'in', ['sale', 'done'])]}"/>
+                <field name="payment_status"/>
+                <field name="alternative_name"/>
+                <field name="tax_totals_json" widget="account-tax-totals-field" nolabel="1" invisible="1"/>
+            </xpath>
+            <xpath expr="//group[@name='note_group']" position="before">
+                <div class="oe_right" attrs="{'invisible': [('profit','=', 0)]}">
+                    <label for="profit" string="Profit:"/>
+                    <field name="profit"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="sale_order_form_quote_inherit" model="ir.ui.view">
+        <field name="name">sale.order.form.payment.inherit</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//tree/field[@name='quantity']" position="replace">
+                <field name="service_fee" />
+                <field name="base_cost"/>
+                <field name="expedite_cost"/>
+                <field name="quantity"/>
+            </xpath>
+            <xpath expr="//field[@name='sale_order_option_ids']/tree/field[@name='product_id']" position="attributes">
+                <attribute name="options">{'no_create': True, 'no_edit': True}</attribute>
+            </xpath>
+        </field>
+    </record>
+
+
+    <!-- Warn the user that an email has already been sent for this quote -->
+    <record id="cgs_sale_order_mail_warning" model="ir.ui.view">
+        <field name="name">Mail Warning</field>
+        <field name="model">cgs.sale.order.mail.warning</field>
+        <field name="inherit_id" ref="cgs.custom_popup_wizard_form"/>
+        <field name="arch" type="xml">
+            <form>
+                <footer>
+                    <button name="hit_action_quotation_send" type="object" string="Continue"/>
+                    <button special="cancel" string="Cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="cgs_view_quote_tree" model="ir.ui.view">
+        <field name="name">Order Tree</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_quotation_tree"/>
+        <field name="arch" type="xml">
+            <field name="name" position="after">
+                <field name="matter_number" string="Matter #" optional="show"/>
+                <field name="ordered_for_id" optional="show"/>
+            </field>
+            <field name="invoice_status" position="before">
+                <field name="payment_status" optional="show"/>
+            </field>
+            <field name="name" position="attributes">
+                <attribute name="invisible">True</attribute>
+            </field>
+            <field name="state" position="attributes">
+                <attribute name="string">Order Status</attribute>
+            </field>
+            <field name="invoice_status" position="attributes">
+                <attribute name="optional">show</attribute>
+            </field>
+            <field name="invoice_status" position="after">
+                <field name="legacy_id" optional="hide"/>
+            </field>
+            <field name="team_id" position="attributes">
+                <attribute name="invisible">True</attribute>
+            </field>
+            <field name="tag_ids" position="attributes">
+                <attribute name="invisible">True</attribute>
+            </field>
+            <field name="amount_untaxed" position="attributes">
+                <attribute name="invisible">True</attribute>
+            </field>
+            <field name="amount_tax" position="attributes">
+                <attribute name="invisible">True</attribute>
+            </field>
+            <field name="create_date" position="attributes">
+                <attribute name="invisible">True</attribute>
+            </field>
+            <field name="commitment_date" position="attributes">
+                <attribute name="invisible">True</attribute>
+            </field>
+            <field name="expected_date" position="attributes">
+                <attribute name="invisible">True</attribute>
+            </field>
+            <field name="user_id" position="attributes">
+                <attribute name="string">Account Manager</attribute>
+            </field>
+            <field name="activity_ids" position="attributes">
+                <attribute name="invisible">True</attribute>
+            </field>
+            <field name="company_id" position="after">
+                <field name="profit" optional="hide" sum="Total Profit"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="cgs_view_order_tree" model="ir.ui.view">
+        <field name="name">Order Treee</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_tree"/>
+        <field name="arch" type="xml">
+            <field name="user_id" position="attributes">
+                <attribute name="string">Account Manager</attribute>
+            </field>
+            <field name="activity_ids" position="attributes">
+                <attribute name="invisible">True</attribute>
+            </field>
+            <field name="company_id" position="after">
+                <field name="profit" optional="hide" sum="Total Profit"/>
+            </field>
+        </field>
+    </record>
+
+
+    <record id="view_sales_order_filter_cgs" model="ir.ui.view">
+        <field name="name">sale.order.cgs.search.view</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.sale_order_view_search_inherit_quotation"/>
+        <field name="mode">primary</field>
+        <field name="priority">32</field>
+        <field name="arch" type="xml">
+            <field name="name" position="after">
+                <field name="matter_number"/>
+                <field name="ordered_for_id"/>
+                <field name="date_expected"/>
+            </field>
+            <field name="user_id" position="after">
+                <field name="amount_total"/>
+                <field name="state"/>
+                <field name="invoice_status"/>
+                <field name="legacy_id"/>
+                <field name="tag_ids"/>
+            </field>
+            <xpath expr="//field[@name='team_id']" position="attributes">
+                <attribute name="invisible">True</attribute>
+            </xpath>
+            <xpath expr="//field[@name='campaign_id']" position="attributes">
+                <attribute name="invisible">True</attribute>
+            </xpath>
+            <xpath expr="//filter[@name='my_quotation']" position="replace">
+                <filter string="My Orders" name="my_orders" domain="[('user_id', '=', uid)]"/>
+            </xpath>
+            <xpath expr="//field[@name='order_line']" position="attributes">
+                <attribute name="string">Service</attribute>
+            </xpath>
+            <xpath expr="//filter[@name='salesperson']" position="attributes">
+                <attribute name="string">Account Manager</attribute>
+            </xpath>
+            <xpath expr="//filter[@name='customer']" position="replace">
+                <filter name="account" string="Ordered For" domain="[]" context="{'group_by': 'ordered_for_id'}"/>
+            </xpath>
+            <xpath expr="//filter[@name='draft']" position="replace">
+                <filter name="draft" domain="[('state', '=', 'draft')]" string="Quotations"/>
+            </xpath>
+            <xpath expr="//filter[@name='filter_create_date']" position="replace">
+                <filter string="Order Date" name="filter_create_date" date="date_order"/>
+            </xpath>
+            <xpath expr="//filter[@name='draft']" position="after">
+                <filter name="sent" domain="[('state', '=', 'sent')]" string="Sent Quotations"/>
+                <filter name="not_cancelled" domain="[('state', '!=', 'cancel')]" string="Not Cancelled"/>
+                <filter name="cancelled" domain="[('state', '=', 'cancel')]" string="Cancelled"/>
+                <separator/>
+                <filter name="renewable" domain="[('auto_convert', '=', True)]" string="Renewal Order"/>
+                <filter name="transactional" domain="[('auto_convert', '=', False)]" string="Transactional Order"/>
+                <separator/>
+                <filter string="Paid" name="paid" domain="[('payment_status','=','paid')]"/>
+                <filter string="Partially Paid" name="partially_paid"
+                        domain="[('payment_status','=','partially_paid')]"/>
+                <filter string="Unpaid" name="unpaid" domain="[('payment_status','=','unpaid')]"/>
+                <separator/>
+            </xpath>
+
+            <group expand="0" string="Group By">
+                    <filter name="name" domain="[]" context="{'group_by': 'name'}"/>
+                    <filter name="matter_number" domain="[]" context="{'group_by': 'matter_number'}"/>
+                    <filter name="company_id" domain="[]" context="{'group_by': 'company_id'}"/>
+                    <filter name="amount_total" domain="[]" context="{'group_by': 'amount_total'}"/>
+                    <filter name="state" domain="[]" context="{'group_by': 'state'}"/>
+                    <filter name="payment_status" domain="[]" context="{'group_by': 'payment_status'}"/>
+                    <filter name="invoice_status" domain="[]" context="{'group_by': 'invoice_status'}"/>
+                    <filter name="tag_ids" domain="[]" context="{'group_by': 'tag_ids'}"/>
+                </group>
+
+
+
+        </field>
+    </record>
+
+    <record id="action_account_orders" model="ir.actions.act_window">
+        <field name="name">Orders</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">sale.order</field>
+        <field name="view_id" ref="sale.view_quotation_tree_with_onboarding"/>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_sales_order_filter_cgs"/>
+        <field name="context">{'search_default_ordered_for_id': active_id, 'default_ordered_for_id': active_id,
+                               'search_default_not_cancelled': 1}</field>
+    </record>
+
+</odoo>

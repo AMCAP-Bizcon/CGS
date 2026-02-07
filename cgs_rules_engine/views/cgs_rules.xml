@@ -1,0 +1,115 @@
+<odoo>
+    <record id="view_cgs_rule_form_delete" model="ir.ui.view">
+        <field name="name">cgs.rules.form</field>
+        <field name="model">cgs.routing.rules</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <form string="CGS Rules" edit="false" create="false" delete="false" duplicate="false">
+                Are you sure you want to delete this record?
+                <footer>
+                    <button string="Yes" class="btn-primary" type="object" name="action_unlink"/>
+                    <button string="No" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_cgs_rules_delete" model="ir.actions.act_window">
+        <field name="name">Rules</field>
+        <field name="res_model">cgs.routing.rules</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_cgs_rule_form_delete"/>
+        <field name="target">new</field>
+    </record>
+
+    <record id="view_tree_cgs_rule" model="ir.ui.view">
+        <field name="name">cgs.rules.tree</field>
+        <field name="model">cgs.routing.rules</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="sequence" string="Priority"/>
+                <field name="name" string="Rule Name"/>
+                <field name="create_uid" readonly="1" string="Created By" />
+                <field name="create_date" readonly="1" string="Created Date" />
+                <field name="account_id" context="{'default_account_id': account_id, 'importing': True}" invisible="1"/>
+                <field name="condition_count" string="Conditions"/>
+                <button name="confirm_unlink" type="object" class="fa fa-trash-o" title="Delete Rule"/>
+                <field name="sequence" widget="handle"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_form_cgs_rule" model="ir.ui.view">
+        <field name="name">cgs.rules.form</field>
+        <field name="model">cgs.routing.rules</field>
+        <field name="arch" type="xml">
+            <form string="New Rule" delete="false" duplicate="false" >
+                <sheet>
+                    <div class="rule-sheet-container">
+                    <div class="rule-section">
+                        <group>
+                            <field name="show_invoice" invisible="1"/>
+                            <field name="name" placeholder="Enter Rule Name"/>
+                            <field name="delivery_method" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="delivery_options"  widget="many2many_checkboxes" string="Delivery Options" attrs="{'invisible': [('show_invoice', '=', False)]}"/>
+                            <field name="pdf_csv_sort_default" widget="selection" attrs="{'invisible': [('show_invoice', '=', False)], 'required': [('show_invoice', '=', True)]}" />
+                            <field name="invoice_template" attrs="{'invisible': [('show_invoice', '=', False)]}"/>
+                        </group>
+                    </div>
+
+                    <notebook>
+                        <page string="Rule Conditions">
+                            <field name="condition_ids" widget="one2many_list" options="{'no_create': True}" placeholder="Select conditions"
+                                context="{'tree_view_ref': 'cgs_rules_engine.view_cgs_conditions_popup_tree'}">
+                                 <tree>
+                                        <field name="name"/>
+                                        <field name="routing_condition_field_type" string="Attribute"/>
+                                        <field name="number_of_values"/>
+                                    </tree>
+                            </field>
+                        </page>
+                    </notebook>
+
+                    <div class="rule-section">
+                                <group>
+                                    <field name="account_id" invisible="1"/>
+                                    <field name="routing_type" invisible="1"/>
+                                    <field name="to_recipients" string="To Recipients" widget="many2many_tags" options="{'no_quick_create': True}" context="{'show_email':True, 'default_account_id': account_id, 'importing': True}"/>
+                                    <field name="cc_recipients" string="CC Recipients" widget="many2many_tags" options="{'no_quick_create': True}" context="{'show_email':True, 'default_account_id': account_id, 'importing': True}"/>
+                                </group>
+                                <group col="2">
+                                        <group>
+                                            <field name="title" />
+                                            <field name="company_name"/>
+                                            <field name="firstname" string="First Name"/>
+                                            <field name="lastname" string="Last Name"/>
+                                            <field name="address1" />
+                                        </group>
+                                        <group>
+                                            <field name="address2" />
+                                            <field name="city" />
+                                            <field name="state" options="{'no_create': True, 'no_open': True, 'no_quick_create' : True}"/>
+                                            <field name="zip" />
+                                            <field name="country" options="{'no_create': True, 'no_open': True, 'no_quick_create' : True}"/>
+                                        </group>
+                                </group>
+                        <separator string=""/>
+                    </div>
+                </div>
+                </sheet>
+                <group colspan="2">
+                            <div class="oe_chatter">
+                                <field name="message_ids" widget="mail_thread" options="{'disable_message_subtypes': True, 'no_activity': True, 'no_message': True}"/>
+                            </div>
+                </group>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_rule_view" model="ir.actions.act_window">
+        <field name="name">Rules</field>
+        <field name="res_model">cgs.routing.rules</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{'default_account_id': active_id, 'importing': True}</field>
+    </record>
+</odoo>

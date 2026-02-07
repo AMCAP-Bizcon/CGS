@@ -1,0 +1,13 @@
+<record id="view_cgs_order_wizard_coa_line_tree" model="ir.ui.view">
+    <field name="name">cgs.order.wizard.coa.line.tree</field>
+    <field name="model">cgs.order.wizard.coa.line</field>
+    <field name="arch" type="xml">
+        <tree editable="bottom">
+            <field name="entity_id"/>
+            <field name="matter_number"/>
+            <field name="domestic_jurisdiction_id"/>
+            <field name="foreign_jurisdiction_ids"/>
+            <field name="filing_speed_id"/>
+        </tree>
+    </field>
+</record>

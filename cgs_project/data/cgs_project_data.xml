@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="project_type_01" model="cgs.project.type">
+            <field name="name">Change of Agent</field>
+        </record>
+        <record id="project_type_02" model="cgs.project.type">
+            <field name="name">Change of Name</field>
+        </record>
+        <record id="project_type_03" model="cgs.project.type">
+            <field name="name">Change of Director &amp; Officers</field>
+        </record>
+        <record id="project_type_04" model="cgs.project.type">
+            <field name="name">Foreign Qualifications</field>
+        </record>
+        <record id="project_type_05" model="cgs.project.type">
+            <field name="name">Formations</field>
+        </record>
+        <record id="project_type_06" model="cgs.project.type">
+            <field name="name">Due Diligence</field>
+        </record>
+        <record id="project_type_07" model="cgs.project.type">
+            <field name="name">Due Diligence Clean Up</field>
+        </record>
+        <record id="project_type_08" model="cgs.project.type">
+            <field name="name">Document Retrieval</field>
+        </record>
+        <record id="project_type_09" model="cgs.project.type">
+            <field name="name">Renewals</field>
+        </record>
+        <record id="project_type_10" model="cgs.project.type">
+            <field name="name">Other</field>
+        </record>
+        <record id="project_type_11" model="cgs.project.type">
+            <field name="name">UCC Search/ Filing</field>
+        </record>
+        <record id="project_type_12" model="cgs.project.type">
+            <field name="name">DBA Services</field>
+        </record>
+        <record id="project_type_13" model="cgs.project.type">
+            <field name="name">Audit</field>
+        </record>
+    </data>
+</odoo>

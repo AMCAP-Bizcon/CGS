@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<odoo>
+
+    <menuitem id="cgs_governance_collector_menu"
+              name="Governance Collector Admin"
+              parent="cgs_entity.cgs_entity_menu_root"
+              sequence="99"
+    />
+
+    <menuitem id="cgs_governance_collector_authorize_user_menu"
+              name="Authorize User"
+              action="cgs_governance_collector_authorize_user_action"
+              parent="cgs_governance_collector_menu"
+              sequence="1"
+    />
+
+    <menuitem id="cgs_governance_collector_upload_governance_menu"
+              name="Upload Governance"
+              action="cgs_governance_collector_upload_governance_action"
+              groups="base.group_erp_manager"
+              parent="cgs_governance_collector_menu"
+              sequence="2"
+    />
+
+    <menuitem id="cgs_governance_collector_update_status_menu"
+              name="Update Status"
+              action="cgs_governance_collector_update_status_action"
+              parent="cgs_governance_collector_menu"
+              sequence="3"
+    />
+</odoo>

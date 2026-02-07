@@ -1,0 +1,242 @@
+<odoo>
+    <data>
+        <record id="cgs_fulfillment_dba_form" model="ir.ui.view">
+            <field name="name">cgs.fulfillment.dba.form</field>
+            <field name="model">cgs.fulfillment.dba</field>
+            <field name="arch" type="xml">
+                <form create="false">
+                    <header>
+                        <field name="is_exception_required" invisible="True"/>
+                        <button name="action_exception_send" class="btn-secondary" type="object"
+                                string="Send Exception Email"
+                                attrs="{'invisible':[('is_exception_required', '=', False )]}"/>
+                        <field name="show_state_link" invisible="True"/>
+                        <button name="action_open_visit_state_link_wizard" class="btn-secondary" type="object"
+                                string="State Links" attrs="{'invisible':[('show_state_link', '=', False )]}"/>
+
+                        <field name="status" widget="statusbar" options="{'clickable': '1'}"/>
+                    </header>
+                    <sheet>
+                        <h1>
+                            <field name="name" readonly="True"/>
+                            <field name="is_ribbon" invisible="1"/>
+                            <widget name="web_ribbon" title="Waiting For Vendor" bg_color="bg-primary"
+                                    attrs="{'invisible': [('is_ribbon', '=', False)]}"/>
+
+                        </h1>
+                        <group>
+                            <group>
+                                <field name="parent_id" invisible="1"/>
+                                <label for="ro_fulfillment_ordered_by_id"/>
+                                <div class="o_row">
+                                    <field name="ro_fulfillment_ordered_by_id" class="copy_field"
+                                       context="{'form_view_ref': 'cgs_account.cgs_account_view_contact_form'}"/>
+                                    <a onclick="copyToClipboard('ro_fulfillment_ordered_by_id')" attrs="{'invisible': [('ro_fulfillment_ordered_by_id', 'in', [False, ''])]}" href="#" title="Copy to Clipboard">
+                                        <i class="fa fa-clipboard"/>
+                                    </a>
+                                </div>
+                                <label for="account_id"/>
+                                <div class="o_row">
+                                    <field name="account_id" class="copy_field"
+                                       context="{'form_view_ref': 'cgs_account.cgs_account_view_form'}"/>
+                                    <a onclick="copyToClipboard('account_id')" attrs="{'invisible': [('account_id', 'in', [False, ''])]}" href="#" title="Copy to Clipboard">
+                                        <i class="fa fa-clipboard"/>
+                                    </a>
+                                </div>
+                                <field name="parent_account"/>
+                                <label for="order_id"/>
+                                <div class="o_row">
+                                    <field name="order_id" class="copy_field"/>
+                                    <a onclick="copyToClipboard('order_id')" attrs="{'invisible': [('order_id', 'in', [False, ''])]}" href="#" title="Copy to Clipboard">
+                                        <i class="fa fa-clipboard"/>
+                                    </a>
+                                </div>
+                                <field name="quantity"/>
+                                <field name="carrier_service" />
+                                <field name="tracking_number"/>
+                                <label for="entity_id"/>
+                                <div class="o_row">
+                                    <field name="entity_id" class="copy_field"/>
+                                    <a onclick="copyToClipboard('entity_id')" attrs="{'invisible': [('entity_id', 'in', [False, ''])]}" href="#" title="Copy to Clipboard">
+                                        <i class="fa fa-clipboard"/>
+                                    </a>
+                                </div>
+                                <field name="entity_previous_name" />
+                                <field name="domestic_jurisdiction_link" invisible="1"/>
+                                <label for="domestic_jurisdiction" string="Domestic Jurisdiction"/>
+                                <div class="o_row">
+                                    <field name="domestic_jurisdiction" options="{'no_create': True, 'no_open': True}"/>
+                                    <button name="action_open_domestic_jurisdiction_link" attrs="{'invisible':[('domestic_jurisdiction_link', '=', '' )]}"
+                                            type="object" title="Open Name Search" class="btn-link o_icon_button" icon="fa-external-link"/>
+                                </div>
+                                <field name="entity_unit_id" groups="base.group_system"></field>
+                                <label for="item_number"/>
+                                <div class="o_row">
+                                    <field name="item_number" class="copy_field"/>
+                                    <a onclick="copyToClipboard('item_number')" attrs="{'invisible': [('item_number', 'in', [False, ''])]}" href="#" title="Copy to Clipboard">
+                                        <i class="fa fa-clipboard"/>
+                                    </a>
+                                </div>
+                                <field name="jurisdiction_ptav_link" invisible="1"/>
+                                <label for="jurisdiction_ptav_id" string="Jurisdiction"/>
+                                <div class="o_row">
+                                    <field name="jurisdiction_ptav_id" options="{'no_create': True, 'no_open': True}"/>
+                                    <button name="action_open_jurisdiction_link" attrs="{'invisible':[('jurisdiction_ptav_link', '=', '' )]}"
+                                            type="object" title="Open Name Search" class="btn-link o_icon_button" icon="fa-external-link"/>
+                                </div>
+                                <field name="filing_speed_id" options="{'no_create': True, 'no_open': True}"></field>
+                                <field name="currency_id" invisible="True"/>
+                                <field name="confirmation_number"/>
+                                <field name="base_cost"/>
+                                <field name="expedited_cost"/>
+                                <field name="state_cost"/>
+                            </group>
+
+
+                            <group col="2">
+                                <field name="action_required_reason_id" attrs="{'readonly':[('status', '!=', 'action_required')]}" options="{'no_open': True}"/>
+                                <field name="automation_status"/>
+                                <field name="is_document_number_set" invisible="True"/>
+                                <field name="is_filing_date_set" invisible="True"/>
+                                <field name="is_evidence_required" invisible="True"/>
+                                <field name="specialist_id" options="{'no_create': True, 'no_create_edit': True}"/>
+                                <field name="supported_vendor_ids" invisible="True"/>
+                                <field name="vendor" options="{'no_create': True}" context="{'form_view_ref': 'cgs_account.cgs_account_view_form', 'default_cgs_type': 'vendor','default_size' : 'service_provider'}"/>
+                                <field name="vendor_emailed"/>
+                                <field name="company_id" invisible="True"/>
+                                <field name="document_number" required="False"
+                                       attrs="{'readonly': [('is_document_number_set','=',True)]}"/>
+                                <field name="filing_date" required="False"
+                                       attrs="{'readonly': [('is_filing_date_set','=',True)]}"/>
+                                <field name="dba_name" string="DBA Name" required="True"/>
+                                <field name="authority_type" attrs="{'invisible' : [('is_county_only', '=', True)]}"/>
+                                <field name="is_county_only" invisible="1"/>
+                                <field name="authority_county" string="Authority"
+                                       attrs="{'invisible' : [('is_county_only', '=', False)], 'required' : [('is_county_only', '=', True)]}"/>
+                                <field name="authority_char" string="Authority"
+                                       attrs="{'invisible' : [('is_county_only', '=', True)],
+                                            'required' : [('authority_type', '!=', 'state'),('is_county_only', '=', False)]}"/>
+                                <field name="is_dba_cancellation" invisible="1"/>
+                                <field name="no_expiration"  attrs="{'invisible' : [('is_dba_cancellation', '=', True)]}"/>
+                                <field name="dba_posted_date"
+                                       attrs="{'required' : ['|', ('status', '=', 'ready_for_delivery'), ('status', '=', 'complete')]}"/>
+                                <field name="expiration_date" attrs="{'readonly': [('no_expiration', '=', True)],  'required' : [('is_dba_cancellation', '=', False),
+                                                                        ('no_expiration', '=', False), ('status', 'in', ['ready_for_delivery', 'complete'])]}"/>
+                                <field name="no_evidence_reason"
+                                       attrs="{'required': [('is_evidence_required', '=', True)]}"/>
+                                <field name="dba_pa_address"/>
+                                <field name="dba_ma_address"/>
+
+                            </group>
+                        </group>
+
+                        <notebook>
+                            <page string="Evidence">
+                                <field name="entity_unit_jurisdiction_id" invisible="1"/>
+                                <field name="evidence_ids"
+                                       context="{'default_entity_id': entity_id, 'default_jurisdiction_id': entity_unit_jurisdiction_id, 'default_fulfillment_workflow_id': active_id}">
+                                    <tree>
+                                        <field name="attachment_ids" widget="many2many_binary" filename="filename"/>
+                                        <field name="visible_type"/>
+                                        <field name="write_date" string="Posted Date"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="Entity Notes">
+                                <field name="notes"/>
+                            </page>
+                            <page string="Order Notes">
+                                <field name="order_message_ids" options="{'no_create': True, 'no_open': True}">
+                                    <tree>
+                                        <field name="date"/>
+                                        <field name="author_id"/>
+                                        <field name="body" string="Note"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="Disbursements">
+                                <field name="disbursement_ids">
+                                    <tree string="Disbursements"
+                                          editable="top" create="1" delete="0" no_open="1">
+                                        <field name="id" readonly="1" invisible="1"/>
+                                        <field name="company_id" readonly="1" invisible="1"/>
+                                        <field name="currency_id" invisible="1"/>
+                                        <field name="payment_method_id"/>
+                                        <field name="check_number"/>
+                                        <field name="date"/>
+                                        <field name="amount"/>
+                                        <field name="payee_id"/>
+                                        <field name="create_date" optional="show"/>
+                                        <field name="write_date" optional="show"/>
+                                        <field name="write_uid" optional="show"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="Email Exceptions">
+                                <field name="fulfillment_exceptions">
+                                    <tree string="Exceptions" default_order="exception_date desc"
+                                          create="0" delete="0" no_open="1">
+                                        <field name="id" readonly="1" invisible="1"/>
+                                        <field name="display_name" readonly="1"/>
+                                        <field name="exception_date" readonly="1"/>
+                                        <field name="resolved_date" readonly="0"/>
+                                        <field name="is_resolved" readonly="0" invisible="1"/>
+                                    </tree>
+                                </field>
+                            </page>
+                           <!-- <page string="Supporting Documents">
+                                 <field name="supporting_document_ids">
+                                    <tree>
+                                        <field name="entity_id" invisible="1"/>
+                                        <field name="write_date" string="Uploaded Date"/>
+                                        <field name="jurisdiction_id" attrs="{'readonly': [('jurisdiction_id','=',True)]}"/>
+                                        <field name="type" required="1"/>
+                                        <field name="attachment_ids" widget="many2many_binary" filename="filename" required="1"/>
+                                    </tree>
+                                </field>
+                            </page>-->
+                            <page string="DBA Rules">
+                                <group>
+                                    <group col="1">
+                                        <field name="dba_jurisdiction_id"/>
+                                        <field name="dba_signature_requirement" />
+                                        <field name="dba_term" />
+                                    </group>
+                                    <group col="2">
+                                        <field name="dba_filing_type" />
+                                        <field name="dba_original_signature" />
+                                        <field name="dba_address_requirement" />
+                                        <field name="dba_name_availability" />
+                                    </group>
+                                    <group cols="1">
+                                        <field name="dba_notes"/>
+                                    </group>
+                                </group>
+                            </page>
+                            <page string="Supporting Documents" eval_string="'Supporting Documents (' + str(record.supporting_document_ids.count) + ')'">
+                                <field name="supporting_document_ids"
+                                       context="{'default_fulfillment_workflow_id': parent_id}">
+                                    <tree>
+                                        <field name="entity_id" invisible="1"/>
+                                        <field name="fulfillment_workflow_id" invisible="1"/>
+                                        <field name="write_date" string="Uploaded Date"/>
+                                        <field name="jurisdiction_id" attrs="{'readonly': [('jurisdiction_id','=',True)]}"/>
+                                        <field name="type" required="1"/>
+                                        <field name="file" widget="binary" filename="filename" required="1"/>
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+
+    </data>
+</odoo>

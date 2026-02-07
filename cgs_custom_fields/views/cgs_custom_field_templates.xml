@@ -1,0 +1,27 @@
+<odoo>
+  <template id="cgs_custom_field_values_view">
+    <t t-if="object.custom_field_value_ids">
+      <t t-foreach="object.custom_field_value_ids" t-as="val">
+        <div style="margin-top: 6px;">
+          <label style="font-weight: bold; display: inline-block; width: 150px;">
+            <t t-esc="val.field_id.name"/>
+          </label>
+          <span>
+            <t t-if="val.field_type == 'checkbox'">
+              <t t-esc="val.value_boolean and 'Yes' or 'No'"/>
+            </t>
+            <t t-elif="val.value_text">
+              <t t-esc="val.value_text"/>
+            </t>
+            <t t-else="">
+              <t t-esc="val.value_selection"/>
+            </t>
+          </span>
+        </div>
+      </t>
+    </t>
+    <t t-if="not object.custom_field_value_ids">
+      <i>No custom field values</i>
+    </t>
+  </template>
+</odoo>

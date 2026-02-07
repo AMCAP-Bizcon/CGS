@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<odoo>
+    <record id="cgs_boat_view_form" model="ir.ui.view">
+        <field name="name">cgs.boat.form</field>
+        <field name="model">cgs.boat</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group colspan="4" col="4">
+                        <group colspan="2">
+                            <label for="item_number"/>
+                            <div class="o_row">
+                                <field name="item_number" class="copy_field"/>
+                                <a onclick="copyToClipboard('item_number')" attrs="{'invisible': [('item_number', 'in', [False, ''])]}" href="#" title="Copy to Clipboard">
+                                    <i class="fa fa-clipboard"/>
+                                </a>
+                            </div>
+                            <field name="name" attrs="{'required': True}"/>
+                            <field name="length" attrs="{'required': True}"/>
+                            <field name="duration" attrs="{'required': True}"/>
+                        </group>
+                        <group colspan="2">
+                            <field name="status" invisible="context.get('hide_status')"/>
+                            <field name="is_filing_required" invisible="1"/>
+                            <field name="dl_number"/>
+                            <field name="filing_date" attrs="{'required': [('is_filing_required', '=', True)]}"/>
+                            <field name="expiration_date" attrs="{'required': [('is_filing_required', '=', True)]}"/>
+                        </group>
+                    </group>
+                </sheet>
+
+            </form>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,49 @@
+<?xml version="1.0"?>
+<odoo>
+    <record id="cgs_entity_dba_view_form" model="ir.ui.view">
+        <field name="name">cgs.dba.form</field>
+        <field name="model">cgs.entity.dba</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group colspan="2">
+                        <group col="1">
+                            <field name="item_number" invisible="True"/>
+                            <field name="name" attrs="{'required' : True}"/>
+                            <field name="jurisdiction_id" options="{'no_create': True, 'no_open': True, 'required' : True}"
+                                    attrs="{'readonly' : [('item_number', '!=', False)]}"/>
+                            <field name="authority_type" attrs="{'invisible' : [('is_county_only', '=', True)]}"/>
+                            <field name="is_county_only" invisible="1"/>
+                            <field name="authority_county" string="Authority"
+                                   attrs="{'invisible' : [('is_county_only', '=', False)], 'required' : [('is_county_only', '=', True)]}"/>
+
+                            <field name="authority_char" string="Authority"
+                                   attrs="{'invisible' : [('is_county_only', '=', True)],
+                                            'required' : [('authority_type', '!=', 'state'),('is_county_only', '=', False)]}"/>
+
+                            <field name="account_id" invisible="1"/>
+                            <field name="pa_address"
+                                   widget="res_partner_many2one"
+                                   context="{'show_address_only': True, 'address_inline': True,'without_company': True, 'form_view_ref': 'cgs_entity.res_partner_form_address', 'default_cgs_type': 'address', 'default_account_id': account_id}"
+                                   options="{'always_reload': True, 'no_quick_create' : True}"/>
+                            <field name="ma_address"
+                                   widget="res_partner_many2one"
+                                   context="{'show_address_only': True, 'form_view_ref': 'cgs_entity.res_partner_form_address', 'default_cgs_type': 'address', 'default_account_id': account_id}"
+                                   options="{'always_reload': True, 'no_quick_create' : True, 'highlight_first_line': True}"/>
+                            <field name="authority" invisible="1"/>
+                        </group>
+                        <group col="2">
+                            <field name="is_filing_required" invisible="1"/>
+                            <field name="status" invisible="context.get('hide_status')"/>
+                            <field name="posted_date" attrs="{'required': [('is_filing_required', '=', True)]}"/>
+                            <field name="expiration_date"
+                                   attrs="{'required': [('is_filing_required', '=', True),('no_expiration', '=', False)], 'readonly': [('no_expiration', '=', True)]}"/>
+                            <field name="no_expiration"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+</odoo>

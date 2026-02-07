@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="report_commissions">
+        <t t-call="web.html_container">
+            <t t-set="data_report_margin_top" t-value="12"/>
+            <t t-set="data_report_header_spacing" t-value="9"/>
+            <t t-set="data_report_dpi" t-value="110"/>
+            <t t-call="web.internal_layout">
+                <div class="page">
+                    <h2 class="text-center">Commissions Report</h2>
+
+                    <div class="row mt32">
+                        <div class="col-3" t-if="data.get('fiscal_year')">
+                            <strong>Fiscal Year:</strong>
+                            <span t-out="data['fiscal_year']"/>
+                        </div>
+                        <div class="col-3" t-if="data.get('quarter')">
+                            <strong>Quarter:</strong>
+                            <span t-out="data['quarter']"/>
+                        </div>
+                    </div>
+
+                    <table class="table table-sm table-reports o_main_table">
+                        <thead>
+                            <tr>
+                                <th>Employee ID</th>
+                                <th>Employee First Name</th>
+                                <th>Employee Last Name</th>
+                                <th>Sale Team</th>
+                                <th class="text-right">Salesperson Commission</th>
+                                <th class="text-right">Team Leads Commission</th>
+                                <th class="text-right">Total Commissions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="lines" t-as="team_data">
+                                <t t-set="team" t-value="team_data['team']"/>
+                                <tr t-if="team.user_id or team_data['commission']">
+                                    <th/>
+                                    <t t-if="team.user_id.first_name">
+                                        <th>
+                                            <span t-field="team.user_id.first_name"/>
+                                        </th>
+                                        <th>
+                                            <span t-field="team.user_id.last_name"/>
+                                        </th>
+                                    </t>
+                                    <t t-else="">
+                                        <th colspan="2">
+                                            <span t-field="team.user_id.name"/>
+                                        </th>
+                                    </t>
+                                    <th>
+                                        <span t-field="team.display_name"/>
+                                    </th>
+                                    <th class="text-right">
+                                        <span t-out="team_data['commission']" t-options="{'widget': 'monetary', 'display_currency': res_company.currency_id}"/>
+                                    </th>
+                                    <th class="text-right">
+                                        <span t-out="team_data['lead_commission']" t-options="{'widget': 'monetary', 'display_currency': res_company.currency_id}"/>
+                                    </th>
+                                    <th class="text-right">
+                                        <span t-out="team_data['lead_total_commission']" t-options="{'widget': 'monetary', 'display_currency': res_company.currency_id}"/>
+                                    </th>
+                                </tr>
+                                <tr t-foreach="team_data['members']" t-as="line">
+                                    <t t-set="user" t-value="line['user']"/>
+                                    <td/>
+
+                                    <t t-if="user.first_name">
+                                        <td>
+                                            <span t-field="user.first_name"/>
+                                        </td>
+                                        <td>
+                                            <span t-field="user.last_name"/>
+                                        </td>
+                                    </t>
+                                    <t t-else="">
+                                        <td colspan="2">
+                                            <span t-field="user.name"/>
+                                        </td>
+                                    </t>
+                                    <td>
+                                        <span t-field="team.display_name"/>
+                                    </td>
+                                    <td class="text-right">
+                                        <span t-out="line['commission']" t-options="{'widget': 'monetary', 'display_currency': res_company.currency_id}"/>
+                                    </td>
+                                    <td class="text-right">
+                                        <span t-out="0.00" t-options="{'widget': 'monetary', 'display_currency': res_company.currency_id}"/>
+                                    </td>
+                                    <td class="text-right">
+                                        <span t-out="line['commission']" t-options="{'widget': 'monetary', 'display_currency': res_company.currency_id}"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th/>
+                                    <th colspan="2">TEAM TOTAL</th>
+                                    <th>
+                                        <span t-field="team.display_name"/>
+                                    </th>
+                                    <th class="text-right">
+                                        <span t-out="team_data['total_commission']" t-options="{'widget': 'monetary', 'display_currency': res_company.currency_id}"/>
+                                    </th>
+                                    <th class="text-right">
+                                        <span t-out="team_data['lead_commission']" t-options="{'widget': 'monetary', 'display_currency': res_company.currency_id}"/>
+                                    </th>
+                                    <th class="text-right">
+                                        <span t-out="team_data['total_commission'] + team_data['lead_commission']" t-options="{'widget': 'monetary', 'display_currency': res_company.currency_id}"/>
+                                    </th>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+                </div>
+            </t>
+        </t>
+    </template>
+
+    <data>
+        <record id="action_report_commissions" model="ir.actions.report">
+            <field name="name">Commissions Report</field>
+            <field name="model">commissions.report.wizard</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">cgs_sales_report.report_commissions</field>
+            <field name="report_file">cgs_sales_report.report_commissions</field>
+        </record>
+
+        <record id="action_report_commissions_excel" model="ir.actions.report">
+            <field name="name">Commissions Report</field>
+            <field name="model">commissions.report.wizard</field>
+            <field name="report_type">xlsx</field>
+            <field name="report_name">cgs_sales_report.commissions_excel</field>
+            <field name="report_file">cgs_sales_report.commissions_excel</field>
+            <field name="attachment_use">False</field>
+        </record>
+    </data>
+</odoo>

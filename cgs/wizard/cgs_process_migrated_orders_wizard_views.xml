@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <!-- Extension of Confirm Order Wizard, specifically for processing migrated orders  -->
+  <record id="view_cgs_order_process_migrated_wizard" model="ir.ui.view">
+    <field name="name">Confirm and Process Migrated Orders</field>
+    <field name="model">cgs.order.process.migrated.wizard</field>
+    <field name="arch" type="xml">
+      <form string="Process Migrated Orders">
+        <p>
+          <strong>The selected orders should be migrated, historical orders. They will be confirmed and processed according to the options selected below.</strong>
+        </p>
+        <group>
+          <group>
+            <field name="is_admin" invisible="1"/>
+            <field name="keep_order_date" string="Keep Original Order Date"/>
+            <field name="force_fulfillment_complete" string="Force Fulfillment Complete"/>
+            <field name="force_fully_invoiced" string="Force Fully Invoiced"/>
+            <field name="bypass_external_integrations" string="Bypass External Integrations"/>
+            <field name="batch_size" string="Batch Size"/>
+          </group>
+        </group>
+        <footer>
+          <button name="action_process_migrated_orders" string="Process" class="o_action_process_migrated_orders btn btn-primary"/>
+          <button string="Cancel" class="btn-secondary" special="cancel"/>
+        </footer>
+      </form>
+    </field>
+  </record>
+
+  <record id="action_view_cgs_process_migrated_orders" model="ir.actions.act_window">
+    <field name="name">Process Migrated Orders</field>
+    <field name="res_model">cgs.order.process.migrated.wizard</field>
+    <field name="view_mode">form</field>
+    <field name="target">new</field>
+    <field name="binding_model_id" ref="model_sale_order"/>
+    <field name="binding_view_types">list</field>
+  </record>
+</odoo>

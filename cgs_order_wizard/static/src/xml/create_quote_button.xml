@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<template>
+    <t t-extend="ListView.buttons">
+        <!--        Replace default create order button with button that will open order wizard -->
+        <t t-jquery="button.o_list_button_add" t-operation="replace">
+            <button t-if="widget.modelName == 'sale.order'" class="btn btn-primary o_list_create_quote_button"
+                    type="button">Create Quote</button>
+            <button t-if="widget.modelName != 'sale.order'" class="btn btn-primary o_list_button_add"
+                    type="button">Create</button>
+        </t>
+    </t>
+</template>

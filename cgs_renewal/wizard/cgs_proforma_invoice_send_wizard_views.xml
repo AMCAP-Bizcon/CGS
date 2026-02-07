@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_cgs_proforma_invoice_send_wizard" model="ir.ui.view">
+        <field name="name">Send Proforma</field>
+        <field name="model">cgs.proforma.invoice.send.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Send Quotes">
+                <p>
+                    Are you sure you want to send the Proforma(s) by Email?
+                </p>
+                <footer>
+                    <button name="action_send_proforma_invoice" string="Send" type="object" class="btn btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_view_cgs_proforma_invoice_send_wizard" model="ir.actions.act_window">
+        <field name="name">Send Proforma</field>
+        <field name="res_model">cgs.proforma.invoice.send.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_cgs_proforma_invoice_send_wizard"/>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="model_cgs_proforma_invoice"/>
+        <field name="binding_view_types">list</field>
+    </record>
+</odoo>

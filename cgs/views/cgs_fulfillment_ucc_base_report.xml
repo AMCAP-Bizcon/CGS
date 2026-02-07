@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--    XXX: This template requires to keep compatible with `sorted.lines.mixin` models.-->
+    <template id="ucc_data_table">
+        <table class="table table-sm o_main_table">
+            <thead class="text-body">
+                <tr>
+                    <th>Description</th>
+                    <th>Jurisdiction</th>
+                    <th>Time Frame</th>
+                    <th>Results</th>
+                </tr>
+            </thead>
+            <tbody>
+                <t t-set="section_name" t-value=""/>
+                <t t-set="subsection_name" t-value=""/>
+                <t t-foreach="lines.get_sorted_records()" t-as="line">
+                    <t t-set="current_line" t-value="line.product_id.name + ' - ' + line.jurisdiction_id.name"/>
+                    <thead class="thead-light" t-if="section_name!=line.jurisdiction_id.name or subsection_name!=line.product_id.name">
+                        <tr>
+                            <th colspan="4">
+                                <t t-if="section_name!=line.jurisdiction_id.name">
+                                    <div class=""><strong>Jurisdiction: <span t-field="line.jurisdiction_id.name"/></strong></div>
+                                    <t t-set="section_name" t-value="line.jurisdiction_id.name"/>
+                                    <t t-set="subsection_name" t-value=""/>
+                                </t>
+                                <t t-if="subsection_name!=line.product_id.name">
+                                    <div class="mx-5"><span>Service: <span t-field="line.product_id.name"/></span></div>
+                                    <t t-set="subsection_name" t-value="line.product_id.name"/>
+                                </t>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tr style="font-size: 14px;">
+                        <td>
+                            <div t-field="line.search_term"/>
+                            <t t-if="line.search_reference">
+                                <vid t-field="line.search_reference"/>
+                            </t>
+                        </td>
+                        <td>
+                            <div t-field="line.sub_jurisdiction_id"/>
+                        </td>
+                        <td>
+                            <t t-if="line.search_from_date and not line.search_through_date">
+                                From
+                            </t>
+                            <span t-field="line.search_from_date"/>
+                            <t t-if="line.search_through_date">
+                                Through
+                            </t>
+                            <span t-field="line.search_through_date"/>
+                        </td>
+                        <td>
+                            <span t-field="line.search_result"/>
+                        </td>
+                    </tr>
+                </t>
+            </tbody>
+        </table>
+    </template>
+</odoo>

@@ -1,0 +1,31 @@
+MESSAGE_GROUP_ID = 'cgs.gems.publisher'
+
+ENTITY_API_STATUS_ENABLED_FOR_GEMS_SYNC = ('enabled_for_gems_sync', 'Enabled for GEMS Sync')
+ENTITY_API_STATUS_DISABLED_FOR_GEMS_SYNC = ('disabled_for_gems_sync', 'Disable GEMS Sync')
+ENTITY_API_STATUS_SENT_TO_GEMS = ('sent_to_gems', 'Sent Information to GEMS API')
+ENTITY_API_STATUS_RECEIVED_FROM_GEMS = ('received_from_gems', 'Received Information from GEMS API - Account not enabled')
+ENTITY_API_STATUS_UPDATED_FROM_GEMS = ('updated_from_gems', 'Updated Information from GEMS API')
+ENTITY_API_STATUS_SENT_TO_GEMS_MANUALLY = ('sent_to_gems_manually', 'Sent Information to GEMS Manual')
+GEMS_ENTITY_API_STATUSES = [
+    ENTITY_API_STATUS_ENABLED_FOR_GEMS_SYNC,
+    ENTITY_API_STATUS_DISABLED_FOR_GEMS_SYNC,
+    ENTITY_API_STATUS_SENT_TO_GEMS,
+    ENTITY_API_STATUS_RECEIVED_FROM_GEMS,
+    ENTITY_API_STATUS_UPDATED_FROM_GEMS,
+    ENTITY_API_STATUS_SENT_TO_GEMS_MANUALLY,
+]
+
+ORDER_API_STATUS_PENDING_ENTITY_ID_ASSIGNMENT = ('pending_entity_id_assignment', 'Pending Entity ID assignment')
+ORDER_API_STATUS_PENDING_SYNC_TO_GEMS = ('pending_sync_to_gems', 'Pending Sync to GEMS')
+ORDER_API_STATUS_SENT_TO_GEMS = ('sent_to_gems', 'Sent to GEMS')
+ORDER_API_STATUS_PENDING_RESYNC_WITH_GEMS = ('pending_resync_with_gems', 'Pending ReSync with GEMS')
+ORDER_API_STATUS_DISABLED_FOR_GEMS_SYNC = ('disabled_for_gems_sync', 'Order is not enabled for Sync')
+GEMS_ORDER_API_STATUSES = [
+    ORDER_API_STATUS_PENDING_ENTITY_ID_ASSIGNMENT,
+    ORDER_API_STATUS_PENDING_SYNC_TO_GEMS,
+    ORDER_API_STATUS_SENT_TO_GEMS,
+    ORDER_API_STATUS_PENDING_RESYNC_WITH_GEMS,
+    ORDER_API_STATUS_DISABLED_FOR_GEMS_SYNC,
+]
+
+FILING_SPEED_ROUTINE = "Routine"

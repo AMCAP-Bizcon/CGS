@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_cgs_order_wizard_entity" model="ir.ui.view">
+        <field name="name">cgs.order.wizard.entity.form</field>
+        <field name="model">cgs.order.wizard.entity</field>
+        <field name="arch" type="xml">
+            <form string="Order Type and Entity Selection">
+                <header>
+                    <field name="state" widget="statusbar" options="{'clickable': '1'}"/>
+                </header>
+                <sheet>
+                    <group colspan="2">
+                        <group col="1">
+                            <field name="order_template" required="1"/>
+                            <field name="account_id" invisible="True"/>
+                            <field name="wizard_id" invisible="True"/>
+                        </group>
+                        <group col="2">
+                            <field name="subscription_start_type" widget="radio"
+                                   attrs="{'invisible': [('order_template', 'in', ['document_retrieval', 'ucc_search/filing', 'dba_services', 'audit'])]}"/>
+
+                            <field name="subscription_start_date"
+                                   attrs="{'invisible': [('subscription_start_type', '=', 'jurisdiction_default')],
+                                    'required': [('subscription_start_type', '!=', 'jurisdiction_default')]}"/>
+
+                            <field name="subscription_end_type" widget="radio"
+                                   attrs="{'invisible': [('order_template', 'in', ['document_retrieval', 'ucc_search/filing', 'dba_services', 'audit'])]}"/>
+
+                            <field name="subscription_end_date"
+                                   attrs="{'invisible': [('subscription_end_type', '=', 'anniversary')],
+                                    'required': [('subscription_end_type', '!=', 'anniversary')]}"/>
+                        </group>
+                        <separator string="Entity Information" attrs="{'invisible': [('order_template', 'in', ['audit', 'agent_services'])]}"/>
+                        <field name="entity_selection_ids"
+                            attrs="{'invisible': [('order_template', 'in', ['audit', 'agent_services'])]}"
+                               context="{'default_account_id': account_id}"
+                        >
+                            <tree editable="bottom" multi_edit="1">
+                                <field name="account_id" invisible="True"/>
+                                <field name="status" invisible="True"/>
+                                <field name="entity_id"
+                                    options="{'no_create_edit': False, 'no_open' : True, 'no_quick_create' : True}"
+                                    context="{'form_view_ref': 'cgs_entity.cgs_entity_view_form_min',
+                                        'default_account_id': account_id, 'default_status' : 'transient'}"
+                                    domain="[('account_id', '=', account_id), ('status', '!=', 'cancelled')]"
+                                    attrs="{'column_invisible': [('parent.order_template', '=', 'ucc_search/filing')],
+                                        'required': [('parent.order_template', '!=', 'ucc_search/filing')]}"
+                                />
+
+                                <field name="entity_type" attrs="{'readonly' : [('status', '!=', 'transient')],
+                                    'column_invisible': [('parent.order_template', '=', 'ucc_search/filing')]}"/>
+                                <field name="matter_number"  attrs="{'required': [('parent.order_template', '=', 'ucc_search/filing')]}"/>
+                            </tree>
+                        </field>
+                        <field name="ucc_message" nolabel="1"
+                                   attrs="{'invisible': [('order_template', '!=', 'ucc_search/filing')]}"/>
+                        <span class="width-65" attrs="{'invisible': [('order_template', '!=', 'agent_services')]}">
+                            Note – If you need to do a bulk COA, the recommendation is to select audit and then COA in the quote builder.
+                        </span>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_previous" string="Previous" type="object"/>
+                    <button name="action_next" string="Next" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

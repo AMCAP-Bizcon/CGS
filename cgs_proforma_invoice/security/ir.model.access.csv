@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+read_access_cgs_proforma_invoice,read.access.cgs.proforma.invoice,model_cgs_proforma_invoice,sales_team.group_sale_salesman,1,0,0,0
+access_cgs_proforma_invoice,access.lock.cgs.proforma.invoice,model_cgs_proforma_invoice,sales_team.group_sale_manager,1,1,1,0
+access_am_cgs_proforma_invoice,access.am.cgs.proforma.invoice,model_cgs_proforma_invoice,cgs_account.cgs_account_manager,1,1,1,0
+access_admin_cgs_proforma_invoice,access.admin.cgs.proforma.invoice,model_cgs_proforma_invoice,base.group_system,1,1,1,1

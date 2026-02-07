@@ -1,0 +1,80 @@
+<?xml version="1.0"?>
+<odoo>
+    <record id="view_company_form_inherit_cgs" model="ir.ui.view">
+        <field name="name">res.company.form.inherit.web.partner.cgs</field>
+        <field name="model">res.company</field>
+        <field name="inherit_id" ref="base.view_company_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='vat']" position="before">
+                <field name="business_unit"/>
+            </xpath>
+            <xpath expr="//field[@name='website']" position="after">
+                <field name="terms_url" widget="url"/>
+            </xpath>
+            <xpath expr="//field[@name='currency_id']" position="replace">
+                <field name="em_platform_id" options="{'no_open': True, 'no_create': True}"/>
+            </xpath>
+            <!-- Changing the layout as per new design. Need multiple sections(groups) within the current lhs group.-->
+            <xpath expr="//page[@name='general_info']/group/group[1]" position="attributes">
+                <attribute name="name">custom_company_group</attribute>
+            </xpath>
+            <xpath expr="//group[@name='custom_company_group']" position="before">
+                <group name="company_details" class="customizations_tab">
+                </group>
+            </xpath>
+            <xpath expr="//group[@name='company_details']" position="inside">
+                <xpath expr="//group[@name='custom_company_group']" position="move"/>
+            </xpath>
+            <xpath expr="//group[@name='custom_company_group']" position="after">
+                <group string="Billing Settings">
+                    <field name="property_billing_method_id" options="{'no_open': True, 'no_create': True}" groups="base.group_system"/>
+                    <field name="transactional_billing_method_id" options="{'no_open': True, 'no_create': True}"/>
+                    <field name="sop_billing_method_id" options="{'no_open': True, 'no_create': True}" groups="base.group_system"/>
+                    <field name="renewal_billing_method_id" options="{'no_open': True, 'no_create': True}"/>
+                    <field name="ar_filing_billing_method_id" options="{'no_open': True, 'no_create': True}" groups="base.group_system"/>
+                    <field name="billing_in_arrears_frequency_id" attrs="{'invisible': [('transactional_billing_method_id', '!=', %(cgs.billing_method_in_arrears)d), ('sop_billing_method_id', '!=', %(cgs.billing_method_in_arrears)d), ('renewal_billing_method_id', '!=', %(cgs.billing_method_in_arrears)d), ('ar_filing_billing_method_id', '!=', %(cgs.billing_method_in_arrears)d)]}"/>
+                    <field name="renewal_proforma_required_id" options="{'no_open': True, 'no_create': True}"/>
+                    <field name="currency_id" options="{'no_create': True, 'no_open': True}" id="company_currency" context="{'active_test': False}"/>
+                </group>
+                <group string="Subscription Settings">
+                    <field name="sub_renewal_default" />
+                    <field name="sub_renewal_timing_id" options="{'no_open': True, 'no_create': True}"/>
+                    <field name="yearly_renewal_month" />
+                    <field name="ar_subscription_product" options="{'no_open': True, 'no_create': True}"/>
+                    <field name="ar_filing_timing_id" options="{'no_open': True, 'no_create': True}"/>
+                    <field name="ar_pre_payment_required_id" options="{'no_open': True, 'no_create': True}"/>
+                    <field name="ar_response_deadline_id" options="{'no_open': True, 'no_create': True}"/>
+                </group>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="SOP / Gov Doc Settings" name="sop-gov-docs-settings">
+                    <span>These settings will set defaults for any new Account created within this Business Unit (Company). Accounts can be overridden as needed.</span>
+                    <group string="Service of Process" class="customizations_tab">
+                        <field name="sop_cover_sheet_required_id" options="{'no_open': True, 'no_create': True}"/>
+                        <field name="sop_from_name_id" options="{'no_open': True, 'no_create': True}"/>
+                        <field name="sop_from_email_id" options="{'no_open': True, 'no_create': True}"/>
+                    </group>
+                    <group string="Gov Docs" class="customizations_tab">
+                        <field name="gov_from_name_id" options="{'no_open': True, 'no_create': True}"/>
+                        <field name="gov_from_email_id" options="{'no_open': True, 'no_create': True}"/>
+                    </group>
+                </page>
+            </xpath>
+            <xpath expr="//page[@name='general_info']" position="after">
+                <page string="Branding Defaults" name="branding_defaults">
+                    <group string="Branding Setting Defaults">
+                        <field name="default_from_name_id" options="{'no_open': True, 'no_create': True}"/>
+                        <field name="default_from_email_id" options="{'no_open': True, 'no_create': True}"/>
+                        <field name="header_color" widget="ks_color_dashboard_picker" class="brand-color-picker"/>
+                        <field name="header_logo" string="Primary Logo" widget="image" class="float-left oe_avatar"/>
+                        <field name="brand_signature_line_id" options="{'no_open': True, 'no_create': True}"/>
+                        <field name="co_branded_id" options="{'no_open': True, 'no_create': True}"/>
+                        <field name="cta_button_color" widget="ks_color_dashboard_picker" class="brand-color-picker"/>
+                        <field name="web_help_url_id" options="{'no_open': True, 'no_create': True}"/>
+                        <field name="invoice_help_email_id" options="{'no_open': True, 'no_create': True}"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

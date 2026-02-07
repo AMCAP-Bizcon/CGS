@@ -1,0 +1,19 @@
+<odoo>
+  <record id="view_cgs_entity_form_inherit_custom_field_values" model="ir.ui.view">
+    <field name="name">cgs.entity.form.inherit.custom.field.values</field>
+    <field name="model">cgs.entity</field>
+    <field name="inherit_id" ref="cgs_entity.cgs_entity_view_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//notebook" position="inside">
+        <page string="Custom Fields">
+          <button name="action_open_custom_field_wizard"
+        type="object"
+        string="Set Custom Field Values"
+        class="btn-primary"/>
+            <field name="custom_field_html" readonly="1" widget="html"/>
+
+        </page>
+      </xpath>
+    </field>
+  </record>
+</odoo>

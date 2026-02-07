@@ -1,0 +1,131 @@
+<?xml version="1.0"?>
+<odoo>
+    <record id="cgs_entity_unit_view_form" model="ir.ui.view">
+        <field name="name">cgs.entity.form</field>
+        <field name="model">cgs.entity.unit</field>
+        <field name="arch" type="xml">
+            <form string="Units" duplicate="false">
+                <sheet>
+                    <group colspan="4" col="4">
+                        <field name="account_id" invisible="1"/>
+                        <group colspan="2">
+                            <label for="entity_id"/>
+                            <div class="o_row">
+                                <field name="entity_id" class="copy_field" options="{'no_create': True}"
+                               />
+                                <a onclick="copyToClipboard('entity_id')" attrs="{'invisible': [('entity_id', 'in', [False, ''])]}" href="#" title="Copy to Clipboard">
+                                    <i class="fa fa-clipboard"/>
+                                </a>
+                            </div>
+                            <field name="jurisdiction_id" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="county"/>
+                            <field name="filing_type"/>
+                            <field name="status"/>
+                            <field name="forced_name"/>
+                            <field name="country_id" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="principal_address"
+                                   widget="res_partner_many2one"
+                                   context="{'show_address_only': True, 'address_inline': True,'without_company': True, 'form_view_ref': 'cgs_entity.res_partner_form_address', 'default_cgs_type': 'address', 'default_account_id': account_id}"
+                                   options="{'always_reload': True, 'no_quick_create' : True}"/>
+                            <field name="mailing_address"
+                                   widget="res_partner_many2one"
+                                   context="{'show_address_only': True, 'form_view_ref': 'cgs_entity.res_partner_form_address', 'default_cgs_type': 'address', 'default_account_id': account_id}"
+                                   options="{'always_reload': True, 'no_quick_create' : True, 'highlight_first_line': True}"/>
+                        </group>
+                        <group colspan="2">
+                            <field name="ra_id" context="{'form_view_ref': 'cgs_account.cgs_account_view_contact_form',
+                                    'default_cgs_type': 'address', 'default_type': 'contact',
+                                    'filtered_account_ids': [account_id] }" />
+                            <field name="sos_ra_id" context="{'form_view_ref': 'cgs_account.cgs_account_view_contact_form'}" options="{'no_create': True, 'no_edit': True, 'no_quick_create': True, 'no_create_edit': True}"/>
+                            <field name="state_file_number"/>
+                            <field name="registration_date"/>
+                            <field name="effective_date"/>
+                            <field name="next_filing_date"/>
+                            <field name="termination_date"/>
+                            <field name="prior_registered_agent_name"/>
+                            <field name="prior_registered_agent_address"
+                                   widget="res_partner_many2one"
+                                   context="{'show_address_only': True, 'form_view_ref': 'cgs_entity.res_partner_form_address', 'default_cgs_type': 'address', 'default_account_id': account_id}"
+                                   options="{'always_reload': True, 'no_quick_create' : True, 'highlight_first_line': True}"/>
+                            <field name="ar_applicable"/>
+                            <field name="company_id" invisible="1"/>
+                        </group>
+                        <label for="notes"/>
+                        <field name="notes"/>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="cgs_entity_unit_view_search" model="ir.ui.view">
+        <field name="name">cgs.entity.unit.view.search</field>
+        <field name="model">cgs.entity.unit</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="account_id"/>
+                <field name="entity_id"/>
+                <field name="entity_type"/>
+                <field name="filing_type"/>
+                <field name="jurisdiction_id"/>
+                <field name="ar"/>
+                <field name="ra"/>
+                <field name="legacy_id"/>
+                <filter string="Foreign" name="foreign"
+                        domain="[('filing_type', '=', 'foreign')]"></filter>
+                <filter string="Domestic" name="domestic"
+                        domain="[('filing_type', '=', 'domestic')]"></filter>
+                <separator/>
+                <filter string="AR Active" name="ar_active" domain="[('ar', '=', 'Y')]"/>
+                <filter string="AR Inactive" name="ar_inactive" domain="[('ar', '!=', 'Y')]"/>
+                <separator/>
+                <filter string="Managed - RA Active" name="ra_active" domain="[('ra', '=', 'Y')]"/>
+                <filter string="RA Inactive" name="ra_inactive" domain="[('ra', '!=', 'Y')]"/>
+                <separator/>
+                <filter string="AR Applicable - Yes" name="ar_applicable_yes" domain="[('ar_applicable', '=', 'yes')]"/>
+                <filter string="AR Applicable - No" name="ar_applicable_no" domain="[('ar_applicable', '=', 'no')]"/>
+                <filter string="AR Applicable - Unknown" name="ar_applicable_unknown" domain="[('ar_applicable', '=', 'unknown')]"/>
+                <group expand="0" string="Group By">
+                    <filter name="account_id" domain="[]" context="{'group_by': 'account_id'}"/>
+                    <filter name="entity_id" domain="[]" context="{'group_by': 'entity_id'}"/>
+                    <filter name="entity_type" domain="[]" context="{'group_by': 'entity_type'}"/>
+                    <filter name="filing_type" domain="[]" context="{'group_by': 'filing_type'}"/>
+                    <filter name="jurisdiction_id" domain="[]" context="{'group_by': 'jurisdiction_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+
+    <record id="cgs_entity_unit_view_tree" model="ir.ui.view">
+        <field name="name">cgs.entity.unit.tree</field>
+        <field name="model">cgs.entity.unit</field>
+        <field name="arch" type="xml">
+            <tree default_order="account_id, entity_id" create="true">
+                <field name="account_id"/>
+                <field name="entity_id"/>
+                <field name="forced_name" optional="hide"/>
+                <field name="entity_type"/>
+                <field name="filing_type"/>
+                <field name="jurisdiction_id"/>
+                <field name="next_filing_date"/>
+                <field name="ar_applicable" optional="show"/>
+                <field name="ar"/>
+                <field name="ra"/>
+                <field name="legacy_id" optional="hide"/>
+            </tree>
+        </field>
+    </record>
+
+
+    <record id="cgs_entity_units_action" model="ir.actions.act_window">
+        <field name="name">Units</field>
+        <field name="res_model">cgs.entity.unit</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>

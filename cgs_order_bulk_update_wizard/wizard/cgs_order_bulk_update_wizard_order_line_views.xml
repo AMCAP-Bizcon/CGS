@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="cgs_bulk_update_order_line_view_tree" model="ir.ui.view">
+        <!-- Add Order Line view in the wizard Many2many field -->
+        <field name="name">cgs.bulk.update.order.line.tree</field>
+        <field name="model">sale.order.line</field>
+        <field name="arch" type="xml">
+            <tree create="false">
+                <field name="item_number"/>
+                <field name="product_template_id"/>
+                <field name="jurisdiction_id"/>
+                <field name="filing_speed_id" optional="hide"/>
+                <field name="sub_jurisdiction_id" optional="hide"/>
+                <field name="jurisdiction_type_id" optional="hide"/>
+                <field name="search_term"/>
+                <field name="search_reference"/>
+                <field name="search_timeframe"/>
+                <field name="search_from_date" optional="hide"/>
+                <field name="search_through_date" optional="hide"/>
+                <field name="service_fee"/>
+                <field name="base_cost"/>
+                <field name="expedite_cost"/>
+                <field name="invoice_status" optional="hide"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="cgs_bulk_update_order_line_view_search" model="ir.ui.view">
+        <!-- Add Order Line view in the wizard Many2many field -->
+        <field name="name">cgs.bulk.update.order.line.search</field>
+        <field name="model">sale.order.line</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="item_number" />
+                <field name="jurisdiction_id"/>
+                <field name="product_template_id" string="Service"/>
+                <field name="search_term"/>
+                <field name="search_reference"/>
+                <field name="search_timeframe"/>
+                <field name="filing_speed_id"/>
+                <field name="sub_jurisdiction_id"/>
+                <field name="jurisdiction_type_id"/>
+                <field name="search_from_date"/>
+                <field name="search_through_date"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="cgs_bulk_update_order_line_view_form_readonly" model="ir.ui.view">
+        <field name="name">cgs.bulk.update.order.line.form.readonly</field>
+        <field name="model">sale.order.line</field>
+        <field name="arch" type="xml">
+            <form string="Order Item">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="display_name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="order_id" readonly="1" options="{'no_open': True}"/>
+                            <field name="product_id" readonly="1" options="{'no_open': True}"/>
+                            <field name="name" readonly="1"/>
+                            <field name="product_uom_qty" readonly="1"/>
+                            <field name="company_id" options="{'no_open': True, 'no_create': True}" groups="base.group_multi_company"/>
+                            <field name="search_term" readonly="1"/>
+                            <field name="search_reference" readonly="1"/>
+                            <field name="search_timeframe" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="price_unit" readonly="1"/>
+                            <field name="discount" groups="product.group_discount_per_so_line" readonly="1"/>
+                            <field name="price_subtotal" widget="monetary"/>
+                            <field name="tax_id" widget="many2many_tags" readonly="1"/>
+                            <field name="price_tax" widget="monetary"/>
+                            <field name="price_total" widget="monetary"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_cgs_order_bulk_update_sale_order_line" model="ir.ui.view">
+        <field name="name">cgs.order.bulk.update.wizard.select_order_lines.form</field>
+        <field name="model">cgs.order.bulk.update.wizard.select_order_lines</field>
+        <field name="arch" type="xml">
+            <form string="Order Line Items Selection">
+                <sheet>
+                    <group>
+                        <field name="order_line_ids" nolabel="1" options="{'no_open': True, 'no_create': True}">
+                            <tree>
+                                <field name="item_number"/>
+                                <field name="product_template_id"/>
+                                <field name="jurisdiction_id"/>
+                                <field name="filing_speed_id" optional="hide"/>
+                                <field name="sub_jurisdiction_id" optional="hide"/>
+                                <field name="jurisdiction_type_id" optional="hide"/>
+                                <field name="search_term"/>
+                                <field name="search_reference"/>
+                                <field name="search_timeframe"/>
+                                <field name="search_from_date" optional="hide"/>
+                                <field name="search_through_date" optional="hide"/>
+                                <field name="service_fee"/>
+                                <field name="base_cost"/>
+                                <field name="expedite_cost"/>
+                                <field name="invoice_status" optional="hide"/>
+                            </tree>
+                        </field>
+                    </group>
+                    <p invisible="not context.get('is_ucc_action')">*Galaxy will automatically sync UCC data with Copy line items, so Bulk Copy Line Items are excluded from Bulk Updates.</p>
+                </sheet>
+                <footer>
+                    <button name="action_previous" string="Previous" type="object"/>
+                    <button name="action_next" string="Next" type="object" class="btn-primary" invisible="context.get('action_type') == 'delete'" />
+                    <button name="action_delete" string="Delete" type="object" class="btn-primary" invisible="context.get('action_type') != 'delete'" />
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

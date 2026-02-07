@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<odoo>
+
+    <record id="cgs_entity_supporting_document_view_form" model="ir.ui.view">
+        <field name="name">cgs.entity.supporting.document.form</field>
+        <field name="model">cgs.entity.supporting.document</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="entity_id" invisible="1"/>
+                        <field name="jurisdiction_id" attrs="{'readonly': [('jurisdiction_id','=',True)]}"/>
+                        <field name="type" required="1"/>
+                        <field name="file" widget="binary" filename="filename" required="1"/>
+                        <field name="filename" invisible="1"/>
+                        <field name="client_prepared" />
+                    </group>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

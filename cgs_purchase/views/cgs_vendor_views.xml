@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<odoo>
+
+<record id="view_vendor_tree_inherited" model="ir.ui.view">
+        <field name="name">res.vendor.tree</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="cgs_account.view_vendor_tree"/>
+        <field name="priority">1</field>
+        <field name="arch" type="xml">
+            <xpath expr="//tree" position="inside">
+              <header>
+                  <button string="Record Vendor Invoice" type="action" name="%(action_view_cgs_vendor_invoice_wizard)d" attrs="{'visible': 'always'}"/>
+              </header>
+            </xpath>
+        </field>
+    </record>
+
+
+    <record id="view_in_invoice_bill_tree_inherited" model="ir.ui.view">
+        <field name="name">account.out.invoice.inherited.tree</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_in_invoice_bill_tree"/>
+        <field name="arch" type="xml">
+            <field name="amount_total_signed" position="replace">
+                <field name="amount_total"/>
+            </field>
+            <field name="total_service_fee" position="replace">
+                <field name="total_vendor_service_fee"/>
+            </field>
+        </field>
+    </record>
+
+
+</odoo>

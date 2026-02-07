@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<odoo>
+
+    <data>
+        <template id="custom_portal_record_sidebar" name="Custom Portal Record Sidebar" inherit_id="portal.portal_record_sidebar">
+            <xpath expr="//div[@class='card-footer small text-center text-muted border-top-0 pt-1 pb-1 d-none d-lg-block']" position="replace">
+            </xpath>
+        </template>
+        <!-- this removes signin link from top right of customer portal -->
+        <template id="custom_frontend_layout" name="Custom Main Frontend Layout" inherit_id="portal.frontend_layout">
+
+            <!-- this removes the site root link from the logo which was a 404 on payment domain -->
+            <xpath expr="//a[@href='/']" position="attributes">
+                <attribute name="href">#</attribute>
+            </xpath>
+
+            <xpath expr="//ul[@id='top_menu']" position="replace">
+                <t t-if="is_partner_portal">
+                    <ul id="top_menu" class="nav navbar-nav ml-auto">
+                        <t t-call="portal.placeholder_user_sign_in">
+                            <t t-set="_item_class" t-value="'nav-item'"/>
+                            <t t-set="_link_class" t-value="'nav-link'"/>
+                        </t>
+                        <t t-call="portal.user_dropdown">
+                            <t t-set="_user_name" t-value="true"/>
+                            <t t-set="_item_class" t-value="'nav-item dropdown'"/>
+                            <t t-set="_link_class" t-value="'nav-link'"/>
+                            <t t-set="_dropdown_menu_class" t-value="'dropdown-menu-right'"/>
+                        </t>
+                    </ul>
+                </t>
+            </xpath>
+
+        </template>
+
+
+        <!-- this removes breadcrumbs from the customer portal -->
+        <template id="custom_portal_layout" name="Custom Portal Layout" inherit_id="portal.portal_layout">
+            <xpath expr="//t[@t-set='is_portal']" position="after">
+                <t t-set="no_breadcrumbs" t-value="False if is_partner_portal == True else True"/>
+            </xpath>
+        </template>
+    </data>
+</odoo>

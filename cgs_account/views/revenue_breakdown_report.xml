@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+       <record id="view_revenue_breakdown_report_tree" model="ir.ui.view">
+           <field name="name">account.move.line.tree</field>
+           <field name="model">account.move.line</field>
+           <field name="priority">200</field>
+           <field name="arch" type="xml">
+               <tree decoration-muted="parent_state=='draft'" decoration-it="0>price_total" decoration-danger="parent_state=='cancel'" create="false" edit="0" delete="0" import="0">
+                   <field name="move_name"/>
+                   <field name="name" optional="hide"/>
+                   <field name="company_id" optional="hide"/>
+                   <field name="partner_id" optional="show"/>
+                   <field name="product_id"/>
+                   <field name="jurisdiction" optional="hide"/>
+                   <field name="jurisdiction_type_id" optional="hide"/>
+                   <field name="sub_jurisdiction_id" optional="hide"/>
+                   <field name="price_unit" optional="hide"/>
+                   <field name="quantity" optional="hide" sum="Total Services"/>
+                   <field name="product_uom_id" optional="hide"/>
+                   <field name="account_id" optional="show"/>
+                   <field name="date" optional="show"/>
+                   <field name="date_due" optional="show"/>
+                   <field name="service_fee" optional="show" sum="Total Service Fee"/>
+                   <field name="base_cost" optional="show" sum="Total Base Cost"/>
+                   <field name="expedite_cost" optional="show" sum="Total Expedite Cost"/>
+                   <field name="price_total" sum="Total"/>
+                   <field name="currency_id" optional="hide"/>
+                   <field name="parent_state" optional="show"/>
+               </tree>
+           </field>
+       </record>
+
+       <record id="view_revenue_breakdown_report_search" model="ir.ui.view">
+           <field name="name">account.move.line.search</field>
+           <field name="model">account.move.line</field>
+           <field name="priority">200</field>
+           <field name="arch" type="xml">
+               <search>
+                   <field name="name"/>
+                   <field name="move_id"/>
+                   <field name="partner_id"/>
+                   <field name="product_id"/>
+                   <field name="company_id"/>
+                   <field name="account_id"/>
+                   <field name="date"/>
+                   <field name="date_maturity"/>
+                   <field name="parent_state"/>
+                   <separator/>
+                   <filter name="posted" domain="[('parent_state', '=', 'posted')]" string="Posted"/>
+                   <filter name="draft" domain="[('parent_state', '=', 'draft')]" string="Draft"/>
+                   <filter name="cancel" domain="[('parent_state', '=', 'cancel')]" string="Cancelled"/>
+                   <separator/>
+                   <filter name="out_invoice" domain="[('move_id.move_type', '=', 'out_invoice')]" string="Customer invoices"/>
+                   <filter name="out_refund" domain="[('move_id.move_type', '=', 'out_refund')]" string="Customer credit notes"/>
+                   <separator/>
+                   <group  expand="1" string="Group by...">
+                       <filter name="group_by_name" string="Name" domain="[]" context="{'group_by':'name'}"/>
+                       <filter name="group_by_move_id" string="Invoice Number" domain="[]" context="{'group_by':'move_id'}"/>
+                       <filter name="group_by_partner_id" string="Customer" domain="[]" context="{'group_by':'partner_id'}"/>
+                       <filter name="group_by_product_id" string="Service" domain="[]" context="{'group_by':'product_id'}"/>
+                       <filter name="group_by_company_id" string="Business Unit" domain="[]" context="{'group_by':'company_id'}"/>
+                       <filter name="group_by_account_id" string="Account Number" domain="[]" context="{'group_by':'account_id'}"/>
+                       <filter name="group_by_date" string="Date" domain="[]" context="{'group_by':'date'}"/>
+                       <filter name="group_by_parent_state" string="Status" domain="[]" context="{'group_by':'parent_state'}"/>
+                       <filter name="group_by_parent_currency" string="Currency" domain="[]" context="{'group_by':'currency_id'}"/>
+                   </group>
+               </search>
+           </field>
+       </record>
+
+       <record model="ir.actions.act_window" id="act_open_revenue_breakdown_report_view">
+           <field name="name">Revenue Breakdown Report</field>
+           <field name="type">ir.actions.act_window</field>
+           <field name="res_model">account.move.line</field>
+           <field name="view_mode">tree,form</field>
+           <field name="view_id" ref="view_revenue_breakdown_report_tree"/>
+           <field name="search_view_id" ref="view_revenue_breakdown_report_search"/>
+           <field name="domain">[('move_id.move_type', 'in', ('out_invoice', 'out_refund')),('exclude_from_invoice_tab', '=', False),('product_id', '!=', False)]</field>
+           <field name="context">{'search_default_posted': 1}</field>
+       </record>
+
+       <menuitem id="menu_revenue_breakdown_report"
+                 parent="account.menu_finance_reports"
+                 sequence="300"
+                 action="act_open_revenue_breakdown_report_view"/>
+
+
+    </data>
+</odoo>

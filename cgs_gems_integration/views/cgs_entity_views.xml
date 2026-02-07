@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_cgs_entity_form" model="ir.ui.view">
+            <field name="name">cgs.entity.form</field>
+            <field name="model">cgs.entity</field>
+            <field name="inherit_id" ref="cgs_entity.cgs_entity_view_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//page[@name='subscriptions']" position="after">
+                    <page string="Other">
+                        <field name="is_gems_enabled" invisible="1"/>
+                        <field name="is_gems_account_enabled" invisible="1"/>
+                        <group>
+                            <field name="gems_entity_id" attrs="{'invisible': [('is_gems_enabled', '!=', True)]}" groups="cgs_gems_integration.cgs_uag_manager,cgs_gems_integration.cgs_uag_admin"/>
+                            <field name="gems_entity_id" attrs="{'invisible': [('is_gems_enabled', '!=', True)]}" readonly="1" force_save="1" groups="!cgs_gems_integration.cgs_uag_manager,!cgs_gems_integration.cgs_uag_admin"/>
+                            <field name="gems_entity_api_status" string="Entity GEMS Assignment Status" groups="cgs_gems_integration.cgs_uag_manager,cgs_gems_integration.cgs_uag_admin"/>
+                            <field name="gems_entity_api_status" string="Entity GEMS Assignment Status" readonly="1" force_save="1" groups="!cgs_gems_integration.cgs_uag_manager,!cgs_gems_integration.cgs_uag_admin"/>
+                            <field name="gems_date_sent" readonly="1"
+                                   attrs="{'invisible': [('is_gems_enabled', '!=', True)]}"/>
+                        </group>
+                        <group string="Legacy">
+                            <field name="legacy_id"/>
+                        </group>
+                    </page>
+                </xpath>
+                <xpath expr="//field[@name='evidence_ids']/tree/field[@name='write_date']"  position="after">
+                    <field name="gems_date_sent" attrs="{'column_invisible': [('parent.is_gems_enabled', '=', False)]}"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="view_cgs_entity_search" model="ir.ui.view">
+            <field name="name">cgs.entity.view.search</field>
+            <field name="model">cgs.entity</field>
+            <field name="inherit_id" ref="cgs_entity.cgs_entity_view_search"/>
+            <field name="arch" type="xml">
+                <xpath expr="//group/filter[@name='unit_count']" position="after">
+                    <filter name="gems_entity_api_status" domain="[]" context="{'group_by': 'gems_entity_api_status'}"
+                            groups="cgs_gems_integration.cgs_uag_manager,cgs_gems_integration.cgs_uag_admin"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="view_cgs_entity_tree" model="ir.ui.view">
+            <field name="name">cgs.entity.tree</field>
+            <field name="model">cgs.entity</field>
+            <field name="inherit_id" ref="cgs_entity.cgs_entity_view_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='managed_unit_count']" position="after">
+                        <field name="gems_entity_api_status" optional="hide"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="cgs_entity_view_form_modal_inherit" model="ir.ui.view">
+            <field name="name">cgs.entity.form.modal.inherit</field>
+            <field name="model">cgs.entity</field>
+            <field name="inherit_id" ref="cgs_entity.cgs_entity_view_form_modal"/>
+            <field name="arch" type="xml">
+                <xpath expr="//button[@name='action_open_governance_selection_modal']" position="after">
+                    <field name="show_governance_report" invisible="1"/>
+                    <button name="action_gems_governance_report" class="btn-primary ml-2" string="Generate GEMS Governance"
+                            type="object" attrs="{'invisible':[('show_governance_report', '=', False)]}"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

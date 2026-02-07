@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_queue_job_tracker_mixin_tree" model="ir.ui.view">
+        <field name="name">queue.job.tracker.mixin.tree</field>
+        <field name="model">queue.job.tracker.mixin</field>
+        <field name="arch" type="xml">
+            <tree create="false" edit="false" delete="false" decoration-success="state=='done' and not failed_queue_job_count" decoration-danger="failed_queue_job_count">
+                <field name="create_date" optional="show"/>
+                <field name="create_uid" optional="hide"/>
+                <field name="state"/>
+                <field name="queue_job_count" optional="show"/>
+                <field name="done_queue_job_count" optional="hide"/>
+                <field name="failed_queue_job_count" optional="hide"/>
+                <field name="state_change_date" optional="show"/>
+            </tree>
+        </field>
+    </record>
+    
+    <record id="view_queue_job_tracker_mixin_form" model="ir.ui.view">
+        <field name="name">queue.job.tracker.mixin.form</field>
+        <field name="model">queue.job.tracker.mixin</field>
+        <field name="arch" type="xml">
+            <form create="false" edit="false" delete="false">
+                <header>
+                    <field name="state" widget="statusbar" statusbar_visible="in-progress,done"/>
+                </header>
+                <div class="alert alert-info" role="alert" attrs="{'invisible': ['|', ('action_required', '=', False), ('failed_queue_job_count', '!=', 0)]}">
+                    Certain tasks were omitted,
+                    likely due to their previous inclusion in the queue as part of an earlier batch.
+                </div>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                    </div>
+                    <group>
+                        <group>
+                            <field name="create_date"/>
+                            <field name="create_uid"/>
+                        </group>
+                        <group>
+                            <field name="state_change_date"/>
+                            <field name="action_required" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook colspan="4">
+                        <page eval_string="'Failed jobs (' + str(record.failed_queue_job_count) + ')'" string="Failed jobs" attrs="{'invisible': [('failed_queue_job_count','=', 0)]}" groups="queue_job.group_queue_job_manager">
+                            <field name="failed_queue_job_ids"/>
+                        </page>
+                        <page eval_string="'Failed jobs (' + str(record.failed_queue_job_count) + ')'" string="Failed jobs" attrs="{'invisible': [('failed_queue_job_count','=', 0)]}" groups="!queue_job.group_queue_job_manager">
+                            <field name="failed_queue_job_ids">
+                                <tree no_open="1">
+                                    <field name="name"/>
+                                    <field name="date_created"/>
+                                    <field name="exc_name"/>
+                                    <field name="exc_message"/>
+                                    <button name="open_related_action" string="Related" type="object"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page eval_string="'All jobs (' + str(record.queue_job_count) + ')'" string="All jobs" groups="queue_job.group_queue_job_manager">
+                            <field name="queue_job_ids"/>
+                        </page>
+                    </notebook>
+                    <field name="queue_job_count" invisible="1"/>
+                    <field name="failed_queue_job_count" invisible="1"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    
+    <record id="view_queue_job_tracker_mixin_search" model="ir.ui.view">
+        <field name="name">queue.job.tracker.mixin.search</field>
+        <field name="model">queue.job.tracker.mixin</field>
+        <field name="arch" type="xml">
+        <search>
+            <field name="create_uid" select="True"/>
+            <field name="create_date" />
+            <field name="state"/>
+            <filter name="state_change_date" date="state_change_date"/>
+            <filter string="My Jobs" domain="[('create_uid', '=', uid)]" name="my_jobs_filter"/>
+            <filter string="Failed Jobs" domain="[('queue_job_ids.state', '=', 'failed')]" name="action_required_filter"/>
+        </search>
+        </field>
+    </record>
+</odoo>

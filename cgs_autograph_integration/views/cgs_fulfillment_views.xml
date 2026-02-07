@@ -1,0 +1,27 @@
+<odoo>
+    <data>
+        <record id="cgs_fulfillment_workflow_view_tree_inherited" model="ir.ui.view">
+            <field name="name">cgs.fulfillment.workflow.tree.inherited</field>
+            <field name="model">cgs.fulfillment.workflow</field>
+            <field name="inherit_id" ref="cgs_fulfillment.cgs_fulfillment_workflow_view_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='action_required_reason_id']" position="after">
+                    <field name="bot_status" string="Bot Status"/>
+                    <field name="evidence_status" string="Evidence Status"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="cgs_fulfillment_annual_report_workflow_view_tree_inherited" model="ir.ui.view">
+            <field name="name">cgs.fulfillment.annual.report.workflow.tree.inherited</field>
+            <field name="model">cgs.fulfillment.workflow</field>
+            <field name="inherit_id" ref="cgs_fulfillment.cgs_fulfillment_annual_report_workflow_view_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='action_required_reason_id']" position="after">
+                    <field name="bot_status" string="Bot Status"/>
+                    <field name="evidence_status" string="Evidence Status"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

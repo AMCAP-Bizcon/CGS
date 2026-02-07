@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+       <record id="view_product_template_form" model="ir.ui.view">
+           <field name="name">product.template.form</field>
+           <field name="model">product.template</field>
+           <field name="inherit_id" ref="cgs.product_template_cgs_form"/>
+           <field name="arch" type="xml">
+              <field name="subscription_type" position="after">
+                <field name="renewal_product_id" attrs="{'invisible': [('subscription_type','=', 'none')]}" options="{'no_create_edit': True, 'no_create': True, 'no_quick_create' : True}"/>
+              </field>
+           </field>
+       </record>
+    </data>
+</odoo>

@@ -1,0 +1,80 @@
+<?xml version="1.0"?>
+<odoo>
+    <data>
+        <record id="email_template_renewal_single_quote_sale" model="mail.template">
+            <field name="name">Sales Order: Renewal Single Quote Send by email</field>
+            <field name="model_id" ref="sale.model_sale_order"/>
+            <field name="subject">{{ ("Annual Report and Subscription Renewal Notice (Action Required)" if object._is_ar_subscription() and object._is_ar_renewal_filing() else "Annual Report Notice (Action Required)" if object._is_ar_renewal_filing() else "Subscription Renewal Notice (Action Required)") }}</field>
+            <field name="email_from">{{ (object._context.get('email_from') or object.user_id.email_formatted or user.email_formatted) }}</field>
+            <field name="partner_to">{{ object.partner_invoice_id.id }}</field>
+            <field name="body_html" type="html">
+                <div style="margin: 0px; padding: 0px;">
+                    <p style="margin: 0px; padding: 0px; font-size: 13px;">
+                        <p>Hi <t t-out="object.partner_invoice_id.name if object.partner_invoice_id.is_company else object.partner_invoice_id.first_name"/>,</p>
+                        <br/>
+                        <t t-if="object._is_ar_subscription() and object._is_ar_renewal_filing()">
+                           <p>Your Annual Report Filing and subscription renewal order is ready for review.  The renewals will be processed on <t t-out="format_date(object.date_to_auto_convert or object.validity_date)"/>.
+                               Please let us know if there are any changes prior to this date.</p>
+                            <br/>
+                            <p>To maintain your service, and to ensure you do not incur penalties and/or late fees for Annual Report filings,
+                                it is important you take action before any filing deadlines.</p>
+
+                        </t>
+                        <t t-elif="object._is_ar_renewal_filing()">
+                            <p>Your Annual Report Filing order is ready for review.</p>
+                            <br/>
+                            <p>To ensure you do not incur penalties and/or late fees for Annual Report filings,
+                                it is important you take action before any filing deadlines.</p>
+                        </t>
+                        <t t-else="">
+                            <p>Your subscription renewal order is ready for review.  It will be processed on <t t-out="format_date(object.date_to_auto_convert or object.validity_date)"/>.
+                                Please let us know if there are any changes prior to this date.</p>
+                            <br/>
+                            <p>To maintain your service, it is important you take action before <t t-out="format_date(object.date_to_auto_convert or object.validity_date)"/>.</p>
+                        </t>
+                    </p>
+                </div>
+            </field>
+            <field name="lang">{{ object.partner_id.lang }}</field>
+            <field name="auto_delete" eval="True"/>
+        </record>
+
+        <record id="email_template_proforma_renewal_single_quote_sale" model="mail.template">
+            <field name="name">Proforma: Renewal Single Quote Send by email</field>
+            <field name="model_id" ref="cgs_proforma_invoice.model_cgs_proforma_invoice"/>
+            <field name="subject">{{ "Annual Report and Subscription Renewal Notice (Action Required)" if object._is_ar_subscription() and object._is_ar_renewal_filing() else "Annual Report Notice (Action Required)" if object._is_ar_renewal_filing() else "Subscription Renewal Notice (Action Required)" }}</field>
+            <field name="email_from">{{ (object._context.get('email_from') or object.user_id.email_formatted or user.email_formatted) }}</field>
+            <field name="partner_to">{{ object.partner_id.id }}</field>
+            <field name="body_html" type="html">
+                <div style="margin: 0px; padding: 0px;">
+                    <p style="margin: 0px; padding: 0px; font-size: 13px;">
+                        <p>Hi <t t-out="object.partner_id.name if object.partner_id.is_company else object.partner_id.first_name"/>,</p>
+                        <br/>
+                        <t t-if="object._is_ar_subscription() and object._is_ar_renewal_filing()">
+                           <p>Your Annual Report Filing and subscription renewal order is ready for review.  The renewals will be processed on <t t-out="format_date(object.due_date)"/>.
+                               Please let us know if there are any changes prior to this date.</p>
+                            <br/>
+                            <p>To maintain your service, and to ensure you do not incur penalties and/or late fees for Annual Report filings,
+                                it is important you take action before any filing deadlines.</p>
+                        </t>
+                        <t t-elif="object._is_ar_renewal_filing()">
+                            <p>Your Annual Report Filing order is ready for review.</p>
+                            <br/>
+                            <p>To ensure you do not incur penalties and/or late fees for Annual Report filings,
+                                it is important you take action before any filing deadlines.</p>
+                        </t>
+                        <t t-else="">
+                            <p>Your subscription renewal order is ready for review.  It will be processed on <t t-out="format_date(object.due_date)"/>.
+                                Please let us know if there are any changes prior to this date.</p>
+                            <br/>
+                            <p>To maintain your service, it is important you take action before <t t-out="format_date(object.due_date)"/>.</p>
+                        </t>
+                    </p>
+                </div>
+            </field>
+            <field name="lang">{{ object.partner_id.lang }}</field>
+            <field name="auto_delete" eval="True"/>
+        </record>
+
+    </data>
+</odoo>

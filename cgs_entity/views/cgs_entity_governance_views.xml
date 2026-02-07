@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<odoo>
+    <record id="cgs_entity_governance_view_form" model="ir.ui.view">
+        <field name="name">cgs.entity.governance.form</field>
+        <field name="model">cgs.entity.governance</field>
+        <field name="arch" type="xml">
+            <form string="Governance" duplicate="false">
+                <sheet>
+                    <group>
+                        <field name="order_id" invisible="1"/>
+                        <field name="account_id" invisible="1"/>
+                        <field name="appointment_type"/>
+                        <field name="title"/>
+                        <field name="address" invisible="1"/>
+                        <field name="partner_id"
+                               context="{'form_view_ref': 'cgs_account.cgs_account_view_appointee_form',
+                                    'default_cgs_type': 'appointee',
+                                    'default_account_id': account_id,
+                                    'default_is_company': True,
+                                    'filtered_account_ids': [account_id],
+                                    'default_function': title
+                                    }"
+                               domain="[('cgs_type', '!=', False), ('cgs_type', '=', 'appointee'), ('parent_id', '=', account_id)]"
+                        />
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="cgs_report_agedpartnerbalance" inherit_id="accounting_pdf_reports.report_agedpartnerbalance">
+        <xpath expr="//strong[contains(text(), 'Start Date:')]" position="replace">
+            <strong>As of Date:</strong>
+        </xpath>
+    </template>
+</odoo>

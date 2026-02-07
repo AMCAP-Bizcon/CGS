@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="wt_cash_receipt_view_form" model="ir.ui.view">
+        <field name="name">wt.cash.receipt.view.form</field>
+        <field name="model">cash.receipt</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="lock_date"/>
+                    </group>
+                    <footer>
+                        <button name="download_header_file" string="Cash Receipts Header" type="object" default_focus="1" class="oe_highlight"/>
+                        <button name="download_detail_file" string="Cash Receipts Details" type="object" default_focus="1" class="oe_highlight"/>
+                        <button string="Cancel" class="oe_link" special="cancel"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="wt_cash_receipt_action" model="ir.actions.act_window">
+        <field name="name">Cash Receipts</field>
+        <field name="res_model">cash.receipt</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="wt_cash_receipt_view_form"/>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_cash_receipts"
+        name="Cash Receipts"
+        action="wt_cash_receipt_action"
+        parent="om_account_accountant.menu_accounting_bank_and_cash"
+        sequence="1000"/>
+</odoo>

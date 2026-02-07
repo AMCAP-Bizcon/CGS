@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_cgs_fulfillment_no_evidence" model="ir.ui.view">
+        <field name="name">Fulfillment Evidence</field>
+        <field name="model">cgs.fulfillment.no.evidence</field>
+        <field name="arch" type="xml">
+            <form string="No Evidence">
+                <p>
+                    Evidence has not been attached to this fulfillment task.  If this is correct, please select
+                    a reason.
+                </p>
+                <field name="no_evidence_reason"/>
+                <footer>
+                    <button name="update_reason" string="Update" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_view_cgs_fulfillment_no_evidence" model="ir.actions.act_window">
+        <field name="name">Update Assignment</field>
+        <field name="res_model">cgs.fulfillment.no.evidence</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+</odoo>

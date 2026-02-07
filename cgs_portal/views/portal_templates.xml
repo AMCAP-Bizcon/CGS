@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <template id="cgs_portal_my_home" name="My Portal">
+            <t t-call="portal.portal_layout">
+                <t t-set="my_details" t-value="True"/>
+                <t t-set="is_partner_portal" t-value="True"/>
+                <div class="o_portal_my_home">
+                    <div class="oe_structure" id="oe_structure_portal_my_home_1"/>
+                    <h3 class="my-3">My Dashboard</h3>
+                        <table class="table table-borderless align-middle bg-white o_portal_my_doc_table">
+                            <div class="row">
+                                <div class="container mx-3">
+                                    <div class="card-deck mb-3 text-center">
+                                        <a style="text-decoration:none" class="card mb-4 box-shadow" t-att-href="'/my/partner/orders?filterby=status_in_progress'">
+                                            <div class="card-header bg-white border-0">
+                                                <h6 class="my-0">In Progress</h6>
+                                            </div>
+                                            <div class="card-body d-flex flex-column">
+                                                <div class="mt-auto" t-esc="in_progress_count"/>
+                                            </div>
+                                        </a>
+                                        <a style="text-decoration:none" class="card mb-4 box-shadow" t-att-href="'/my/partner/orders?filterby=status_completed'">
+                                            <div class="card-header bg-white border-0">
+                                                <h6 class="my-0">Completed</h6>
+                                            </div>
+                                            <div class="card-body d-flex flex-column">
+                                                <div class="mt-auto" t-esc="completed_count"/>
+                                            </div>
+                                        </a>
+                                        <a style="text-decoration:none" class="card mb-4 box-shadow" t-att-href="'/my/partner/orders?filterby=status_waiting_for_client'">
+                                            <div class="card-header bg-white border-0">
+                                                <h6 class="my-0">Waiting for Client</h6>
+                                            </div>
+                                            <div class="card-body d-flex flex-column">
+                                                <div class="mt-auto" t-esc="waiting_for_client_count"/>
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="container mx-3">
+                                    <div class="card-deck mb-3 text-center">
+                                        <a style="text-decoration:none" class="card mb-4 box-shadow" t-att-href="'/my/partner/orders?filterby=status_waiting_for_state'">
+                                            <div class="card-header bg-white border-0">
+                                                <h6 class="my-0">Waiting for State</h6>
+                                            </div>
+                                            <div class="card-body d-flex flex-column">
+                                                <div class="mt-auto" t-esc="waiting_for_state_count"/>
+                                            </div>
+                                        </a>
+                                        <a style="text-decoration:none" class="card mb-4 box-shadow" t-att-href="'/my/partner/orders?filterby=active_subscriptions'">
+                                            <div class="card-header bg-white border-0">
+                                                <h6 class="my-0">Active Subscriptions</h6>
+                                            </div>
+                                            <div class="card-body d-flex flex-column">
+                                                <div class="mt-auto" t-esc="active_subscriptions_count"/>
+                                            </div>
+                                        </a>
+                                        <div class="card mb-4 border-0 bg-transparent">
+<!--                                            <div class="card-header bg-white border-0">-->
+<!--                                                <h6 class="my-0">Placeholder</h6>-->
+<!--                                            </div>-->
+<!--                                            <div class="card-body d-flex flex-column">-->
+<!--                                                <div class="mt-auto"/>-->
+<!--                                            </div>-->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+<!--                            <div class="row">-->
+<!--                                <div class="container mx-3">-->
+<!--                                    <div class="card-deck mb-3 text-center">-->
+<!--                                        <div class="card mb-4 box-shadow">-->
+<!--                                            <div class="card-header bg-white border-0">-->
+<!--                                                <h6 class="my-0">Placeholder</h6>-->
+<!--                                            </div>-->
+<!--                                            <div class="card-body d-flex flex-column">-->
+<!--                                                <div class="mt-auto"/>-->
+<!--                                            </div>-->
+<!--                                        </div>-->
+<!--                                        <div class="card mb-4 box-shadow">-->
+<!--                                            <div class="card-header bg-white border-0">-->
+<!--                                                <h6 class="my-0">Placeholder</h6>-->
+<!--                                            </div>-->
+<!--                                            <div class="card-body d-flex flex-column">-->
+<!--                                                <div class="mt-auto"/>-->
+<!--                                            </div>-->
+<!--                                        </div>-->
+<!--                                        <div class="card mb-4 box-shadow">-->
+<!--                                            <div class="card-header bg-white border-0">-->
+<!--                                                <h6 class="my-0">Placeholder</h6>-->
+<!--                                            </div>-->
+<!--                                            <div class="card-body d-flex flex-column">-->
+<!--                                                <div class="mt-auto"/>-->
+<!--                                            </div>-->
+<!--                                        </div>-->
+<!--                                    </div>-->
+<!--                                </div>-->
+<!--                            </div>-->
+                        </table>
+                    <h3>Menu</h3>
+                    <div class="oe_structure" id="oe_structure_portal_my_home_2">
+                        <div class="o_portal_docs list-group">
+                            <t t-call="portal.portal_docs_entry">
+                                <t t-set="title">Partner Orders</t>
+                                <t t-set="url" t-value="'/my/partner/orders'"/>
+                                <t t-set="placeholder_count" t-value="'partner_order_count'"/>
+                            </t>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </template>
+
+        <template id="cgs_partner_portal_sidebar" name="CGS Partner Sidebar">
+            <t t-set="is_partner_portal" t-value="True"/>
+            <t t-call="portal.portal_layout">
+                <body data-spy="scroll" data-target=".navspy" data-offset="50">
+                    <div class="container o_portal_sidebar"></div>
+                    <div class="oe_structure mb32" id="oe_structure_portal_sidebar_1"/>
+                </body>
+            </t>
+        </template>
+
+        <template id="cgs_partner_portal_my_home_menu_partner" name="Portal layout : partner order menu entries" inherit_id="portal.portal_breadcrumbs" priority="20">
+            <xpath expr="//ol[hasclass('o_portal_submenu')]" position="inside">
+                <li t-if="page_name == 'partner_order' or page_name == 'partner_order_detail'" t-attf-class="breadcrumb-item #{'active ' if page_name == 'partner_order_detail' else ''}">
+                    <a t-if="partner_sale_order" t-attf-href="/my/partner/orders?{{ keep_query() }}">Partner Orders</a>
+                    <t t-else="">Partner Orders</t>
+                </li>
+                <li t-if="partner_sale_order" class="breadcrumb-item active">
+                    <span t-field="partner_sale_order.type_name"/>
+                    <t t-esc="partner_sale_order.name"/>
+                </li>
+            </xpath>
+        </template>
+
+        <template id="assets_frontend" inherit_id="web.layout" name="Custom Title on Frontend">
+            <xpath expr="//head/title" position="replace">
+                <title>Galaxy RA</title>
+            </xpath>
+        </template>
+    </data>
+</odoo>

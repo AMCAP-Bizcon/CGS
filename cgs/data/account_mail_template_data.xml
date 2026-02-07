@@ -1,0 +1,167 @@
+<?xml version="1.0"?>
+<odoo>
+    <data>
+        <function name = "write" model = "ir.model.data">
+            <function name = "search" model = "ir.model.data">
+                <value eval =" [('name', '=', 'email_template_edi_invoice'), ('module', '=', 'account')] "/>
+            </function>
+            <value eval = "{'noupdate': False}" />
+        </function>
+        <record id = "account.email_template_edi_invoice" model = "mail.template">
+            <field name="subject">{{'Your Invoice For ' + (object.partner_id.parent_id.name or (object.display_partner_id or object.partner_id).name) +' - Due ' +(object.invoice_date_due.strftime('%Y-%m-%d') or '')  if object.payment_state != 'paid' else 'Your Invoice For ' + object.partner_id.parent_id.name or (object.display_partner_id or object.partner_id).name}}</field>
+            <field name="partner_to">{{ ','.join(map(str,object.get_invoice_contacts())) }}</field>
+            <field name="body_html" type="html">
+                <div style="margin:0px; padding:0px; font-size:13px;">
+                        <p>
+                            Hi <t t-esc="(object.display_partner_id or object.partner_id).first_name or (object.display_partner_id or object.partner_id).name"/>,
+                        </p>
+                        <p>
+                            Please find your invoice for business services rendered.<br/>
+                            The invoice is now available<t t-if="object.payment_state!='paid'"> and is due by <strong t-esc="object.invoice_date_due or ''"/></t>.
+                        </p>
+                        <p>
+                            You can view <t t-if="object.payment_state!='paid'"> and pay </t> the invoice using the link below:
+                        </p>
+                </div>
+            </field>
+        </record>
+        <function name = "write" model = "ir.model.data">
+            <function name = "search" model = "ir.model.data">
+                <value eval =" [('name', '=', 'email_template_edi_invoice'), ('module', '=', 'account')] "/>
+            </function>
+            <value eval = "{'noupdate': True}" />
+        </function>
+        <function name = "write" model = "ir.model.data">
+            <function name = "search" model = "ir.model.data">
+                <value eval =" [('name', '=', 'email_template_edi_credit_note'), ('module', '=', 'account')] "/>
+            </function>
+            <value eval = "{'noupdate': False}" />
+        </function>
+        <record id = "account.email_template_edi_credit_note" model = "mail.template">
+            <field name="partner_to">{{ ','.join(map(str,object.get_invoice_contacts())) }}</field>
+            <field name="body_html" type="html">
+                <div style="margin: 0px; padding: 0px;">
+                    <p style="margin: 0px; padding: 0px; font-size: 13px;">
+                        Dear
+                        <t t-if="object.partner_id.parent_id">
+                            <t t-out="object.partner_id.name or ''">Brandon Freeman</t> (<t t-out="object.partner_id.parent_id.name or ''">Azure Interior</t>),
+                        </t>
+                        <t t-else="">
+                            <t t-out="(object.display_partner_id or object.partner_id).name or ''">Brandon Freeman</t>,
+                        </t>
+                        <br /><br />
+                        Here is your
+                        <t t-if="object.name">
+                            credit note <strong t-out="object.name or ''">RINV/2021/05/0001</strong>
+                        </t>
+                        <t t-else="">
+                            credit note
+                        </t>
+                        <t t-if="object.invoice_origin">
+                            (with reference: <t t-out="object.invoice_origin or ''">SUB003</t>)
+                        </t>
+                        amounting in <strong t-out="format_amount(object.amount_total, object.currency_id) or ''">$ 143,750.00</strong>
+                        from <t t-out="object.company_id.name or ''">YourCompany</t>.
+                        <br /><br />
+                        Do not hesitate to contact us if you have any questions.
+                        <br /><br />
+                        -- <t t-out="object.invoice_user_id.name"></t>
+                    </p>
+                </div>
+            </field>
+        </record>
+        <function name = "write" model = "ir.model.data">
+            <function name = "search" model = "ir.model.data">
+                <value eval =" [('name', '=', 'email_template_edi_credit_note'), ('module', '=', 'account')] "/>
+            </function>
+            <value eval = "{'noupdate': True}" />
+        </function>
+        <function name="write" model="ir.model.data">
+            <function name="search" model="ir.model.data">
+                <value eval=" [('name', '=', 'custom_email_template_edi_invoice_for_all'), ('module', '=', 'cgs')] "/>
+            </function>
+            <value eval="{'noupdate': False}"/>
+        </function>
+        <record id="custom_email_template_edi_invoice_for_all" model="mail.template">
+            <field name="name">Invoice: Send renewal invoice by email</field>
+            <field name="model_id" ref="cgs.model_account_move"/>
+            <field name="subject">{{'Reminder: ' if object.env.context.get('is_reminder') else ''}}{{object.message_subject_for_all}}</field>
+            <field name="email_to">{{ (object.primary_contact_id.email) }}</field>
+            <field name="partner_to"/>
+            <field name="email_from">{{ (object.invoice_user_id.email_formatted or user.email_formatted) }}</field>
+            <field name="email_cc">{{ (object.billing_contact_id and object.billing_contact_id.email) }}, {{ (object.user_id and object.user_id.email) }}</field>
+            <field name="body_html" type="html">
+                <div style="margin: 0px; padding: 0px;">
+                    <p style="margin: 0px; padding: 0px; font-size: 13px;">
+                    <table role="presentation" border="0" cellpadding="0" cellspacing="0" class="emailTemplateContent">
+                         <tbody>
+                            <tr>
+                                <td>
+                                    <p>Hi  <t t-esc="object.primary_contact_id.first_name if object.primary_contact_id.category_id=='PERSON' else object.primary_contact_id.name"/>,</p>
+                                    <p>Thank you for choosing us as your registered agent. One or more of your Subscription Renewal payments is past due.
+                                    </p>
+                                    <p>To prevent your service from being impacted, please submit your payment through our online portal at your earliest convenience.
+                                    </p>
+                                    <br/>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    </p>
+                </div>
+            </field>
+            <field name="lang">{{ object.partner_id.lang }}</field>
+            <field name="auto_delete" eval="True"/>
+        </record>
+        <function name="write" model="ir.model.data">
+            <function name="search" model="ir.model.data">
+                <value eval="[('name', '=', 'custom_email_template_edi_invoice_for_all'), ('module','=','cgs')] "/>
+            </function>
+            <value eval=" {'noupdate': True} "/>
+        </function>
+        <function name="write" model="ir.model.data">
+            <function name="search" model="ir.model.data">
+                <value eval=" [('name', '=', 'custom_email_template_edi_sale_for_all'), ('module', '=', 'cgs')] "/>
+            </function>
+            <value eval="{'noupdate': False}"/>
+        </function>
+        <record id="custom_email_template_edi_sale_for_all" model="mail.template">
+            <field name="name">Quotation: Send renewal quote by email</field>
+            <field name="model_id" ref="cgs.model_sale_order"/>
+            <field name="subject">{{'Reminder: ' if object.env.context.get('is_reminder') else ''}}{{object.message_subject_for_all}}</field>
+            <field name="email_from">{{ (object.user_id.email_formatted or user.email_formatted) }}</field>
+            <field name="email_to">{{ (object.primary_contact_id.email) }}</field>
+            <field name="partner_to"/>
+            <field name="email_cc">{{ (object.billing_contact_id and object.billing_contact_id.email) }}, {{ (object.user_id and object.user_id.email) }}</field>
+            <field name="body_html" type="html">
+                 <div style="margin: 0px; padding: 0px;">
+                    <p style="margin: 0px; padding: 0px; font-size: 13px;">
+                    <table role="presentation" border="0" cellpadding="0" cellspacing="0" class="emailTemplateContent">
+                         <tbody>
+                            <tr>
+                                <td>
+                                    <p>Hi  <t t-esc="object.primary_contact_id.first_name if object.primary_contact_id.category_id=='PERSON' else object.primary_contact_id.name"/>,</p>
+                                        <p>Thank you for choosing <t t-out="object.company_id.name" /> for your <t t-out="object.service_name_for_all" /> needs. Your subscription for <t t-out="object.entity_id.display_name" />, in <t t-out="object.entity_id.domestic_jurisdiction_id.display_name"/> will expire on <t t-out="object.validity_date"/>, and we will process the renewal on the first of <t t-out="object.get_subscription_end_month()"/>.
+                                        </p>
+                                        <p>To prevent your service from being impacted, please submit your payment through our online portal at your earliest convenience.
+                                        </p>
+                                        <br/>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    </p>
+                </div>
+            </field>
+            <field name="lang">{{ object.partner_id.lang }}</field>
+            <field name="auto_delete" eval="True"/>
+        </record>
+        <function name="write" model="ir.model.data">
+            <function name="search" model="ir.model.data">
+                <value eval="[('name', '=', 'custom_email_template_edi_sale_for_all'), ('module','=','cgs')] "/>
+            </function>
+            <value eval=" {'noupdate': True} "/>
+        </function>
+    </data>
+</odoo>
+

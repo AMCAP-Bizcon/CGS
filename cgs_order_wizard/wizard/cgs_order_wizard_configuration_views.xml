@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_cgs_order_wizard_configuration" model="ir.ui.view">
+        <field name="name">cgs.order.wizard.configuration.form</field>
+        <field name="model">cgs.order.wizard.configuration</field>
+        <field name="arch" type="xml">
+            <form string="Configuration">
+                <header>
+                    <field name="state" widget="statusbar" options="{'clickable': '1'}"/>
+                    <field name="wizard_id" invisible="True"/>
+                </header>
+                <sheet>
+                    <group cols="2">
+                         <group col="2">
+                             <label class="o_form_label font-weight-bold" for="order_priority" string="Order Priority"/>
+                            <field name="order_priority" nolabel="1"/>
+                         </group>
+                    </group>
+                    <group invisible="context.get('order_template') != 'agent_services'">
+                        <div id="additional-service-container">
+                            <span class="o_form_label font-weight-bold">Additional Services</span>
+                            <div class="ML-200">
+                                <field name="agent_services"
+                                       widget="many2many_checkboxes"
+                                       domain="[('tag_ids', 'in', [%(cgs.additional_services)d])]"
+                                       class="checkbox-spacing"
+                                />
+                            </div>
+                        </div>
+                    </group>
+                    <group invisible="context.get('order_template') != 'agent_services'">
+                        <div id="special-representation-container">
+                            <span class="o_form_label font-weight-bold">Special Representation</span>
+                            <div class="ML-200">
+                                <field name="special_representation_services"
+                                       widget="many2many_checkboxes"
+                                       domain="[('tag_ids', 'in', [%(cgs.special_representation)d])]"
+                                       class="checkbox-spacing"
+                                />
+                            </div>
+                        </div>
+                    </group>
+                    <group invisible="context.get('order_template') != 'agent_services'">
+                    <div id="enroll-services-container">
+                        <span class="o_form_label font-weight-bold">Enroll</span>
+                        <div class="ML-200">
+                            <field name="enrollment_services"
+                                   widget="many2many_checkboxes"
+                                   domain="[('tag_ids', 'in', [%(cgs.enrollment)d])]"
+                                   class="checkbox-spacing" />
+                        </div>
+                    </div>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_previous" string="Previous" type="object"/>
+                    <button name="action_next" string="Next" type="object" class="btn-primary" invisible="context.get('order_template') == 'other'"/>
+                    <button name="action_create_quote" string="Create Quote" type="object" class="btn-primary"
+                            invisible="context.get('order_template') != 'other'"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

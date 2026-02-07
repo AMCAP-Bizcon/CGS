@@ -1,0 +1,143 @@
+<odoo>
+    <record id="cgs_audit_order_list_action" model="ir.actions.act_window">
+        <field name="name">Orders</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">sale.order</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('audit_config_id', '!=', False)]</field>
+        <field name="context">{'is_audit': True, 'search_default_groupby_external_audit_status': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No audit orders found.
+            </p>
+        </field>
+    </record>
+    <record id="view_sales_order_filter_inherit_audit" model="ir.ui.view">
+        <field name="name">sale.order.cgs.search.view.inherited.audit</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="cgs_fulfillment.view_sales_order_filter_inherit"/>
+        <field name="arch" type="xml">
+            <search>
+                <group expand="0" string="Group By">
+                    <filter name="groupby_external_audit_status" string="Audit Workflow Status" invisible="not context.get('is_audit')" domain="[]" context="{'group_by': 'external_audit_status'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="cgs_view_quote_tree_audit" model="ir.ui.view">
+        <field name="name">Order Tree</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="cgs_fulfillment.cgs_view_quote_tree_fulfillment"/>
+        <field name="arch" type="xml">
+            <field name="state" position="after">
+                <field name="external_audit_status" string="Audit Workflow Status" invisible="not context.get('is_audit')" />
+            </field>
+        </field>
+    </record>
+    <record id="view_order_form_inherit_cgs_audit" model="ir.ui.view">
+        <field name="name">Sale Order Audit Custom</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="cgs_entity.view_order_form_inherit"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='authorized_transaction_ids']" position="before">
+                <field name="audit_config_id" invisible="1"/>
+            </xpath>
+            <xpath expr="//field[@name='ro_entity_name']" position="attributes">
+                <attribute name="attrs">{'invisible': [('audit_config_id', '!=', False)]}</attribute>
+            </xpath>
+            <xpath expr="//field[@name='ro_entity_type']" position="attributes">
+                <attribute name="attrs">{'invisible': [('audit_config_id', '!=', False)]}</attribute>
+            </xpath>
+            <xpath expr="//label[@for='entity_id']" position="attributes">
+                <attribute name="attrs">{'invisible': [('audit_config_id', '!=', False)]}</attribute>
+            </xpath>
+            <xpath expr="//div[@class='o_row'][field[@name='entity_id']]" position="attributes">
+                <attribute name="attrs">{'invisible': [('audit_config_id', '!=', False)]}</attribute>
+            </xpath>
+            <xpath expr="//field[@name='entity_type']" position="attributes">
+                <attribute name="attrs">{'invisible': [('audit_config_id', '!=', False)]}</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_details']" position="attributes">
+                <attribute name="attrs">{'invisible': ['|',
+                    ('state', 'in', ['draft', 'sent']),
+                    ('audit_config_id', '!=', False)
+                ]}</attribute>
+            </xpath>
+            <field name="order_line" position="before">
+                <button
+                        name="action_open_add_audit_line_wizard"
+                        string="Add Audit Line Items"
+                        class="btn-primary"
+                        style="margin:12px 0px 12px 12px;"
+                        icon="fa-plus-circle"
+                        type="object"
+                        attrs="{'invisible': [('audit_config_id', '=', False)]}"
+                />
+            </field>
+            <!--   Hiding the normal order lines section for audit orders -->
+            <field name="order_line" position="attributes">
+                <attribute name="attrs">{'invisible': [('audit_config_id', '!=', False)]}</attribute>
+            </field>
+            <!-- The following field will act as the order lines for audit orders. -->
+            <!-- We need to remove the add a line button but still able to allow user to edit, price qty etc. -->
+            <field name="order_line" position="after">
+                <field name="audit_order_line" widget="section_and_note_one2many"
+                       mode="tree,kanban" attrs="{'readonly': [('state', 'in', ('done','cancel'))],
+                                                  'invisible': [('audit_config_id', '=', False)]}">
+                    <tree string="Sales Order Lines" editable="bottom" create="false">
+                        <field name="sequence" widget="handle" />
+                        <field name="display_type" invisible="1"/>
+                        <field name="product_uom_category_id" invisible="1"/>
+                        <field name="price_editable" invisible="1"/>
+                        <field name="invoice_status" invisible="1"/>
+                        <field name="product_uom" invisible="1"/>
+                        <field name="company_id" invisible="1"/>
+                        <field name="product_template_id" readonly="1" string="Service"/>
+                        <field name="name" widget="section_and_note_text" string=" " attrs="{'invisible': [('display_type', '!=', 'line_section')]}"/>
+                        <field name="jurisdiction_id" readonly="1"/>
+                        <field name="filing_speed_id" readonly="1"/>
+                        <field name="audit_entity_name"/>
+                        <field name="item_number"/>
+                        <field name="audit_workflow_status" string="Fulfillment Status"/>
+                        <field name="service_fee" attrs="{'readonly': [('price_editable', '=', False)]}" force_save="1"/>
+                        <field name="base_cost" attrs="{'readonly': [('price_editable', '=', False)]}" force_save="1" />
+                        <field name="expedite_cost" attrs="{'readonly': [('price_editable', '=', False)]}" force_save="1" />
+                        <field name="product_uom_qty"
+                            decoration-info="(not display_type and invoice_status == 'to invoice')" decoration-bf="(not display_type and invoice_status == 'to invoice')"
+                            context="{
+                                'partner_id': parent.partner_id,
+                                'quantity': product_uom_qty,
+                                'pricelist': parent.pricelist_id,
+                                'uom': product_uom,
+                                'company_id': parent.company_id
+                            }"
+                        />
+                        <field name="profit"/>
+                        <field
+                            name="qty_invoiced"
+                            decoration-info="(not display_type and invoice_status == 'to invoice')" decoration-bf="(not display_type and invoice_status == 'to invoice')"
+                            string="Invoiced"
+                            attrs="{'column_invisible': [('parent.state', 'not in', ['sale', 'done'])]}"
+                            optional="show"
+                        />
+                        <field name="price_unit" attrs="{'readonly': True}" />
+                        <field name="discount" string="Discount" groups="product.group_discount_per_so_line" optional="show" widget="product_discount"/>
+                        <field name="price_total" widget="monetary" groups="account.group_show_line_subtotals_tax_included"/>
+                    </tree>
+                </field>
+            </field>
+        </field>
+    </record>
+
+     <record id="sale_order_import_form_audit" model="ir.ui.view">
+        <field name="name">Sale.order.button</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="cgs.sale_order_import_form"/>
+         <field name="priority" eval="20"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_open_ucc_order_wizard']" position="attributes">
+                <attribute name="attrs">{'invisible': [('audit_config_id', '!=', False)]}</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

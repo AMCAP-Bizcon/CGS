@@ -1,0 +1,74 @@
+<?xml version="1.0"?>
+<odoo>
+    <record id="cgs_view_order_tree" model="ir.ui.view">
+        <field name="name">Pricelist item tree</field>
+        <field name="model">product.pricelist.item</field>
+        <field name="inherit_id" ref="product.product_pricelist_item_tree_view_from_product"/>
+        <field name="arch" type="xml">
+            <xpath expr="//tree" position="attributes">
+                <attribute name="editable"></attribute>
+            </xpath>
+            <xpath expr="//field[@name='product_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='pricelist_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='product_id']" position="after">
+                <field name="service_name" string="Service"/>
+                <field name="jurisdiction_name"/>
+                <field name="entity_type_name"/>
+                <field name="filing_speed_name"/>
+                <field name="price_surcharge" string="Service Fee"/>
+                <field name="cost"/>
+            </xpath>
+            <xpath expr="//field[@name='min_quantity']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='fixed_price']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='date_start']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='date_end']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="product_pricelist_item_search" model="ir.ui.view">
+        <field name="name">Pricelist Rule Search</field>
+        <field name="model">product.pricelist.item</field>
+        <field name="inherit_id" ref="product.product_pricelist_item_view_search"/>
+        <field name="arch" type="xml">
+            <search string="Products Price Rules Search">
+                <field name="jurisdiction_name"/>
+                <field name="entity_type_name"/>
+                <field name="filing_speed_name"/>
+                <field name="service_name" string="Service"/>
+                <field name="price_surcharge" string="Service Fee"/>
+                <field name="cost" string="Cost"/>
+                <filter string="Corp" name="filter_corp_product" domain="[('entity_type_name', '=', 'Corp')]"/>
+                <filter string="Cross Entity" name="filter_cross_entity_product" domain="[('entity_type_name', '=', 'Cross Entity')]"/>
+                <filter string="Exempt Co." name="filter_exempt_product" domain="[('entity_type_name', '=', 'Exempt Co.')]"/>
+                <filter string="GP" name="filter_gp_product" domain="[('entity_type_name', '=', 'GP')]"/>
+                <filter string="IBC" name="filter_ibc_product" domain="[('entity_type_name', '=', 'IBC')]"/>
+                <filter string="LLC" name="filter_llc_product" domain="[('entity_type_name', '=', 'LLC')]"/>
+                <filter string="LLC- Series" name="filter_llc_series_product" domain="[('entity_type_name', '=', 'LLC- Series')]"/>
+                <filter string="LLLP" name="filter_lllp_product" domain="[('entity_type_name', '=', 'LLLP')]"/>
+                <filter string="LLP" name="filter_llp_product" domain="[('entity_type_name', '=', 'LLP')]"/>
+                <filter string="LP" name="filter_lp_product" domain="[('entity_type_name', '=', 'LP')]"/>
+                <filter string="Nonprofit" name="filter_nonprofit_product" domain="[('entity_type_name', '=', 'Nonprofit')]"/>
+                <filter string="Nonstock" name="filter_nonstock_product" domain="[('entity_type_name', '=', 'Nonstock')]"/>
+                <filter string="Trust" name="filter_trust_product" domain="[('entity_type_name', '=', 'Trust')]"/>
+                <filter string="Expedited" name="filter_expedited_product" domain="[('filing_speed_name', '=', 'Expedited')]"/>
+                <filter string="Routine" name="filter_routine_product" domain="[('filing_speed_name', '=', 'Routine')]"/>
+                <filter string="Jurisdiction" name="groupby_jurisdiction" context="{'group_by': 'jurisdiction_name'}"/>
+                <filter string="Type" name="groupby_entity_type" context="{'group_by': 'entity_type_name'}"/>
+                <filter string="Speed" name="groupby_filing_speed" context="{'group_by': 'filing_speed_name'}"/>
+                <filter string="Service" name="groupby_service" context="{'group_by': 'product_tmpl_id'}"/>
+            </search>
+        </field>
+    </record>
+</odoo>

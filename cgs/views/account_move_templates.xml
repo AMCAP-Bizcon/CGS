@@ -1,0 +1,332 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <template id="external_layout_standard" inherit_id="web.external_layout_standard">
+            <div name="company_address" position="after">
+                <div class="col-6" name="report_right_header" t-if="report_right_header">
+                    <t t-out="report_right_header"/>
+                </div>
+            </div>
+        </template>
+        <template id="document_tax_totals_inherit" inherit_id="account.document_tax_totals">
+            <xpath expr="//tr[@class='border-black o_total']" position="replace">
+                <tr>
+                    <br/>
+                    <td><strong>Total</strong></td>
+                    <td class="text-right">
+                        <span t-esc="tax_totals['formatted_amount_total']"/>
+                    </td>
+                </tr>
+            </xpath>
+        </template>
+
+        <template id="report_invoice_document_inherit" inherit_id="account.report_invoice_document">
+            <t t-set="forced_vat" position="after">
+                <t t-set="report_right_header">
+                    <div class="row">
+                        <div class="col-5">
+                            <strong t-if="o.move_type == 'out_invoice' and o.state == 'posted'">
+                                Invoice
+                                Number:</strong>
+                            <strong t-if="o.move_type == 'out_invoice' and o.state == 'draft'">Draft
+                                Invoice</strong>
+                            <strong t-if="o.move_type == 'out_invoice' and o.state == 'cancel'">
+                                Cancelled Invoice</strong>
+                            <strong t-if="o.move_type == 'out_refund'">Credit Note</strong>
+                            <strong t-if="o.move_type == 'in_refund'">Vendor Credit Note</strong>
+                            <strong t-if="o.move_type == 'in_invoice'">Vendor Bill</strong>
+                        </div>
+                        <div class="col-7">
+                            <span t-if="o.name != '/'" t-field="o.name"/>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-5">
+                            <t t-if="o.move_type == 'out_refund'">
+                                <strong>Credit Note Date:</strong>
+                            </t>
+                            <t t-else=''>
+                                <strong>Date Invoiced:</strong>
+                            </t>
+                        </div>
+                        <div class="col-7">
+                            <span t-field="o.invoice_date"/>
+                        </div>
+                    </div>
+                    <div class="row" t-if="o.move_type != 'out_refund'">
+                        <div class="col-5">
+                            <strong>Invoice Due Date:</strong>
+                        </div>
+                        <div class="col-7">
+                            <span t-field="o.invoice_date_due"/>
+                        </div>
+                    </div>
+                    <div class="row" t-if="o.invoice_payment_term_id">
+                        <div class="col-5">
+                            <strong>Terms:</strong>
+                        </div>
+                        <div class="col-7">
+                            <span t-field="o.invoice_payment_term_id.name"/>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-5">
+                            <strong>TOTAL DUE:</strong>
+                        </div>
+                        <div class="col-7">
+                            <strong t-field="o.amount_residual"/>
+                        </div>
+                    </div>
+                </t>
+            </t>
+            <xpath expr="//div[@id='informations']" position="replace">
+            </xpath>
+            <xpath expr="//t[@t-set='address']" position="replace">
+                <div class="row mr-2 ml-2">
+                    <div class="col-6">
+                        <div class="row">
+                            <span t-if="o.display_partner_id" t-field="o.display_partner_id.name"/>
+                            <span t-else="" t-field="o.partner_id.name"/>
+                        </div>
+                        <div class="row">
+                            <span t-field="o.partner_id.parent_id.name"/>
+                        </div>
+                        <div class="row">
+                            <t t-if="o.display_partner_id">
+                                <address class="w-50" t-field="o.display_partner_id"
+                                         t-options='{"widget": "contact", "fields": ["address"], "no_marker": True}'/>
+                                <div t-if="o.display_partner_id.vat" class="mt16">
+                                    <t t-if="o.company_id.account_fiscal_country_id.vat_label"
+                                       t-esc="o.company_id.account_fiscal_country_id.vat_label" id="inv_tax_id_label"/>
+                                    <t t-else="">Tax ID</t>: <span t-field="o.display_partner_id.vat"/>
+                                </div>
+                            </t>
+                            <t t-else="">
+                                <address class="w-50" t-field="o.partner_id"
+                                         t-options='{"widget": "contact", "fields": ["address"], "no_marker": True}'/>
+                                <div t-if="o.partner_id.vat" class="mt16">
+                                    <t t-if="o.company_id.account_fiscal_country_id.vat_label"
+                                       t-esc="o.company_id.account_fiscal_country_id.vat_label" id="inv_tax_id_label"/>
+                                    <t t-else="">Tax ID</t>: <span t-field="o.partner_id.vat"/>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="row" name="vendor_po" t-if="o.vendor_po">
+                            <div class="col-5">
+                                <strong>Vendor | PO#:</strong>
+                            </div>
+                            <div class="col-7">
+                                <span t-field="o.vendor_po"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mb-2">
+                    <div class="col">
+                        <div class="row" t-if="o.ref">
+                            <div class="col">
+                                <div id="informations" class="w-50">
+                                    <div class="mb-2" name="reference">
+                                        <p class="m-0" t-esc="'Client Reference Number: ' + o.ref"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </xpath>
+            <xpath expr="//h2" position="replace">
+            </xpath>
+
+            <xpath expr="//thead" position="replace">
+                <style>
+                    .invoice_tbody {
+                    font-size: .8rem;
+                    }
+                    .invoice_thead {
+                    font-size: .8rem;
+                    }
+                </style>
+                <thead class="invoice_thead">
+                    <tr>
+                        <th name="th_order_no" class="text-left"><span>Order #</span></th>
+                        <th name="th_description" class="text-left"><span>Service</span></th>
+                        <th name="th_jurisdiction" class="text-left"><span>Juris.</span></th>
+                        <t t-if="o.move_type == 'in_invoice'">
+                            <th name="th_jurisdiction_type" class="text-left"><span>Jurisdiction Type</span></th>
+                            <th name="th_subjurisdiction" class="text-left"><span>Sub Jurisdiction</span></th>
+                        </t>
+                        <th name="th_matter_number" class="text-left"><span>Matter Number</span></th>
+                        <th name="th_service_period" class="text-left"><span>Service Period</span></th>
+                        <th name="th_servicefees"
+                            t-attf-class="text-right {{ 'd-none d-md-table-cell' if report_type == 'html' else '' }}"><span>
+                            Service Fee</span></th>
+                        <th name="th_basecost"
+                            t-attf-class="text-right {{ 'd-none d-md-table-cell' if report_type == 'html' else '' }}"><span>
+                            Base Cost</span></th>
+                        <th name="th_expeditecost"
+                            t-attf-class="text-right {{ 'd-none d-md-table-cell' if report_type == 'html' else '' }}"><span>
+                            Expedite Cost</span></th>
+                        <th name="th_quantity" class="text-right"><span>Qty</span></th>
+                        <th name="th_subtotal" class="text-right">
+                            <span>Total</span>
+                        </th>
+                    </tr>
+                </thead>
+            </xpath>
+            <xpath expr="//tr[@class='is-subtotal text-right']" position="replace"/>
+            <xpath expr="//span[@t-field='line.quantity']" position="replace"/>
+            <xpath expr="//tbody[@class='invoice_tbody']/t[@t-foreach='lines']" position="before">
+                <t t-set="lines"
+                   t-value="lines.get_sorted_records()"/>
+            </xpath>
+            <xpath expr="//t[@name='account_invoice_line_accountable']" position="replace">
+                <t t-if="not line.display_type" name="account_invoice_line_accountable">
+                    <td name="account_invoice_line_order_no">
+                        <span class="inv-line-table" t-field="line.sale_line_id.order_id"/>
+                    </td>
+                    <td name="account_invoice_line_name">
+                        <t t-if="line.product_template_id">
+                            <span class="inv-line-table"  t-field="line.product_template_id.name" t-options="{'widget': 'text'}"/>
+                        </t>
+                        <t t-else=''>
+                            <span class="inv-line-table" t-field="line.name" t-options="{'widget': 'text'}"/>
+                        </t>
+                    </td>
+                    <td name="line.jurisdiction"><span t-field="line.jurisdiction" t-options="{'widget': 'text'}"/></td>
+                    <t t-if="o.move_type == 'in_invoice'">
+                        <td name="line.jurisdiction_type_id">
+                            <t t-if="line.jurisdiction_type_id">
+                                <span t-field="line.jurisdiction_type_id.name" t-options="{'widget': 'text'}"/>
+                            </t>
+                        </td>
+                        <td name="line.sub_jurisdiction_id">
+                            <t t-if="line.sub_jurisdiction_id">
+                                <span t-field="line.sub_jurisdiction_id.name" t-options="{'widget': 'text'}"/>
+                            </t>
+                        </td>
+                    </t>
+                    <td style="max-width: 20px" name="line.matter_number"><span t-field="line.order_id.matter_number"
+                                                                                t-options="{'widget': 'text'}"/></td>
+                    <td name="line.service_period"><span t-field="line.service_period"
+                                                         t-options="{'widget': 'text'}"/></td>
+                    <td t-attf-class="text-right {{ 'd-none d-md-table-cell' if report_type == 'html' else '' }}">
+                        <span class="text-nowrap" t-field="line.service_fee"/>
+                    </td>
+                    <td t-attf-class="text-right {{ 'd-none d-md-table-cell' if report_type == 'html' else '' }}">
+                        <span class="text-nowrap" t-field="line.base_cost"/>
+                    </td>
+                    <td t-attf-class="text-right {{ 'd-none d-md-table-cell' if report_type == 'html' else '' }}">
+                        <span class="text-nowrap" t-field="line.expedite_cost"/>
+                    </td>
+                    <td class="text-right">
+                        <span t-field="line.quantity" t-options="{'widget': 'integer'}"/>
+                        <span t-field="line.product_uom_id" groups="uom.group_uom"/>
+                    </td>
+                    <td class="text-right o_price_total">
+                        <span class="text-nowrap" t-field="line.price_subtotal"
+                              groups="account.group_show_line_subtotals_tax_excluded"/>
+                        <span class="text-nowrap" t-field="line.price_total"
+                              groups="account.group_show_line_subtotals_tax_included"/>
+                    </td>
+                </t>
+            </xpath>
+            <xpath expr="//t[@t-call='account.document_tax_totals']" position="replace">
+                <tr>
+                    <td>
+                        <span>Subtotal</span>
+                    </td>
+                    <td class="text-right">
+                        <span data-id="o.total_no_discount" t-field="o.total_no_discount"
+                              t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+                    </td>
+                </tr>
+            </xpath>
+            <xpath expr="//t[@t-if='print_with_payments']" position="before">
+                <t t-call="account.document_tax_totals"/>
+            </xpath>
+            <xpath expr="//p[@name='payment_communication']" position="replace">
+            </xpath>
+
+            <xpath expr="//span[@t-field='o.total_discount']" position="replace">
+                <span>(<span t-field="o.total_discount"
+                             t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>)</span>
+            </xpath>
+
+            <xpath expr="//t[@t-foreach='payments_vals']" position="replace">
+                <t t-foreach="payments_vals" t-as="payment_vals">
+                    <tr>
+                        <td>
+                            <i class="oe_form_field text-right oe_payment_label">Paid on <t t-esc="payment_vals['date']"
+                                                                                            t-options='{"widget": "date"}'/></i>
+                        </td>
+                        <td class="text-right">
+                            (<span t-esc="payment_vals['amount']"
+                                   t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>)
+                        </td>
+                    </tr>
+                </t>
+            </xpath>
+
+
+            <xpath expr="//*[@name='payment_term']" position="after">
+                <div t-if="o.move_type == 'out_invoice'">
+                    <p name="payment_option">
+                        <b>Payment Options:</b> To ensure payment is applied properly, please include the Client Number
+                        (<span t-if="o.partner_id.parent_id" t-field="o.partner_id.parent_id.number"/><span t-if="not o.partner_id.parent_id" t-field="o.partner_id.number"/>),
+                        the Invoice Number (<span t-if="o.name != '/'" t-field="o.name"/>), and specific Order Numbers (if making partial payments) with all payment methods.
+                    </p>
+                    <div class="row">
+                        <div class="col-1">
+                            <span t-if="report_type == 'html'" class="mt-1 ml-4" >1.</span>
+                            <span t-else="" class="mt-1 ml-4" style="position: relative; display: inline-block; width: 20px; height: 20px; border: 2px solid #555;"/>
+                        </div>
+                        <div class="col-5">
+                            <p>Check. Make payable and remit to:<br />
+                               Computershare Entity Solutions Inc.<br />
+                               d/b/a Corporate Creations International<br />
+                               801 US Highway 1<br />
+                               North Palm Beach, FL 33408</p>
+                        </div>
+                        <div class="col-1">
+                            <span t-if="report_type == 'html'" class="mt-1 ml-4" >2.</span>
+                            <span t-else="" class="mt-1 ml-4" style="position: relative; display: inline-block; width: 20px; height: 20px; border: 2px solid #555;"/>
+                        </div>
+                        <div class="col-5">
+                            <p><b>ACH Payment Information</b><br />
+                               Beneficiary: Computershare Governance Services<br />
+                               Seacoast National Bank<br />
+                               Stuart, FL USA<br />
+                               ABA/Routing Number 067005158<br />
+                               Account Number 2390185</p>
+                        </div>
+                    </div>
+                    <p>Send notifications to invoices@corpcreations.com</p>
+                    <p name="terms_and_conditions" t-if="o.company_id.terms_url">See our Terms and Conditions at <a t-att-href="o.company_id.terms_url" target="_blank"><span t-field="o.company_id.terms_url"/></a></p>
+                    <p name="contact_us">Invoice Questions? Contact us at invoices@corpcreations.com</p>
+                </div>
+                <center>
+                    <h5>THANK YOU FOR YOUR ORDER</h5>
+                    <br/>
+                    <p t-esc="'You authorize us to charge all applicable fees to the credit card on file in your account on the effective renewal date. The credit card on file
+is the card that was used to pay for the initial service unless later updated. Invoices not paid prior to the renewal date by a different form of
+payment will be charged to your credit card on file. If not cancelled in writing prior to the renewal date, registered agent services will renew
+automatically. Annual fees will continue to be charged until services are terminated through a change of agent or cancellation of the active
+status of the entity according to official state records. Payments are not refundable and amounts due are not prorated due to dissolution,
+sale, merger or the filing of a change of agent after the renewal date. Use of services is subject to the then-current terms and conditions
+posted at ' + o.company_id.terms_url"/>
+                </center>
+                <t t-set="ucc_excluded_products" t-value="o.invoice_line_ids.get_excluded_products()"/>
+                <t t-set="lines" t-value="o.invoice_line_ids.filtered(lambda line: line.product_id.is_ucc_product() and line.product_id.name not in ucc_excluded_products)"/>
+                <t t-if="lines">
+                    <br></br>
+                    <br></br>
+                    <h2>UCC Related Additional Information</h2>
+                    <t t-call="cgs.ucc_data_table"/>
+                </t>
+            </xpath>
+        </template>
+    </data>
+</odoo>

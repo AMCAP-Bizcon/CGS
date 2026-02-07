@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <record id="sequence_sale_order_line_number" model="ir.sequence">
+            <field name="name">Line Item Numbers</field>
+            <field name="code">sale.order.line</field>
+            <field name="prefix">WWL-%(y)s-</field>
+            <field name="padding">5</field>
+            <field name="number_increment">1</field>
+            <field name="company_id">1</field>
+        </record>
+
+        <function model="sale.order.line" name="_create_sale_order_line_sequence" >
+            <value>Corporate Creations</value>
+            <value>Line Item Numbers</value>
+            <value>CCL-%(y)s-</value>
+        </function>
+
+    </data>
+</odoo>
+
+

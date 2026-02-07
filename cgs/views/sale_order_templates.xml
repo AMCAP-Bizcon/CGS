@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <template id="report_saleorder_document_inherit" inherit_id="sale.report_saleorder_document">
+            <xpath expr="//*[@name='td_quantity']" position="replace">
+                <td name="td_quantity" class="text-right">
+                    <span t-field="line.product_uom_qty"/>
+                    <span t-if="line.product_uom_qty == 1">Unit</span>
+                    <span t-if="line.product_uom_qty > 1">Units</span>
+                </td>
+            </xpath>
+
+            <xpath expr="//*[text()='Salesperson:']" position="replace">
+                <strong>Account Manager:</strong>
+            </xpath>
+
+            <xpath expr="//table[@class='table table-sm o_main_table']" position="before">
+                <div class="mb-3">
+                    <div class="row">
+                        <div class="col">
+                            <span t-if="doc.matter_number"><strong>Matter Number:</strong> <t t-esc="doc.matter_number"></t></span>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col">
+                               <t t-set="ucc_lines" t-value="doc.order_line.filtered(lambda line: line.product_id.is_ucc_product())"/>
+                                <t t-if ="not ucc_lines">
+                            <span t-if="doc.entity_id.name"><strong>Entity Name:</strong> <t t-esc="doc.entity_id.name"></t></span>
+                                </t>
+                        </div>
+                    </div>
+                </div>
+            </xpath>
+
+            <xpath expr="//th[@name='th_taxes']" position="replace"></xpath>
+            <xpath expr="//td[@name='td_taxes']" position="replace"></xpath>
+
+            <xpath expr="//p[@id='fiscal_position_remark']" position="after">
+                <p>
+                    <t t-if="doc.includes_ar">Annual Report Renewals are time sensitive and there might be state penalties for submissions after the filing deadline.</t>
+                    If not cancelled in writing prior to the quote expiration date, Registered Agent Services will renew automatically. <br/><br/>
+                    Payment for services authorizes us to charge all applicable fees to the credit card submitted and which will remain on file to be charged for annual renewal services, if applicable. You may update your card details at any time or remit payment by a different form of payment prior to any renewal due date. The amount due on your account will be charged automatically to your credit card on the quote expiration date. <br/><br/>
+                    If there are other additional fees due, we will contact you. <br/><br/>
+                    Use of services is subject to the then-current terms and conditions posted at <a style="white-space: nowrap" t-att-href="doc.company_id.terms_url"><t t-out="doc.company_id.terms_url"/></a>
+                </p>
+                <t t-set="ucc_excluded_products" t-value="doc.order_line.get_excluded_products()"/>
+                <t t-set="lines" t-value="doc.order_line.filtered(lambda line: line.product_id.is_ucc_product() and line.product_id.name not in ucc_excluded_products)"/>
+                <t t-if="lines">
+                    <br></br>
+                    <br></br>
+                    <h2>UCC Related Additional Information</h2>
+                    <t t-call="cgs.ucc_data_table"/>
+                </t>
+            </xpath>
+
+        </template>
+
+        <template id="sale_order_portal_content_inherit" inherit_id="sale.sale_order_portal_content">
+            <xpath expr="//tbody[@class='sale_tbody']/t/tr/t/td[@class='text-right']" position="replace">
+                <td class="text-right">
+                    <div id="quote_qty">
+                        <span t-field="line.product_uom_qty"/>
+                        <span t-if="line.product_uom_qty == 1">Unit</span>
+                        <span t-if="line.product_uom_qty > 1">Units</span>
+                    </div>
+                </td>
+            </xpath>
+        </template>
+
+        <template id="sale_order_portal_template_inherit" inherit_id="sale.sale_order_portal_template">
+            <xpath expr="//*[text()='Salesperson']" position="replace">
+                <strong class="text-muted">Account Manager</strong>
+            </xpath>
+        </template>
+    </data>
+</odoo>

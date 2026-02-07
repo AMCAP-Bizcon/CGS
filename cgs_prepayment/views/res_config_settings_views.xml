@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="cgs_res_config_settings_view_form" model="ir.ui.view">
+            <field name="name">res.config.settings.view.form.inherit.cgs</field>
+            <field name="model">res.config.settings</field>
+            <field name="inherit_id" ref="account.res_config_settings_view_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='transfer_account_id']/../.." position="inside">
+                    <div class="row mt8">
+                        <label for="unallocated_cash_account_id" class="col-lg-5 o_light_label"/>
+                        <field name="unallocated_cash_account_id"
+                               context="{'default_user_type_id': %(account.data_account_type_current_liabilities)d,
+                                         'default_code': '222000',
+                                         'default_reconcile': True}"/>
+                    </div>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

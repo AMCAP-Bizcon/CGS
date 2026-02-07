@@ -1,0 +1,271 @@
+<?xml version="1.0"?>
+<odoo>
+
+
+    <record id="cgs_fulfillment_order_line_view_tree" model="ir.ui.view">
+        <field name="name">cgs.fulfillment.order.line.tree</field>
+        <field name="model">sale.order.line</field>
+        <field name="arch" type="xml">
+            <tree create="false">
+                <field name="item_number"></field>
+                <field name="account_id" optional="show"/>
+                <field name="order_id" optional="show" string="Order"/>
+                <field name="entity_id" optional="show"/>
+                <field name="product_template_id" optional="show" string="Service"/>
+                <field name="jurisdiction_id" optional="show"/>
+                <field name="jurisdiction_type_id" optional="show"></field>
+                <field name="sub_jurisdiction_id" optional="show"></field>
+                <field name="filing_speed_id" optional="show"/>
+                <field name="currency_id" invisible="1"/>
+                <field name="base_cost" optional="show"/>
+                <field name="expedite_cost" optional="show"/>
+                <field name="cost" optional="show"/>
+                <field name="service_fee" optional="show"/>
+                <field name="product_uom_qty" optional="show"/>
+                <field name="profit" optional="show"/>
+                <field name="price_total" optional="show"/>
+                <field name="fulfillment_status" optional="show"/>
+                <field name="disbursement_ids" widget="many2many_tags"/>
+                <field name="create_date" optional="show"/>
+                <field name="write_date" optional="show"/>
+
+            </tree>
+        </field>
+    </record>
+
+    <record id="cgs_fulfillment_order_line_view_search" model="ir.ui.view">
+        <field name="name">cgs.fulfillment.workflow.view.search</field>
+        <field name="model">sale.order.line</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="item_number"></field>
+                <field name="account_id"></field>
+                <field name="order_id"></field>
+                <field name="entity_id"></field>
+                <field name="fulfillment_status" string="Status"></field>
+                <field name="filing_speed_id"></field>
+                <field name="jurisdiction_id"></field>
+                <field name="jurisdiction_type_id" optional="show"></field>
+                <field name="sub_jurisdiction_id" optional="show"></field>
+                <field name="product_template_id" string="Service"/>
+                <field name="disbursement_ids" string="State Disbursements"
+                       filter_domain="['|','|', '|', ('disbursement_ids.payment_method_id.name', 'ilike', self), ('disbursement_ids.amount', 'ilike', self), ('disbursement_ids.payee_id', 'ilike', self), ('disbursement_ids.check_number', 'ilike', self)]"/>
+                <group>
+                    <filter string="Ready" name="filter_workflow_status_ready"
+                            domain="[('fulfillment_status', '=', 'ready')]"></filter>
+                    <filter string="Action Required" name="filter_workflow_status_action_required"
+                            domain="[('fulfillment_status', '=', 'action_required')]"></filter>
+                    <filter string="Waiting for Client" name="filter_workflow_status_waiting_for_client"
+                            domain="[('fulfillment_status', '=', 'waiting_for_client')]"></filter>
+                    <filter string="Cancelled" name="filter_workflow_status_canceled"
+                            domain="[('fulfillment_status', '=', 'cancelled')]"></filter>
+                    <filter string="Waiting for State" name="filter_workflow_status_waiting_for_state"
+                            domain="[('fulfillment_status', '=', 'waiting_for_state')]"></filter>
+                    <filter string="Ready for Delivery" name="filter_workflow_status_ready_for_delivery"
+                            domain="[('fulfillment_status', '=', 'ready_for_delivery')]"></filter>
+                    <filter string="Complete" name="filter_workflow_status_complete"
+                            domain="[('fulfillment_status', '=', 'complete')]"></filter>
+                    <separator/>
+
+                    <!--                <filter string="My Assignments" name="my_assignments"-->
+                    <!--                        domain="[('specialist_id', '=', uid)]"></filter>-->
+                    <!--                <filter string="Unassigned" name="unassigned"-->
+                    <!--                        domain="[('specialist_id', '=', None)]"></filter>-->
+                    <!--                <separator/>-->
+
+                    <filter string="Delaware" name="delaware"
+                            domain="[('jurisdiction_id', '=', 'Delaware')]"></filter>
+                    <separator/>
+
+                    <filter string="30 Minute" name="30_min"
+                            domain="[('filing_speed_id', '=', '30 Minute')]"></filter>
+                    <filter string="1 Hour" name="1_hour"
+                            domain="[('filing_speed_id', '=', '1 Hour')]"></filter>
+                    <filter string="2 Hour" name="2_hour"
+                            domain="[('filing_speed_id', '=', '2 Hour')]"></filter>
+                    <filter string="Same Day" name="same_day"
+                            domain="[('filing_speed_id', '=', 'Same Day')]"></filter>
+                    <filter string="24 Hour" name="24_hour"
+                            domain="[('filing_speed_id', '=', '24 Hour')]"></filter>
+                    <filter string="Expedited" name="expedited"
+                            domain="[('filing_speed_id', '=', 'Expedited')]"></filter>
+                    <filter string="Routine" name="routine"
+                            domain="[('filing_speed_id', '=', 'Routine')]"></filter>
+
+                    <!--                <separator/>-->
+                    <!--                <filter string="Automation Manual" name="filter_automation_status_manual"-->
+                    <!--                        domain="[('automation_status', '=', 'none')]"></filter>-->
+                    <!--                <filter string="Automation Ready" name="filter_automation_status_ready"-->
+                    <!--                        domain="[('automation_status', '=', 'waiting_for_automation')]"></filter>-->
+                    <!--                <filter string="Automation In Progress" name="filter_automation_status_in_progress"-->
+                    <!--                        domain="[('automation_status', '=', 'in_progress')]"></filter>-->
+                    <!--                <filter string="Automation Error" name="filter_automation_status_error"-->
+                    <!--                        domain="[('automation_status', '=', 'error')]"></filter>-->
+                    <!--                <filter string="Automation Complete" name="filter_automation_status_complete"-->
+                    <!--                        domain="[('automation_status', '=', 'complete')]"></filter>-->
+                    <separator/>
+                    <filter string="Create Date" name="filter_create_date" date="create_date"/>
+                    <!--                <filter string="Status Updated Date" name="filter_status_date" date="status_updated_timestamp"/>-->
+                </group>
+                <group>
+
+                </group>
+                <group expand="0" string="Group By">
+                    <filter name="account_id" domain="[]" context="{'group_by': 'account_id'}"/>
+                    <filter name="order_id" domain="[]" context="{'group_by': 'order_id'}"/>
+                    <filter name="entity_id" domain="[]" context="{'group_by': 'entity_id'}"/>
+                    <filter name="product_template_id" domain="[]" context="{'group_by': 'product_template_id'}"/>
+                    <filter name="jurisdiction_name" domain="[]" context="{'group_by': 'actual_jurisdiction_id'}"/>
+                    <field name="actual_jurisdiction_type_id" domain="[]" context="{'group_by': 'actual_jurisdiction_type_id'}"/>
+                    <field name="actual_sub_jurisdiction_id" domain="[]" context="{'group_by': 'actual_sub_jurisdiction_id'}"/>
+                    <filter name="actual_filing_speed_id" domain="[]" context="{'group_by': 'actual_filing_speed_id'}"/>
+                    <!--                <filter name="account_manager_id" domain="[]" context="{'group_by': 'account_manager_id'}"/>-->
+                    <!--                <filter name="specialist_id" domain="[]" context="{'group_by': 'specialist_id'}"/>-->
+                    <filter name="status" domain="[]" context="{'group_by': 'fulfillment_status'}"/>
+                    <!--                <filter name="automation_status" domain="[]" context="{'group_by': 'automation_status'}"/>-->
+                    <filter name="create_date" domain="[]" context="{'group_by': 'create_date'}"/>
+                    <filter name="write_date" domain="[]" context="{'group_by': 'write_date'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="cgs_fulfillment_cosmos_order_line_view_tree" model="ir.ui.view">
+        <field name="name">cgs.fulfillment.cosmos.order.line.tree</field>
+        <field name="model">sale.order.line</field>
+        <field name="inherit_id" ref="cgs_fulfillment_order_line_view_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='write_date']" position="after">
+                <field name="date_sent_to_cosmos" optional="hide" invisible="not context.get('show_cosmos_report_fields', False)"/>
+                <field name="is_cosmos_failed" optional="hide" invisible="not context.get('show_cosmos_report_fields', False)"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="cgs_fulfillment_cosmos_order_line_view_search" model="ir.ui.view">
+        <field name="name">cgs.fulfillment.cosmos.order.line.search</field>
+        <field name="model">sale.order.line</field>
+        <field name="inherit_id" ref="cgs_fulfillment_order_line_view_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='filter_create_date']" position="after">
+                <separator/>
+                <filter name="filter_date_sent_to_cosmos" string="Sent to Cosmos"
+                        domain="[('date_sent_to_cosmos', '!=', False)]" invisible="not context.get('show_cosmos_report_fields', False)"/>
+                <filter name="filter_cosmos_failed_lineitems" string="COSMOS Report - failed lines"
+                        domain="[('is_cosmos_failed', '!=', False)]" invisible="not context.get('show_cosmos_report_fields', False)"/>
+                <separator/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_order_lines_cgs" model="ir.actions.act_window">
+        <field name="name">Order Line Items</field>
+        <field name="res_model">sale.order.line</field>
+        <field name="view_mode">tree</field>
+        <field name="context">{'show_cosmos_report_fields': True}</field>
+        <field name="domain">[("display_type", "=", False)]</field>
+        <field name="view_id" ref="cgs_fulfillment_cosmos_order_line_view_tree"/>
+        <field name="search_view_id" ref="cgs_fulfillment_cosmos_order_line_view_search"/>
+    </record>
+
+    <record model="ir.actions.server" id="cgs_send_cosmos_file">
+        <field name="name">Send Cosmos File</field>
+        <field name="model_id" ref="model_sale_order_line"/>
+        <field name="binding_model_id" ref="model_sale_order_line"/>
+        <field name="binding_view_types">list</field>
+        <field name="state">code</field>
+        <field name="code">
+            action = records._send_cosmos_file(is_manual=True, send_failed_lines=True)
+        </field>
+    </record>
+
+    <menuitem name="Order Line Items"
+              id="cgs_order_line_item_menu"
+              parent="account.account_reports_management_menu"
+              groups="account.group_account_readonly,account.group_account_invoice"
+              action="action_order_lines_cgs"
+              sequence="40"/>
+
+
+    <record id="cgs_fulfillment_disbursements_view_tree" model="ir.ui.view">
+        <field name="name">cgs.fulfillment.disbursements.tree</field>
+        <field name="model">cgs.fulfillment.disbursement</field>
+        <field name="arch" type="xml">
+            <tree create="false">
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="item_number"/>
+                <field name="account_id" optional="show"/>
+                <field name="order_id" optional="show" string="Order"/>
+                <field name="entity_id" optional="show"/>
+                <field name="product_template_id" optional="show" string="Service"/>
+                <field name="jurisdiction_name" optional="show"/>
+                <field name="payment_method_id" optional="show"/>
+                <field name="check_number" optional="show"/>
+                <field name="date" optional="show"/>
+                <field name="amount" optional="show"/>
+                <field name="payee_id" optional="show"/>
+                <field name="currency_id" invisible="1"/>
+                <field name="fulfillment_status" optional="show"/>
+                <field name="create_date" optional="show"/>
+                <field name="write_date" optional="show"/>
+                <field name="write_uid" optional="show"/>
+
+            </tree>
+        </field>
+    </record>
+
+    <record id="cgs_fulfillment_disbursements_view_search" model="ir.ui.view">
+        <field name="name">cgs.fulfillment.workflow.view.search</field>
+        <field name="model">cgs.fulfillment.disbursement</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="item_number"></field>
+                <field name="account_id"></field>
+                <field name="order_id"></field>
+                <field name="entity_id"></field>
+                <field name="product_template_id" string="Service"/>
+                <field name="jurisdiction_name"></field>
+                <field name="payment_method_id" optional="show"/>
+                <field name="check_number" optional="show"/>
+                <field name="date" optional="show"/>
+                <field name="amount" optional="show"/>
+                <field name="payee_id" optional="show"/>
+                <field name="fulfillment_status" string="Status"></field>
+                <field name="write_uid"></field>
+                <group>
+                    <filter string="Create Date" name="filter_create_date" date="create_date"/>
+                </group>
+                <group>
+
+                </group>
+                <group expand="0" string="Group By">
+                    <filter name="account_id" domain="[]" context="{'group_by': 'account_id'}"/>
+                    <filter name="order_id" domain="[]" context="{'group_by': 'order_id'}"/>
+                    <filter name="entity_id" domain="[]" context="{'group_by': 'entity_id'}"/>
+                    <filter name="product_template_id" domain="[]" context="{'group_by': 'product_template_id'}"/>
+                    <filter name="jurisdiction_name" domain="[]" context="{'group_by': 'jurisdiction_name'}"/>
+                    <filter name="status" domain="[]" context="{'group_by': 'fulfillment_status'}"/>
+                    <filter name="payee_id" domain="[]" context="{'group_by': 'payee_id'}"/>
+                    <filter name="payment_method_id" domain="[]" context="{'group_by': 'payment_method_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_disbursements_cgs" model="ir.actions.act_window">
+        <field name="name">Disbursements</field>
+        <field name="res_model">cgs.fulfillment.disbursement</field>
+        <field name="view_mode">tree</field>
+        <field name="view_id" ref="cgs_fulfillment_disbursements_view_tree"/>
+        <field name="search_view_id" ref="cgs_fulfillment_disbursements_view_search"/>
+    </record>
+
+    <menuitem name="Disbursements"
+              id="cgs_disbursements_menu"
+              parent="account.account_reports_management_menu"
+              groups="account.group_account_readonly,account.group_account_invoice"
+              action="action_disbursements_cgs"
+              sequence="41"/>
+
+
+</odoo>

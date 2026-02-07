@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_sale_advance_payment_inv" model="ir.ui.view">
+        <field name="name">sale.advance.payment.inv.form</field>
+        <field name="model">sale.advance.payment.inv</field>
+        <field name="inherit_id" ref="sale.view_sale_advance_payment_inv"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='count']/.." position="attributes">
+                <attribute name="attrs">{'invisible': [('count','&gt;',1)]}</attribute>
+            </xpath>
+            <xpath expr="//field[@name='count']/.." position="before">
+                <div class="alert alert-warning" role="alert" attrs="{'invisible': [('creating_invoices','=', False)]}">
+                    <i class="fa fa-info fa-2x pr-2 text-warning" role="img" aria-label="Info" title="Info"/>
+                    <div>
+                        The system is still creating invoices based on your previous request.
+                        <b/>
+                        Please verify to avoid duplicate requests.
+                    </div>
+                </div>
+                <field name="creating_invoices" invisible="1"/>
+            </xpath>
+            <footer position="before">
+                <table attrs="{'invisible': [('count','=',1)]}">
+                    <tr>
+                        <td>
+                            <group name="basics" colspan="2">
+                                <field name="count" attrs="{'invisible': [('count','=', 1)]}" readonly="1"/>
+                                <field name="grouped"/>
+                                <field name="queued" invisible="1"/>
+                            </group>
+                        </td>
+                        <td>
+                            <div class="alert alert-info" role="alert">
+                                <i class="fa fa-info fa-2x pr-2 text-info" role="img" aria-label="Info" title="Info"/> <b>Expected results:</b>
+                                <div>
+                                    Creating <field name="invoice_count" class="oe_inline" readonly="1"/> Invoices for <field name="count" class="oe_inline" readonly="1"/> orders with invoiceable lines: <field name="invoiceable_line_count" class="oe_inline" readonly="1"/>
+                                </div>
+                                <div attrs="{'invisible': [('grouped','=', False)]}">
+                                    The orders will be grouped in one invoice per customer.
+                                </div>
+                                <div attrs="{'invisible': [('grouped','!=', False)]}">
+                                    One invoice will be created for each sales order.
+                                </div>
+                                <div attrs="{'invisible': [('queued','=', False)]}" class="font-weight-bold">
+                                    The system will generate the invoices in the background and notify you once they are ready for review.
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+            </footer>
+        </field>
+    </record>
+    
+    <record id="view_create_invoice_background_job_tree" model="ir.ui.view">
+        <field name="name">create.invoice.background.job.tree</field>
+        <field name="model">create.invoice.background.job</field>
+        <field name="inherit_id" ref="cgs.view_queue_job_tracker_mixin_tree"/>
+        <field name="mode">primary</field>
+        <field name="arch" type="xml">
+            <tree position="attributes">
+                <attribute name="string">Invoice Creation Tracking</attribute>
+            </tree>
+        </field>
+    </record>
+    
+    <record id="view_create_invoice_background_job_form" model="ir.ui.view">
+        <field name="name">create.invoice.background.job.form</field>
+        <field name="model">create.invoice.background.job</field>
+        <field name="inherit_id" ref="cgs.view_queue_job_tracker_mixin_form"/>
+        <field name="mode">primary</field>
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <button type="object" class="oe_stat_button" icon="fa-hashtag"
+                        name="action_open_sale_orders">
+                    <div class="o_form_field o_stat_info">
+                        <span class="o_stat_value">
+                            <field name="sale_order_count"/>
+                        </span>
+                        <span class="o_stat_text">Orders</span>
+                    </div>
+                </button>
+                <button type="object" class="oe_stat_button" icon="fa-hashtag"
+                        name="action_open_account_moves">
+                    <div class="o_form_field o_stat_info">
+                        <span class="o_stat_value">
+                            <field name="account_move_count"/>
+                        </span>
+                        <span class="o_stat_text">Invoices</span>
+                    </div>
+                </button>
+            </div>
+            <field name="create_uid" position="after">
+                <label for="grouped" string="Mode"/>
+                <div class="o_row">
+                    <field name="grouped" invisible="1"/>
+                    <span attrs="{'invisible': [('grouped','=', True)]}">One invoice per Order</span>
+                    <span attrs="{'invisible': [('grouped','!=', True)]}">One invoice per Customer (grouped)</span>
+                </div>
+            </field>
+        </field>
+    </record>
+    
+    <record id="view_create_invoice_background_job_search" model="ir.ui.view">
+        <field name="name">create.invoice.background.job.search</field>
+        <field name="model">create.invoice.background.job</field>
+        <field name="inherit_id" ref="cgs.view_queue_job_tracker_mixin_search"/>
+        <field name="mode">primary</field>
+        <field name="arch" type="xml">
+        <search>
+            <field name="create_date" position="after">
+                <field name="sale_order_ids" select="True"/>
+                <field name="account_move_ids" select="True"/>
+            </field>
+        </search>
+        </field>
+    </record>
+    
+    <record model="ir.actions.act_window" id="act_open_create_invoice_background_job_view">
+        <field name="name">Invoice Creation Tracking</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">create.invoice.background.job</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_create_invoice_background_job_search"/>
+        <field name="domain">[]</field>
+        <field name="context">{'search_default_my_jobs_filter': 1}</field>
+    </record>
+    
+    <menuitem id="menu_create_invoice_background_job"
+              parent="sale.menu_sale_report"
+              sequence="200"
+              action="act_open_create_invoice_background_job_view"/>
+</odoo>

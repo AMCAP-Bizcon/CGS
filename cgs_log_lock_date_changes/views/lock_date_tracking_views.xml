@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_lock_date_tracking_tree" model="ir.ui.view">
+            <field name="name">lock.date.tracking.tree</field>
+            <field name="model">lock.date.tracking</field>
+            <field name="arch" type="xml">
+                <tree create="false" edit="false" delete="false" import="false">
+                    <field name="company_id" invisible="not context.get('show_company')"/>
+                    <field name="create_date"/>
+                    <field name="create_uid"/>
+                    <field name="fiscalyear_lock_date" placeholder="No change"/>
+                    <field name="period_lock_date" placeholder="No change"/>
+                    <field name="tax_lock_date" placeholder="No change"/>
+                </tree>
+            </field>
+        </record>
+        <record id="view_lock_date_tracking_search" model="ir.ui.view">
+            <field name="name">lock.date.tracking.search</field>
+            <field name="model">lock.date.tracking</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="create_uid"/>
+                    <field name="company_id"/>
+                    <separator/>
+                    <filter string="Created on" name="filter_create_date" date="create_date" default_period="this_year"/>
+                    <group expand="1" string="Group By">
+                        <filter string="Created by" name="group_by_create_uid" context="{'group_by': 'create_uid'}"/>
+                        <filter string="Created on" name="group_by_create_date" context="{'group_by': 'create_date'}"/>
+                        <filter string="Company" name="company" context="{'group_by': 'company_id'}" groups="base.group_multi_company"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+        <record id="lock_date_tracking_action" model="ir.actions.act_window">
+            <field name="name">Lock Date Historical changes</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">lock.date.tracking</field>
+            <field name="view_mode">tree</field>
+            <field name="context">{'show_company': True}</field>
+            <field name="target">current</field>
+        </record>
+        <menuitem id="menu_action_lock_date_audit"
+                  name="Lock Date Historical changes"
+                  action="lock_date_tracking_action"
+                  parent="account.menu_finance_entries_actions"
+                  sequence="56"
+                  groups="account.group_account_manager"/>
+    </data>
+</odoo>

@@ -1,0 +1,25 @@
+<odoo>
+    <data noupdate="0">
+        <record id="module_category_cgs_rules_engine" model="ir.module.category">
+            <field name="name">Routing Rules</field>
+        </record>
+
+        <record id="module_category_sub_cgs_rules_engine" model="ir.module.category">
+            <field name="name">Routing Rules</field>
+            <field name="parent_id" ref="module_category_cgs_rules_engine" />
+        </record>
+
+        <!-- Subgroup: Account Manager -->
+        <record id="access_groups_cgs_rules_engine_account_manager" model="res.groups">
+            <field name="name">Account Manager</field>
+            <field name="category_id" ref="module_category_sub_cgs_rules_engine"/>
+        </record>
+
+         <!-- Subgroup: Administrator -->
+        <record id="access_groups_cgs_rules_engine_administrator" model="res.groups">
+            <field name="name">Administrator</field>
+            <field name="category_id" ref="module_category_sub_cgs_rules_engine"/>
+            <field name="implied_ids" eval="[(4, ref('access_groups_cgs_rules_engine_account_manager'))]"/>
+        </record>
+    </data>
+</odoo>

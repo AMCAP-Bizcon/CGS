@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="exclude_products" model="cgs.product.template.tag">
+           <field name="name">Exclude – Monthly Transaction Report</field>
+       </record>
+    </data>
+</odoo>

@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<odoo>
+    <data noupdate="0">
+        <record model="ir.module.category" id="module_category_cgs_uag">
+            <field name="name">UAG</field>
+        </record>
+        <!-- Gems Integration: Manager (Cannot Enable GEMS Sync in accounts) -->
+        <record id="cgs_uag_manager" model="res.groups">
+            <field name="name">UAG Manager</field>
+            <field name="category_id" ref="module_category_cgs_uag"/>
+        </record>
+
+        <!-- Gems Integration: (Can Enable GEMS Sync in accounts) -->
+        <record id="cgs_uag_admin" model="res.groups">
+            <field name="name">UAG Administrator</field>
+            <field name="category_id" ref="module_category_cgs_uag"/>
+            <!-- Admin group automatically includes Manager permissions -->
+            <field name="implied_ids" eval="[(4, ref('cgs_gems_integration.cgs_uag_manager'))]"/>
+        </record>
+    </data>
+</odoo>

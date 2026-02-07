@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="True">
+       <record id="ein" model="res.partner.category">
+           <field name="name">EIN</field>
+       </record>
+        <record id="tax" model="res.partner.category">
+           <field name="name">Tax</field>
+       </record>
+       <record id="gemsra-admin" model="res.partner.category">
+           <field name="name">GEMSra Admin</field>
+       </record>
+    </data>
+</odoo>

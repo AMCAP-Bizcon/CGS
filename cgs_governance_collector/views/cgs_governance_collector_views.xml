@@ -1,0 +1,82 @@
+<odoo>
+    <data>
+
+        <record id="cgs_governance_collector_authorize_user_form" model="ir.ui.view">
+            <field name="name">cgs.governance.collector.authorize.user.wizard</field>
+            <field name="model">cgs.governance.collector</field>
+            <field name="arch" type="xml">
+                <form>
+                    <group>
+                        <field name="state_file_number"></field>
+                        <field name="jurisdiction"></field>
+                        <field name="filing_year"></field>
+                        <field name="authorize_user_email_address"></field>
+                    </group>
+                    <footer>
+                        <button string="Authorize User" name="action_authorize_user"  type="object" class="btn btn-primary"/>
+                        <button string="Cancel" special="cancel"></button>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="cgs_governance_collector_upload_governance_form" model="ir.ui.view">
+            <field name="name">cgs.governance.collector.upload.governance.wizard</field>
+            <field name="model">cgs.governance.collector</field>
+            <field name="arch" type="xml">
+                <form>
+                    <group>
+                        <field name="governance_excel_file"></field>
+                    </group>
+                    <footer>
+                        <button string="Upload Governance" name="action_upload_governance"  type="object" class="btn btn-primary"/>
+                        <button string="Cancel" special="cancel"></button>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="cgs_governance_collector_update_status_form" model="ir.ui.view">
+            <field name="name">cgs.governance.collector.update.status.wizard</field>
+            <field name="model">cgs.governance.collector</field>
+            <field name="arch" type="xml">
+                <form>
+                    <group>
+                        <field name="state_file_number"></field>
+                        <field name="jurisdiction"></field>
+                        <field name="filing_year"></field>
+                        <field name="status"></field>
+                    </group>
+                    <footer>
+                        <button string="Update Status" name="action_update_status"  type="object" class="btn btn-primary"/>
+                        <button string="Cancel" special="cancel"></button>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="cgs_governance_collector_authorize_user_action" model="ir.actions.act_window">
+            <field name="name">Authorize User</field>
+            <field name="res_model">cgs.governance.collector</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="cgs_governance_collector_authorize_user_form"></field>
+            <field name="target">new</field>
+        </record>
+
+        <record id="cgs_governance_collector_upload_governance_action" model="ir.actions.act_window">
+            <field name="name">Upload Governance</field>
+            <field name="res_model">cgs.governance.collector</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="cgs_governance_collector_upload_governance_form"></field>
+            <field name="target">new</field>
+        </record>
+
+        <record id="cgs_governance_collector_update_status_action" model="ir.actions.act_window">
+            <field name="name">Update Status</field>
+            <field name="res_model">cgs.governance.collector</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="cgs_governance_collector_update_status_form"></field>
+            <field name="target">new</field>
+        </record>
+    </data>
+</odoo>

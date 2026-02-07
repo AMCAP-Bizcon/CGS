@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_cgs_vendor_invoice_wizard" model="ir.ui.view">
+        <field name="name">cgs.vendor.invoice.wizard.view</field>
+        <field name="model">cgs.vendor.invoice.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Invoice Sales Order">
+                <group>
+                    <field name="vendor"/>
+                    <field name="vendor_invoice_number"/>
+                    <field name="invoice_total"/>
+                    <field name="invoice_date"/>
+                    <field name="invoice_due_date"/>
+                </group>
+                <footer>
+                    <button name="action_next" string="Next" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel" data-hotkey="z"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_view_cgs_vendor_invoice_wizard" model="ir.actions.act_window">
+        <field name="name">Create Bill</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">cgs.vendor.invoice.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_view_types">list</field>
+    </record>
+
+    <record id="view_cgs_vendor_invoice_lines" model="ir.ui.view">
+        <field name="name">cgs.vendor.invoice.lines.view</field>
+        <field name="model">cgs.vendor.invoice.lines</field>
+        <field name="arch" type="xml">
+            <form string="Invoice Lines">
+                <field name="sale_order_line_ids"
+                       context="{'tree_view_ref': 'cgs_purchase.cgs_purchase_account_move_order_lines', 'search_view_ref': 'cgs_purchase.cgs_purchase_account_move_order_lines_search'}"
+                       domain="[('fulfillment_workflow_id.vendor', '=', context.get('vendor')),
+                                ('id', 'not in', context.get('billed_line_ids'))]"/>
+                <field name="vendor_fee_message" nolabel="1"/>
+                <field name="order_line_message" nolabel="1"/>
+                <footer>
+                    <button name="action_generate_bill" string="Generate Bill" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_view_cgs_vendor_invoice_lines" model="ir.actions.act_window">
+        <field name="name">Create Bill</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">cgs.vendor.invoice.lines</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_view_types">list</field>
+    </record>
+</odoo>

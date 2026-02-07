@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_cgs_project_user,access_cgs_project_user,model_cgs_project,base.group_user,1,1,1,1
+cgs_project.access_cgs_order_assign_project,access_cgs_order_assign_project,cgs_project.model_cgs_order_assign_project,base.group_user,1,1,1,1
+cgs_project.access_cgs_project_type,access_cgs_project_type,cgs_project.model_cgs_project_type,base.group_user,1,0,0,0
+cgs_project.access_cgs_project_type_admin,access_cgs_project_type_admin,cgs_project.model_cgs_project_type,cgs_account.cgs_admin_account_manager,1,1,1,1

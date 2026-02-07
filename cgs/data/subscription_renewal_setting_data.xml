@@ -1,0 +1,163 @@
+<?xml version="1.0"?>
+<odoo>
+    <data noupdate="1">
+        <record id="billing_method_cc" model="subscription.renewal.setting">
+            <field name="name">Pre-pay (Credit Card) with Auto-Charge</field>
+            <field name="value">pre-pay-cc</field>
+            <field name="description">Billing Method is pre-paid using credit cards.</field>
+            <field name="type">billing_method,bm_transactional,bm_renewal,bm_ar_filing</field>
+        </record>
+        <record id="billing_method_pre_pay" model="subscription.renewal.setting">
+            <field name="name">Pre-pay (Invoicing)</field>
+            <field name="value">pre-pay-invoice</field>
+            <field name="description">Billing Method is pre-paid using invoices</field>
+            <field name="type">billing_method,bm_transactional,bm_renewal,bm_ar_filing</field>
+        </record>
+        <record id="billing_method_manual_invoice" model="subscription.renewal.setting">
+            <field name="name">Manually Invoiced</field>
+            <field name="value">manual-invoices</field>
+            <field name="description">Billing Method is manual invoicing</field>
+            <field name="type">bm_transactional,bm_renewal,bm_ar_filing,bm_sop</field>
+        </record>
+        <record id="billing_method_in_arrears" model="subscription.renewal.setting">
+            <field name="name">Billing in Arrears</field>
+            <field name="value">areas-invoices</field>
+            <field name="description">Billing Method is Billing in Arrears</field>
+            <field name="type">bm_transactional,bm_renewal,bm_ar_filing,bm_sop</field>
+        </record>
+        <record id="billing_method_auto_invoice" model="subscription.renewal.setting">
+            <field name="name">Auto-Invoiced (30 days before renewal period)</field>
+            <field name="value">auto-invoice</field>
+            <field name="description">Billing Method is done using periodical auto-generated invoices</field>
+            <field name="type">bm_renewal,bm_ar_filing</field>
+        </record>
+        <record id="billing_method_on_order" model="subscription.renewal.setting">
+            <field name="name">Bill on Order/Project</field>
+            <field name="value">auto-invoice</field>
+            <field name="description">Billing Method is done using periodical auto-generated invoices</field>
+            <field name="type">bm_transactional</field>
+        </record>
+        <record id="generic_inherit" model="subscription.renewal.setting">
+            <field name="name">Inherit Parent Setting</field>
+            <field name="value">inherit_parent_setting</field>
+            <field name="description">Settings will be inherited.</field>
+            <field name="type">inherit</field>
+        </record>
+        <record id="renewal_timing_monthly" model="subscription.renewal.setting">
+            <field name="name">Monthly (30 day notice)</field>
+            <field name="value">monthly</field>
+            <field name="description">Renewals will done monthly.</field>
+            <field name="type">renewal_timing</field>
+            <field name="notice_prior_days">30</field>
+        </record>
+        <record id="renewal_timing_quarterly" model="subscription.renewal.setting">
+            <field name="name">Quarterly (30 day notice)</field>
+            <field name="value">quarterly</field>
+            <field name="description">Renewals will done quarterly.</field>
+            <field name="type">renewal_timing</field>
+            <field name="notice_prior_days">30</field>
+        </record>
+        <record id="renewal_timing_yearly" model="subscription.renewal.setting">
+            <field name="name">Yearly (90 day notice)</field>
+            <field name="value">yearly</field>
+            <field name="description">Renewals will done yearly.</field>
+            <field name="type">renewal_timing</field>
+            <field name="notice_prior_days">90</field>
+        </record>
+        <record id="ar_filing_timing_monthly" model="subscription.renewal.setting">
+            <field name="name">Monthly (120 day notice)</field>
+            <field name="value">monthly</field>
+            <field name="description">AR filing will done monthly.</field>
+            <field name="type">ar_filing_timing</field>
+            <field name="notice_prior_days">120</field>
+        </record>
+        <record id="ar_filing_timing_quarterly" model="subscription.renewal.setting">
+            <field name="name">Quarterly (120 day notice)</field>
+            <field name="value">quarterly</field>
+            <field name="description">AR filing will done quarterly.</field>
+            <field name="type">ar_filing_timing</field>
+            <field name="notice_prior_days">120</field>
+        </record>
+        <record id="ar_filing_timing_yearly" model="subscription.renewal.setting">
+            <field name="name">Yearly (90 day notice)</field>
+            <field name="value">yearly</field>
+            <field name="description">AR filing prepayment required.</field>
+            <field name="type">ar_filing_timing</field>
+            <field name="notice_prior_days">90</field>
+        </record>
+        <record id="ar_prepayment_required_yes" model="subscription.renewal.setting">
+            <field name="name">Yes</field>
+            <field name="value">yes</field>
+            <field name="description">AR filing prepayment required.</field>
+            <field name="type">ar_prepayment_required</field>
+        </record>
+        <record id="ar_prepayment_required_no_one_k" model="subscription.renewal.setting">
+            <field name="name">No, up to $1,000</field>
+            <field name="value">no_one_k</field>
+            <field name="description">AR filing prepayment not required till $10,000.</field>
+            <field name="type">ar_prepayment_required</field>
+            <field name="pre_payment_threshold">1000</field>
+        </record>
+        <record id="ar_prepayment_required_no_ten_k" model="subscription.renewal.setting">
+            <field name="name">No, up to $10,000</field>
+            <field name="value">no_ten_k</field>
+            <field name="description">AR filing prepayment not required till $10,000.</field>
+            <field name="type">ar_prepayment_required</field>
+            <field name="pre_payment_threshold">10000</field>
+        </record>
+        <record id="no_em_platform" model="subscription.renewal.setting">
+            <field name="name">No Platform Assigned</field>
+            <field name="value">no-platform</field>
+            <field name="description">No entity Management Platform</field>
+            <field name="type">entity_management_platform</field>
+        </record>
+        <record id="em_platform_gems_ra" model="subscription.renewal.setting">
+            <field name="name">GEMS RA</field>
+            <field name="value">gems-ra</field>
+            <field name="description">Entity Management Platform is GEMS RA</field>
+            <field name="type">entity_management_platform</field>
+        </record>
+        <record id="em_platform_gems" model="subscription.renewal.setting">
+            <field name="name">GEMS</field>
+            <field name="value">gems</field>
+            <field name="description">Entity Management Platform is GEMS</field>
+            <field name="type">entity_management_platform</field>
+        </record>
+        <record id="em_platform_beacon" model="subscription.renewal.setting">
+            <field name="name">Beacon</field>
+            <field name="value">beacon</field>
+            <field name="description">Entity Management Platform is Beacon</field>
+            <field name="type">entity_management_platform</field>
+        </record>
+        <record id="renewal_proforma_required_yes" model="subscription.renewal.setting">
+            <field name="name">Yes</field>
+            <field name="value">yes</field>
+            <field name="description">Renewal Proforma required.</field>
+            <field name="type">renewal_proforma_required</field>
+        </record>
+        <record id="renewal_proforma_required_no" model="subscription.renewal.setting">
+            <field name="name">No</field>
+            <field name="value">no</field>
+            <field name="description">Renewal Proforma not required.</field>
+            <field name="type">renewal_proforma_required</field>
+        </record>
+        <record id="billing_responsible_party_top_level" model="subscription.renewal.setting">
+            <field name="name">Top Level Parent</field>
+            <field name="value">top-level</field>
+            <field name="description">Top Level Parent Account.</field>
+            <field name="type">billing_responsible_party</field>
+        </record>
+        <record id="billing_in_arrears_frequency_monthly" model="subscription.renewal.setting">
+            <field name="name">Monthly</field>
+            <field name="value">monthly</field>
+            <field name="description">Billing in arrears monthly.</field>
+            <field name="type">billing_freq</field>
+        </record>
+        <record id="billing_responsible_party_individual_accounts" model="subscription.renewal.setting">
+            <field name="name">Individual Accounts</field>
+            <field name="value">individual-account</field>
+            <field name="description">Individual Accounts.</field>
+            <field name="type">billing_responsible_party</field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="cgs_audit_fulfillment_bulk_review_wizard_view" model="ir.ui.view">
+        <field name="name">Fulfillment Review</field>
+        <field name="model">cgs.audit.fulfillment.bulk.review.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <span><i class="fa fa-warning"/><strong class="ml-2">Warning</strong></span>
+                <p>
+                    Some existing units may have matching records, and the audit line item may contain different information.
+                    By default, these audit line item will be excluded.
+                    If your preference is to include them, uncheck the box below.
+                    Then these units will be updated with the information gathered via the audit.
+                </p>
+                <field name="skip_mismatching_lines"/>
+                <label for="skip_mismatching_lines" class="ml-3" string="Exclude matched units with differing audit information"/>
+                <footer>
+                    <button name="action_bulk_review" string="Confirm" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_view_cgs_fulfillment_bulk_review" model="ir.actions.act_window">
+        <field name="name">Bulk Audit Review by Account Manager</field>
+        <field name="res_model">cgs.audit.fulfillment.bulk.review.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="model_cgs_fulfillment_audit"/>
+        <field name="binding_view_types">list</field>
+        <field name="groups_id" eval="[Command.set([ref('cgs_account.cgs_account_manager')])]"/>
+    </record>
+</odoo>

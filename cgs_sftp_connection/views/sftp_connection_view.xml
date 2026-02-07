@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="sftp_connection_tree" model="ir.ui.view">
+            <field name="name">sftp.connection.tree</field>
+            <field name="model">sftp.connection</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="name" />
+                    <field name="sftp_host" />
+                    <field name="user_name" />
+                    <field name="folder_path"/>
+                </tree>
+            </field>
+        </record>
+        <record id="sftp_configuration_form" model="ir.ui.view">
+            <field name="name">sftp.connection.form</field>
+            <field name="model">sftp.connection</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group string="Server Info" col="4">
+                            <field name="name" required="1" />
+                            <field name="sftp_host" required="1" />
+                            <field name="user_name" required="1" />
+                            <field name="password" required="1" password="True" />
+                            <field name="port" required="1" />
+                            <field name="folder_path" required="0"/>
+                        </group>
+                        <notebook>
+                            <page string="Export &amp; Upload History">
+                                <field name="history_ids" readonly="1">
+                                    <tree editable="bottom">
+                                        <field name="name" />
+                                        <field name="date" required="1" />
+                                        <field name="sftp_host" required="1" />
+                                        <field name="status" />
+                                        <field name="connection_id" invisible="1"/>
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+        <record id="action_sftp_connection_configuration" model="ir.actions.act_window">
+            <field name="name">SFTP Configuration</field>
+            <field name="res_model">sftp.connection</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+        <menuitem id="menu_sftp_connection" name="SFTP" parent="base.menu_custom" sequence="11" />
+        <menuitem action="action_sftp_connection_configuration" id="menu_sftp_connection_configuration" parent="menu_sftp_connection" sequence="1" />
+    </data>
+</odoo>

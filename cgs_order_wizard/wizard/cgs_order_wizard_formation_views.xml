@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_cgs_order_wizard_formation" model="ir.ui.view">
+        <field name="name">cgs.order.wizard.formation.form</field>
+        <field name="model">cgs.order.wizard.formation</field>
+        <field name="arch" type="xml">
+            <form string="Quote Builder">
+                    <header>
+                        <field name="state" widget="statusbar" options="{'clickable': '1'}"/>
+                    </header>
+                        <sheet>
+                            <group string=" " colspan="2">
+                                <group col="1">
+                                    <field name="jurisdiction_ptav_id" options="{'no_open': True, 'no_create': True}"/>
+                                </group>
+                                <group col="2">
+                                    <field name="available_filing_speed_ids" invisible="1"/>
+                                    <field name="filing_speed_ptav_id"
+                                           options="{'no_open': True, 'no_create': True}"
+                                           domain="[('id', 'in', available_filing_speed_ids)]"/>
+                                </group>
+                            </group>
+                            <group string="Additional Services" colspan="2">
+                                <group col="1" class="additional_services_ra_table">
+                                    <field name="registered_agent_service"/>
+                                    <field name="annual_report_service"/>
+                                    <field name="good_standing_certificate"/>
+                                    <field name="certified_copy"/>
+                                    <field name="seal"/>
+
+<!--                                    # S Corp is implemented however, it will be hidden for initial release.  WWI doe not offer this service, but it-->
+<!--                                    # will be needed for CC and other lobs-->
+                                    <field name="s_corp" invisible="1"/>
+                                </group>
+                                <group col="2">
+                                    <field name="kit_style"/>
+                                    <field name="ein"/>
+                                    <field name="apostille"/>
+                                </group>
+
+                            </group>
+                        </sheet>
+                    <footer>
+                        <button name="action_previous" string="Previous" type="object"/>
+                        <button name="action_next" string="Next" type="object" class="btn-primary"/>
+                        <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

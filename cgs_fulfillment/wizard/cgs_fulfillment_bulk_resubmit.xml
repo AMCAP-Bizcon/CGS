@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="action_bulk_resubmit" model="ir.actions.server">
+        <field name="name">Submit for Automation</field>
+        <field name="model_id" ref="model_cgs_fulfillment_bulk_resubmit"/>
+        <field name="binding_model_id" ref="model_cgs_fulfillment_workflow"/>
+        <field name="state">code</field>
+        <field name="code">model.action_bulk_resubmit()</field>
+    </record>
+
+</odoo>

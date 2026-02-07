@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_state_link_tree" model="ir.ui.view">
+            <field name="name">cgs.state.link.tree</field>
+            <field name="model">cgs.state.link</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="state_id" />
+                    <field name="link_type"/>
+                    <field name="link" widget="url"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_state_link_search" model="ir.ui.view">
+            <field name="name">cgs.state.link.search</field>
+            <field name="model">cgs.state.link</field>
+            <field name="arch" type="xml">
+            <search>
+                <field name="state_id"/>
+                <field name="link_type"/>
+                <separator/>
+                <group expand="0" string="Group By...">
+                    <filter string="State" name="groupby_state_id" domain="[]" context="{'group_by': 'state_id'}"/>
+                    <filter string="Link Type" name="groupby_link_type" domain="[]" context="{'group_by': 'link_type'}"/>
+                </group>
+            </search>
+            </field>
+        </record>
+
+        <record id="view_state_link_form" model="ir.ui.view">
+            <field name="name">cgs.state.link.form</field>
+            <field name="model">cgs.state.link</field>
+            <field name="arch" type="xml">
+            <form duplicate="false">
+                <sheet>
+                <group>
+                    <group>
+                        <field name="state_id" options="{'no_edit': True, 'no_create': True, 'no_open': True}"/>
+                    </group>
+                    <group>
+                        <field name="link_type"/>
+                    </group>
+                </group>
+                <group>
+                    <field name="link" widget="url"/>
+                </group>
+                </sheet>
+            </form>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="act_open_state_link_view">
+            <field name="name">State Links</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">cgs.state.link</field>
+            <field name="view_mode">tree,form</field>
+            <field name="search_view_id" ref="view_state_link_search"/>
+            <field name="domain">[]</field>
+            <field name="context">{'search_default_groupby_state_id': 1}</field>
+        </record>
+    </data>
+</odoo>

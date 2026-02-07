@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Action for unallocated cash entries -->
+        <record id="action_unallocated_cash_entries" model="ir.actions.act_window">
+            <field name="name">Journal Items: Unallocated Cash</field>
+            <field name="res_model">account.move.line</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[("account_id.unallocated_cash_account_for_bu_ids", "in", allowed_company_ids)]</field>
+            <field name="context">{
+                'search_default_unreconciled': 1,
+                'search_default_posted': 1,
+            }</field>
+            <field name="view_id" ref="account.view_move_line_tree"/>
+            <field name="search_view_id" ref="account.view_account_move_line_filter"/>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    No unallocated cash journal items found
+                </p>
+                <p>
+                    This view shows all journal items posted to unallocated cash accounts across all companies you have access to.
+                </p>
+            </field>
+        </record>
+
+        <record id="view_move_line_tree_cgs" model="ir.ui.view">
+            <field name="name">Account Move Custom</field>
+            <field name="model">account.move.line</field>
+            <field name="inherit_id" ref="account.view_move_line_tree"/>
+            <field name="arch" type="xml">
+                <field name="credit" position="after">
+                    <field name="amount_residual" optional="show" sum="Total Residual Amount"/>
+                </field>
+            </field>
+        </record>
+
+        <!-- Menu item -->
+        <menuitem id="menu_action_unallocated_cash_entries"
+                  parent="account.menu_finance_entries_accounting_journals"
+                  action="action_unallocated_cash_entries"
+                  sequence="11"/>
+    </data>
+</odoo>

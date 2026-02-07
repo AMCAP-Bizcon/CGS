@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_cgs_order_wizard_ucc" model="ir.ui.view">
+        <field name="name">cgs.order.wizard.service.form</field>
+        <field name="model">cgs.order.wizard.service</field>
+        <field name="arch" type="xml">
+            <form string="Quote Builder UCC">
+                    <header>
+                        <field name="state" widget="statusbar" options="{'clickable': '1'}" invisible="context.get('is_ucc_order_wizard')"/>
+                    </header>
+                        <sheet>
+                                <group col="1">
+                                    <field name="show_copies" invisible="1"/>
+                                    <field name="show_filing_type" invisible="1"/>
+                                    <field name="disable_copies" invisible="1"/>
+                                    <field name="service" options='{"no_create": True}'/>
+                                    <field name="copies" widget="radio" attrs="{'invisible': [('show_copies', '=', False)], 'readonly': [('disable_copies', '=', True)]}" options="{'horizontal': True}"/>
+                                    <field name="filing_type"  attrs="{'invisible': [('show_filing_type', '=', False)]}"/>
+                                </group>
+                            <group>
+                                <field name="search_term_ids" nolabel="1" confirmOnDelete="1">
+                                    <tree editable="bottom">
+                                        <field name="search_term" options="{'no_create_edit': True, 'no_open' : True, 'no_quick_create' : False}"/>
+                                        <field name="search_reference" options="{'no_create_edit': True, 'no_open' : True, 'no_quick_create' : False}"/>
+                                        <field name="timeframe"/>
+                                        <field name="from_date"/>
+                                        <field name="through_date"/>
+                                    </tree>
+                                </field>
+                            </group>
+                            <group string="Jurisdiction">
+                                <field name="attribute_combination_ids" nolabel="1" attrs="{'invisible': [('service', '=', False)]}">
+                                <tree editable="bottom">
+                                    <field name="service" invisible="1"/>
+                                    <field name="valid_sub_jurisdiction_ids" invisible="1"/>
+                                    <field name="valid_jurisdiction_type_ids" invisible="1"/>
+                                    <field name="prod_tmpl_jurisdiction_enabled" invisible="1"/>
+                                    <field name="prod_tmpl_sub_jurisdiction_enabled" invisible="1"/>
+                                    <field name="prod_tmpl_jurisdiction_type_enabled" invisible="1"/>
+                                    <field name="jurisdiction_id" domain="[('attribute_id.name', '=', 'Jurisdiction'),
+                                                        ('product_tmpl_id', '=', service)]" options='{"no_create": True}'  attrs="{'invisible': [('prod_tmpl_jurisdiction_enabled', '==', False)], 'required':[('prod_tmpl_jurisdiction_enabled', '==', True)]}"/>
+                                    <field name="sub_jurisdiction_id" domain="[('id', 'in', valid_sub_jurisdiction_ids)]" options='{"no_create": True}' attrs="{'invisible': [('prod_tmpl_sub_jurisdiction_enabled', '==', False)], 'required':[('prod_tmpl_sub_jurisdiction_enabled', '==', True)]}"/>
+                                    <field name="jurisdiction_type_id" domain="[('id', 'in', valid_jurisdiction_type_ids)]" options='{"no_create": True}' attrs="{'invisible': [('prod_tmpl_jurisdiction_type_enabled', '==', False)], 'required':[('prod_tmpl_jurisdiction_type_enabled', '==', True)]}"/>
+                                </tree>
+                                </field>
+                            </group>
+                        </sheet>
+                    <footer>
+                        <button name="action_previous" string="Previous" type="object" invisible="context.get('is_ucc_order_wizard')"/>
+                        <button name="action_next" string="Next" type="object" class="btn-primary"/>
+                        <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

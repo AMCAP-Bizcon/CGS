@@ -1,0 +1,9 @@
+<odoo>
+    <data>
+        <record id="account.invoice_send" model="ir.actions.server">
+            <!--Removes 'Send & print' from action menu on customer invoices tree view-->
+            <field name="binding_model_id" ref="account.model_account_move"/>
+        </record>
+    </data>
+</odoo>
+

@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="account_commissions_report_wizard_view" model="ir.ui.view">
+        <field name="name">Commissions Report Wizard</field>
+        <field name="model">commissions.report.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Report Options">
+                <group col="4">
+                    <field name="filters_mode" widget="radio" options="{'horizontal': True}"/>
+                </group>
+                <group col="4" attrs="{'invisible': [('filters_mode','=', 'advanced')]}">
+                    <field name="fiscal_year" options="{'format': false}"/>
+                    <field name="quarter" attrs="{'invisible': [('fiscal_year','&lt;', 2000)]}"/>
+                    <field name="product_or_variant" widget="radio" options="{'horizontal': True}"/>
+                    <field name="product_ids" colspan="4" widget="many2many_tags"
+                           attrs="{'invisible': [('product_or_variant','=', 'variant')]}"/>
+                    <field name="variant_ids" colspan="4" widget="many2many_tags"
+                           attrs="{'invisible': [('product_or_variant','=', 'product')]}"/>
+                </group>
+                <group col="4" attrs="{'invisible': [('filters_mode','!=', 'advanced')]}" string="Order Line Items">
+                    <field name="line_ids" nolabel="1">
+                        <tree limit="20">
+                            <field name="item_number"/>
+                            <field name="account_id" optional="show"/>
+                            <field name="order_id" optional="show" string="Order"/>
+                            <field name="entity_id" optional="hide"/>
+                            <field name="product_template_id" optional="show" string="Service"/>
+                            <field name="jurisdiction_id" optional="hide"/>
+                            <field name="jurisdiction_type_id" optional="hide"></field>
+                            <field name="sub_jurisdiction_id" optional="hide"></field>
+                            <field name="filing_speed_id" optional="hide"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="base_cost" optional="hide"/>
+                            <field name="expedite_cost" optional="hide"/>
+                            <field name="cost" optional="hide"/>
+                            <field name="service_fee" optional="hide"/>
+                            <field name="product_uom_qty" optional="hide"/>
+                            <field name="profit" optional="show"/>
+                            <field name="price_total" optional="show"/>
+                            <field name="fulfillment_status" optional="hide"/>
+                        </tree>
+                    </field>
+                </group>
+                <footer>
+                    <button name="check_report" class="oe_highlight"
+                            string="Print" type="object"/>
+                    or
+                    <button name="check_report" string="Print Excel"
+                            type="object" class="oe_highlight"
+                            context="{'excel_report':1}"/>
+                    <button string="Cancel" class="btn btn-default" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_account_commissions_report_wizard_view" model="ir.actions.act_window">
+        <field name="name">Generate Commissions Report</field>
+        <field name="res_model">commissions.report.wizard</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="account_commissions_report_wizard_view"/>
+        <field name="target">new</field>
+    </record>
+
+    <record id="action_account_commissions_report_wizard_view2" model="ir.actions.act_window">
+        <field name="name">Generate Commissions Report</field>
+        <field name="res_model">commissions.report.wizard</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="binding_model_id" ref="sale.model_sale_order_line"/>
+        <field name="binding_view_types">list</field>
+        <field name="binding_type">report</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="account_commissions_report_wizard_view"/>
+        <field name="context">{'default_filters_mode': 'advanced', 'default_line_ids': active_ids}</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="action_account_commissions_report_wizard_view3" model="ir.actions.act_window">
+        <field name="name">Generate Commissions Report</field>
+        <field name="res_model">commissions.report.wizard</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="binding_model_id" ref="sale.model_sale_report"/>
+        <field name="binding_view_types">list</field>
+        <field name="binding_type">report</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="account_commissions_report_wizard_view"/>
+        <field name="context">{'default_filters_mode': 'advanced', 'default_line_ids': active_ids}</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_aged_trial_balance"
+              sequence="10"
+              action="action_account_commissions_report_wizard_view"
+              parent="sale.menu_sale_report"/>
+</odoo>

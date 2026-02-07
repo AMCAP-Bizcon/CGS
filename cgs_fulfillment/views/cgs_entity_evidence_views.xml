@@ -1,0 +1,16 @@
+<odoo>
+    <record id="view_cgs_entity_evidence_fulfillment" model="ir.ui.view">
+        <field name="name">cgs.entity.evidence.inherit</field>
+        <field name="model">cgs.entity.evidence</field>
+        <field name="inherit_id" ref="cgs_entity.cgs_entity_evidence_view_form"/>
+        <field name="arch" type="xml">
+            <field name="jurisdiction_id" position="after">
+                <field name="fulfillment_workflow_id" invisible="1"/>
+            </field>
+            <field name="type" position="replace">
+                <field name="type"
+                       attrs="{'required' : [('fulfillment_workflow_id','=', False)]}"/>
+            </field>
+        </field>
+    </record>
+</odoo>

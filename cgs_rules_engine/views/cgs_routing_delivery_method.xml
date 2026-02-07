@@ -1,0 +1,79 @@
+<odoo>
+    <data>
+        <record id="view_cgs_routing_mod_dropdown_tree" model="ir.ui.view">
+            <field name="name">cgs.routing.delivery.method.dropdown.tree</field>
+            <field name="model">cgs.routing.delivery.method</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="name" context="{'form_view_ref': False}" />
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_cgs_routing_mod_tree" model="ir.ui.view">
+            <field name="name">cgs.routing.delivery.method.tree</field>
+            <field name="model">cgs.routing.delivery.method</field>
+            <field name="arch" type="xml">
+                <tree delete="false">
+                    <field name="name" context="{'form_view_ref': False}" />
+                     <field name="routing_type"/>
+                    <button name="confirm_unlink" type="object"
+                            class="fa fa-trash-o"
+                            title="Delete Condition"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_cgs_delivery_method_form_delete" model="ir.ui.view">
+            <field name="name">cgs.routing.delivery.method.form</field>
+            <field name="model">cgs.routing.delivery.method</field>
+            <field name="arch" type="xml">
+                <form string="Case Types" edit="false" create="false" delete="false" duplicate="false">
+                    Are you sure you want to delete this record?
+                    <footer>
+                        <button string="Yes" class="btn-primary" type="object" name="action_deactivate"/>
+                        <button string="No" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_cgs_delivery_method_delete" model="ir.actions.act_window">
+            <field name="name">Delivery Methods</field>
+            <field name="res_model">cgs.routing.delivery.method</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="view_cgs_delivery_method_form_delete"/>
+            <field name="target">new</field>
+        </record>
+
+        <record id="view_cgs_routing_mod_form" model="ir.ui.view">
+            <field name="name">cgs.routing.delivery.method.form</field>
+            <field name="model">cgs.routing.delivery.method</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <field name="name" required="1" attrs="{'readonly': True}"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_manage_routing_mod" model="ir.actions.act_window">
+            <field name="name">Manage Method Of Delivery</field>
+            <field name="res_model">cgs.routing.delivery.method</field>
+            <field name="view_mode">tree</field>
+            <field name="limit" eval="80"/>
+            <field name="view_id" ref="view_cgs_routing_mod_tree" />
+            <field name="domain">[('active', '=', True)]</field>
+            <field name="context">{'import_enabled': True}</field>
+        </record>
+
+        <record id="action_sop" model="ir.actions.act_window">
+            <field name="name">SOP Dashboard</field>
+            <field name="res_model">cgs.routing.delivery.method</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+    </data>
+</odoo>

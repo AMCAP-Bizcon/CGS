@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+
+<!-- Owl Templates -->
+
+  <t t-inherit="web.Pager" t-inherit-mode="extension">
+    <xpath expr="//span[@class='btn-group']" position="inside">
+      <button type="button"
+              class="fa fa-refresh btn btn-secondary o_pager_reload rounded"
+              t-att-accesskey="props.withAccessKey ? 'r' : false"
+              aria-label="Reload"
+              title="Reload"
+              tabindex="-1"
+              t-on-click="_changeSelection(0)"
+        />
+    </xpath>
+</t>
+
+  <t t-inherit="account.ShowPaymentInfo" t-inherit-mode="extension">
+    <xpath expr="//span[hasclass('oe_form_field_monetary')]" position="replace">
+      <span class="oe_form_field oe_form_field_float oe_form_field_monetary oe_inline">
+        <t  t-if="line.position === 'before'">
+          <t t-if="!outstanding">(</t><t t-esc="line.currency"/>
+          <t t-esc="line.amount"/><t t-if="!outstanding">)</t>
+        </t>
+        <t t-elif="line.position === 'after'">
+          <t t-if="!outstanding">(</t><t t-esc="line.amount"/>
+          <t t-esc="line.currency" t-if="line.position === 'after'"/><t t-if="!outstanding">)</t>
+        </t>
+      </span>
+    </xpath>
+  </t>
+
+  <t t-inherit="mail.Message" t-inherit-mode="extension">
+    <xpath expr="//div[contains(@class, 'o_Message_headerDate')]/t[1]" position="before">
+            <t t-esc="messageView.message.date.format('MM/DD/YYYY HH:mm:ss')"/>
+            <span> - </span>
+    </xpath>
+  </t>
+</templates>

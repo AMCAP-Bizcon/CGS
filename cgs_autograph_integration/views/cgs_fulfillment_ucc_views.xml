@@ -1,0 +1,14 @@
+<odoo>
+    <data>
+        <record id="cgs_fulfillment_ucc_form_inherited" model="ir.ui.view">
+            <field name="name">cgs.fulfillment.ucc.form.inherited</field>
+            <field name="model">cgs.fulfillment.ucc</field>
+            <field name="inherit_id" ref="cgs_fulfillment.cgs_fulfillment_ucc_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//button[@name='action_exception_send']" position="after">
+                            <field name="resubmit_button_label" class="oe_inline o_form_label o_field_widget o_input resubmit_button"  />
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

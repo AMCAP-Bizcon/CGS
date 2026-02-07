@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_cgs_fulfillment_update_ucc_search_results_wizard" model="ir.ui.view">
+       <field name="name">Update UCC Search Result</field>
+        <field name="model">cgs.fulfillment.update.ucc.search.results</field>
+        <field name="arch" type="xml">
+            <form string="Update UCC Search Result">
+                <p>
+                    Are you sure you want to set the "Search Result" to "Clear" for these fulfillment items?
+                </p>
+                <footer>
+                    <button name="action_update_ucc_search_result" string="Update" type="object" class="btn btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_view_cgs_fulfillment_update_ucc_search_results_wizard" model="ir.actions.act_window">
+        <field name="name">Update UCC Search Result</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">cgs.fulfillment.update.ucc.search.results</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="model_cgs_fulfillment_workflow"/>
+        <field name="binding_view_types">list</field>
+    </record>
+
+    <record id="view_update_ucc_search_results_popup_message" model="ir.ui.view">
+        <field name="name">Summary</field>
+        <field name="model">cgs.fulfillment.update.ucc.search.results.message</field>
+        <field name="arch" type="xml">
+            <form string="Popup Message">
+                <field name="name" readonly="1"/>
+                <footer>
+                    <button string="Close" class="btn-default" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

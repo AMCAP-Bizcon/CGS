@@ -1,0 +1,702 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="cgs_portal_partner_orders" name="My Orders">
+        <t t-set="is_partner_portal" t-value="True"/>
+        <t t-call="portal.portal_layout">
+            <t t-set="breadcrumbs_searchbar" t-value="True"/>
+
+            <t t-call="portal.portal_searchbar">
+                <t t-set="title">Partner Orders</t>
+            </t>
+            <t t-if="not orders">
+                <p>There are currently no orders for your account.</p>
+            </t>
+            <t t-set="classes" t-value="'table-sm'"/>
+            <t t-if="orders" t-call="portal.portal_table">
+                <thead style="font-size: 0.7rem">
+                    <tr class="active">
+                        <th class="text-left">Sales Order #</th>
+                        <th class="text-left">Request ID</th>
+                        <th class="text-center"/>
+                        <th class="text-left">Customer Name</th>
+                        <th class="text-left">Entity</th>
+                        <th class="text-left">Jurisdiction</th>
+                        <th class="text-left">Order Date</th>
+                        <th class="text-left">Expected By</th>
+                        <th class="text-left">Status</th>
+                        <th class="text-left">Exception</th>
+                    </tr>
+                </thead>
+                <tbody style="font-size: 0.7rem">
+                    <t t-foreach="orders" t-as="order">
+                        <tr>
+                            <td><a t-att-href="'/my/partner/orders/%s?%s' % (order.id, keep_query())"><t
+                                    t-esc="order.name"/></a></td>
+                            <td><t t-esc="order.partner_order_id"/></td>
+                            <td class="text-center">
+                                <span t-if="order.state == 'done'" class="badge badge-pill badge-success">
+                                    <i class="fa fa-fw fa-check" role="img" aria-label="Done" title="Done"/>Done
+                                </span>
+                            </td>
+                            <td class="text-left"><span t-field="order.ordered_for_id"/></td>
+                            <td class="text-left">
+                                <span class='d-none d-md-inline' t-field="order.entity_id"/>
+                            </td>
+                            <td class="text-left">
+                                <span class='d-none d-md-inline' t-field="order.entity_id.domestic_jurisdiction_id"/>
+                            </td>
+                            <td class="text-left">
+                                <span t-field="order.date_order" t-options="{'widget': 'date'}"/>&amp;nbsp;
+                            </td>
+                            <td class="text-left">
+                                <span t-field="order.date_expected" t-options="{'widget': 'date'}"/>
+                            </td>
+                            <td class="text-left"><span t-field="order.external_status"/></td>
+                            <td class="text-left">
+                                <t t-foreach="order.fulfillment_exceptions" t-as="exception">
+                                    <t t-if="not exception.is_resolved">
+                                        <div t-att-title="exception.reason_id.name"><t
+                                                t-esc="exception.reason_id.code"/></div>
+                                    </t>
+                                </t>
+                            </td>
+                        </tr>
+                    </t>
+                </tbody>
+            </t>
+        </t>
+    </template>
+
+    <!-- Complete page of the sale_order -->
+    <template id="cgs_partner_order_portal_template" name="CGS Partner Order Portal Template"
+              inherit_id="cgs_portal.cgs_partner_portal_sidebar" primary="True">
+
+        <xpath expr="//div[hasclass('o_portal_sidebar')]" position="inside">
+            <t t-set="o_portal_fullwidth_alert" groups="sales_team.group_sale_salesman">
+                <t t-set="no_breadcrumbs" t-value="True"/>
+                <t t-set="is_partner_portal" t-value="False"/>
+                <t t-call="portal.portal_back_in_edit_mode">
+                    <t t-if="fulfillment_id and cids and model">
+                        <t t-set="backend_url"
+                           t-value="'/web#id=%s&amp;cids=%s&amp;model=%s&amp;view_type=form' % (fulfillment_id, cids, model)"/>
+                    </t>
+                    <t t-else="">
+                        <t t-set="backend_url"
+                           t-value="'/web#model=%s&amp;id=%s&amp;action=%s&amp;view_type=form' % (partner_sale_order._name, partner_sale_order.id, action.id)"/>
+                    </t>
+                </t>
+            </t>
+            <div class="row mt16 o_portal_sale_sidebar">
+                <!-- Page content -->
+                <div id="partner_order_content" class="col-12 col-lg justify-content-end">
+                    <t t-if="partner_sale_order.transaction_ids">
+                        <t t-call="payment.transaction_status">
+                            <t t-set="tx" t-value="partner_sale_order.get_portal_last_transaction()"/>
+                        </t>
+                    </t>
+
+                    <!-- main content -->
+                    <div t-attf-class="card #{'pb-5' if report_type == 'html' else ''}" id="portal_sale_content">
+                        <div t-call="cgs_portal.cgs_partner_order_portal_content"/>
+                    </div>
+
+                    <!-- chatter -->
+                    <div id="sale_order_communication" class="mt-4">
+                        <h2>History</h2>
+                        <t t-call="portal.message_thread">
+                            <t t-set="object" t-value="partner_sale_order"/>
+                            <t t-set="token" t-value="partner_sale_order.access_token"/>
+                        </t>
+                    </div>
+                </div>
+            </div>
+        </xpath>
+    </template>
+
+    <template id="cgs_partner_order_portal_content" name="CGS Partner Order Portal Content">
+        <t t-set="_allow_edit"
+           t-value="not access_token and partner_sale_order.external_status in ('Quotation', 'Waiting for Client')"/>
+        <div t-if="message" class="col-lg-12">
+            <div class="my-3 alert alert-success alert-dismissible fade show" role="alert">
+                <t t-esc="message"/>
+                <a href="#" class="close" data-dismiss="alert">x</a>
+            </div>
+        </div>
+
+        <!-- Intro -->
+        <div id="introduction" t-attf-class="pb-2 pt-3 #{'card-header bg-white' if report_type == 'html' else ''}">
+            <h2 class="my-0">
+                <div class="row">
+                    <div class="mb-0 col-6">
+                        <strong>Order <t t-esc="partner_sale_order.name"/></strong>
+                    </div>
+                    <div class="mb-0 col-6">
+                        <strong>Status <t t-esc="partner_sale_order.external_status"/></strong>
+                        <t t-if="_allow_edit">
+                            <!-- TODO: When implemented, button should have disabled="1" removed and change class to btn-primary -->
+                            <button disabled="1" type="submit" name="action" value="resubmit"
+                                    class="btn btn-secondary float-right mb32">
+                                Resubmit
+                            </button>
+                        </t>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="mb-0 col-6">
+                    </div>
+                    <div class="mb-0 col-6 h6">
+                        <t t-foreach="partner_sale_order.fulfillment_exceptions" t-as="exception">
+                            <t t-if="not exception.is_resolved">
+                                <div t-attf-class="text-danger pb-2"><t t-esc="exception.reason_id.display_name"/></div>
+                            </t>
+                        </t>
+                    </div>
+                </div>
+            </h2>
+        </div>
+
+        <div t-attf-class="#{'card-body' if report_type == 'html' else ''}">
+            <t t-set="partner_sale_order_primary_contact"
+               t-value="partner_sale_order.ordered_for_id.child_ids.filtered(lambda c: 'Primary' in [cn.name for cn in c.category_id])[:1]"/>
+            <!-- Informations -->
+            <div id="informations">
+                <div t-if="partner_sale_order.transaction_ids and not invoices and partner_sale_order.state in ('sent', 'sale') and portal_confirmation == 'pay' and not success and not error"
+                     t-att-data-order-id="partner_sale_order.id">
+                    <t t-if="partner_sale_order.transaction_ids">
+                        <t t-call="payment.transaction_status">
+                            <t t-set="tx" t-value="partner_sale_order.get_portal_last_transaction()"/>
+                        </t>
+                    </t>
+                </div>
+                <div class="row" id="so_date">
+                    <div class="mb-3 col-6">
+                        <strong>Order Date:</strong>
+                        <span t-field="partner_sale_order.date_order" t-options='{"widget": "date"}'/>
+                    </div>
+                    <div class="mb-3 col-6">
+                        <strong>Expected By Date:</strong>
+                        <span t-field="partner_sale_order.date_expected" t-options='{"widget": "date"}'/>
+                    </div>
+                </div>
+                <div class="row" id="so_partner_order_id">
+                    <div class="mb-3 col-6">
+                        <strong>Request ID:</strong>
+                        <span t-field="partner_sale_order.partner_order_id"/>
+                    </div>
+                    <div class="mb-3 col-6">
+                        <strong>Partner Order ID:</strong>
+                        <span t-field="partner_sale_order.matter_number"/>
+                    </div>
+
+                    <div class="mb-3 col-6">
+                        <strong>CPU Account ID:</strong>
+                        <span t-esc="partner_sale_order.entity_id.account_id.id"/>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-12 d-block mb-3 bg-300">
+                        <strong>Customer Detail</strong>
+                        <t t-if="_allow_edit">
+                            <div class="float-right">
+                                <a role="button"
+                                   t-attf-href="/my/partner/fulfillments/customer_detail/#{partner_sale_order.id}"
+                                   class="btn btn-sm btn-link"><i class="fa fa-pencil"/>
+                                    Edit
+                                </a>
+                            </div>
+                        </t>
+                    </div>
+                    <div id="ordered_for_account_address" class="col-lg-6">
+                        <!--                        TODO: Keeping in comment because it's supposed to move to another section in release 2 -->
+                        <!--                        <div><span t-field="partner_sale_order.ordered_for_id.name"/></div>-->
+                        <!--                        <address t-field="partner_sale_order.ordered_for_id" t-options='{"widget": "contact", "fields": ["address"], "no_marker": True}'/>-->
+                        <strong class="d-block mb-1">Primary Contact:</strong>
+                        <div><span t-field="partner_sale_order_primary_contact.name"/></div>
+                        <address t-esc="partner_sale_order_primary_contact"
+                                 t-options='{"widget": "contact", "fields": ["address", "phone", "email"], "no_marker": True}'/>
+                    </div>
+                    <div id="shipping_address" class="col-lg-6">
+                        <strong class="d-block mb-1">Mailing Address:</strong>
+                        <div><span t-field="partner_sale_order.partner_shipping_id.name"/></div>
+                        <address t-field="partner_sale_order.partner_shipping_id"
+                                 t-options='{"widget": "contact", "fields": ["address", "phone", "email"], "no_marker": True}'/>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-12 d-block mb-3 bg-300">
+                        <strong>Entity</strong>
+                        <t t-if="_allow_edit">
+                            <div class="float-right">
+                                <a role="button" t-attf-href="/my/partner/fulfillments/entity/#{partner_sale_order.id}"
+                                   class="btn btn-sm btn-link"><i class="fa fa-pencil"/>
+                                    Edit
+                                </a>
+                            </div>
+                        </t>
+                    </div>
+                    <div class="col-lg-6 mb-3">
+                        <strong>Name: </strong><span t-field="partner_sale_order.entity_id.name"/><br/>
+                        <strong>Previous Name: </strong><span t-field="partner_sale_order.entity_id.previous_name"/><br/>
+                        <strong>CPU Entity ID: </strong><span t-esc="partner_sale_order.entity_id.id"/><br/>
+                        <strong>Principal Activity: </strong><span
+                            t-field="partner_sale_order.entity_id.business_activity"/><br/>
+                        <strong>Business Purpose Specific: </strong><span
+                            t-field="partner_sale_order.entity_id.business_purpose_specific"/><br/>
+                        <strong>Veteran Owned: </strong><span
+                            t-field="partner_sale_order.filing_info_id.veteran_owned"/><br/>
+                    </div>
+                    <div class="col-lg-6 mb-3">
+                        <strong>Filing Date: </strong><span t-if="registered_agent_unit"
+                                                            t-field="registered_agent_unit.registration_date"
+                                                            t-options='{"widget": "date"}'/><br/>
+                        <strong>Fiscal Year End: </strong><span t-field="partner_sale_order.entity_id.fiscal_month_day"/><br/>
+                        <strong>Domestic Jurisdiction: </strong><span
+                            t-field="partner_sale_order.entity_id.domestic_jurisdiction_id"/><br/>
+                        <strong>Type: </strong><span t-esc="entity_type"/><br/>
+                        <strong>NAICS Code: </strong><span t-field="partner_sale_order.filing_info_id.naics_code"/><br/>
+                    </div>
+                    <div class="col-12 d-block mb-3">
+                        <t t-if="partner_sale_order.entity_id.principal_address or partner_sale_order.entity_id.mailing_address">
+                            <div class="row">
+                                <div class="col-lg-6">
+                                    <t t-if="partner_sale_order.entity_id.tax_contact_id">
+                                        <strong class="d-block mb-1">Tax Contact:</strong>
+                                        <div><span t-field="partner_sale_order.entity_id.tax_contact_id.name"/></div>
+                                        <address t-field="partner_sale_order.entity_id.tax_contact_id"
+                                                 t-options='{"widget": "contact", "fields": ["address", "phone", "email"], "no_marker": True}'/>
+                                    </t>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-lg-6">
+                                    <t t-if="partner_sale_order.entity_id.principal_address">
+                                        <strong class="d-block mb-1">Principal Address:</strong>
+                                         <t t-set="address" t-value="partner_sale_order.entity_id.principal_address"/>
+                                        <address>
+                                            <t t-esc="address.street"/><br/>
+                                            <t t-esc="address.street2"/>
+                                            <t t-esc="address.city"/>, <t t-esc="address.state_id.code"/> <t t-esc="address.zip"/><br/>
+                                            <t t-esc="address.country_id.code"/>
+                                        </address>
+                                    </t>
+                                </div>
+                                <div class="col-lg-6">
+                                    <t t-if="partner_sale_order.entity_id.mailing_address">
+                                        <strong class="d-block mb-1">Mailing Address:</strong>
+                                        <t t-set="address" t-value="partner_sale_order.entity_id.mailing_address"/>
+                                        <address>
+                                            <t t-esc="address.street"/><br/>
+                                            <t t-esc="address.street2"/>
+                                            <t t-esc="address.city"/>, <t t-esc="address.state_id.code"/> <t t-esc="address.zip"/><br/>
+                                            <t t-esc="address.country_id.code"/>
+                                        </address>
+                                    </t>
+                                </div>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+
+                <!--        stocks information        -->
+                <div class="row" t-if="partner_sale_order.entity_id.ownership_ids or partner_sale_order.entity_id.ownership_classification_ids">
+                    <div class="col-xl-12 d-block mb-3 bg-300">
+                        <strong>Ownership Information</strong>
+                    </div>
+
+                    <section id="ownership_class" class="col-xl-12 d-block" style="page-break-inside: auto;"
+                             t-if="partner_sale_order.entity_id.ownership_classification_ids">
+                        <strong>Ownership Classes</strong>
+                        <table class="table table-sm o_main_table border-black">
+                            <thead>
+                                <tr>
+                                    <th class="text-left">Class</th>
+                                    <th class="text-left">Unit Number/Series</th>
+                                    <t t-if="partner_sale_order.entity_id.entity_type=='Corp'">
+                                        <th class="text-left">Par Value</th>
+                                    </t>
+                                    <th class="text-left">Units/Shares Authorized</th>
+                                    <th class="text-left">Units/Shares Issued</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="partner_sale_order.entity_id.ownership_classification_ids"
+                                   t-as="ownership_classification_id">
+                                    <tr>
+                                        <div>
+                                            <td id="ownership_class"><span
+                                                    t-field="ownership_classification_id.name"/></td>
+                                            <td id="ownership_series"><span
+                                                    t-field="ownership_classification_id.series"/></td>
+                                            <t t-if="partner_sale_order.entity_id.entity_type=='Corp'">
+                                                <div>
+                                                    <td id="ownership_par_value"><span
+                                                            t-field="ownership_classification_id.par_value"/></td>
+                                                </div>
+                                            </t>
+                                            <td id="ownership_authorized_units_shares"><span
+                                                    t-field="ownership_classification_id.units_shares_authorized"/></td>
+                                            <td id="ownership_issued_units_shares"><span
+                                                    t-field="ownership_classification_id.units_shares_issued"/></td>
+                                        </div>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </section>
+                    <section id="owners" class="col-xl-12 d-block" style="page-break-inside: auto;" t-if="partner_sale_order.entity_id.ownership_ids">
+                        <strong>Ownership Contacts</strong>
+                        <table class="table table-sm o_main_table border-black">
+                            <thead>
+                                <tr>
+                                    <th class="text-left">Unit Number/Series</th>
+                                    <th class="text-left">Status</th>
+                                    <th class="text-left">Name</th>
+                                    <th class="text-left">Units/Shares Issued</th>
+                                    <th class="text-left">Ownership Percentage</th>
+                                    <th class="text-left">Owner Type</th>
+                                    <th class="text-left">Date Issued</th>
+                                    <th class="text-left">Date Canceled</th>
+                                    <th class="text-left">Nationality</th>
+                                    <th class="text-left">Tax ID</th>
+                                    <th class="text-left">Notes</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="partner_sale_order.entity_id.ownership_ids" t-as="ownership_id">
+                                    <tr>
+                                        <div>
+                                            <td><span t-field="ownership_id.classification_id"/></td>
+                                            <td><span t-field="ownership_id.status"/></td>
+                                            <td><span t-field="ownership_id.owner_id"/></td>
+                                            <td><span t-field="ownership_id.units_shares_issued"/></td>
+                                            <td><span t-field="ownership_id.percentage"/></td>
+                                            <td><span t-field="ownership_id.owner_type"/></td>
+                                            <td><span t-field="ownership_id.date_issued"/></td>
+                                            <td><span t-field="ownership_id.date_canceled"/></td>
+                                            <td><span t-field="ownership_id.nationality"/></td>
+                                            <td><span t-field="ownership_id.tax_id"/></td>
+                                            <td><span t-field="ownership_id.notes"/></td>
+                                        </div>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </section>
+                </div>
+
+                <div class="row">
+                    <t t-if="registered_agent_unit">
+                        <t t-if="registered_agent_unit.prior_registered_agent_name or registered_agent_unit.prior_registered_agent_address">
+                            <div class="col-12 d-block mb-3 bg-300">
+                                <strong>Prior Registered Agent</strong>
+                            </div>
+                            <div class="col-12 d-block mb-3">
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <t t-if="registered_agent_unit.prior_registered_agent_name">
+                                            <strong class="d-block mb-1">Name:</strong>
+                                            <name t-field="registered_agent_unit.prior_registered_agent_name"/>
+                                        </t>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <t t-if="registered_agent_unit.prior_registered_agent_address">
+                                            <strong class="d-block mb-1">Address:</strong>
+                                            <address>
+                                                <t t-if="registered_agent_unit.prior_registered_agent_address.street"
+                                                   t-esc="registered_agent_unit.prior_registered_agent_address.street"/>
+                                                <t t-if="registered_agent_unit.prior_registered_agent_address.street2"
+                                                   t-esc="registered_agent_unit.prior_registered_agent_address.street2"/>
+                                                <t t-if="registered_agent_unit.prior_registered_agent_address.city"
+                                                   t-esc="registered_agent_unit.prior_registered_agent_address.city"/>
+                                                <t t-if="registered_agent_unit.prior_registered_agent_address.state_id"
+                                                   t-esc="registered_agent_unit.prior_registered_agent_address.state_id.code"/>
+                                                <t t-if="registered_agent_unit.prior_registered_agent_address.zip"
+                                                   t-esc="registered_agent_unit.prior_registered_agent_address.zip"/>
+                                                <t t-if="registered_agent_unit.prior_registered_agent_address.country_id"
+                                                   t-esc="registered_agent_unit.prior_registered_agent_address.country_id.name"/>
+                                            </address>
+                                        </t>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </t>
+                </div>
+                <div class="row">
+                    <div class="col-12 d-block mb-3 bg-300">
+                        <strong>Registered Agent</strong>
+                        <t t-if="_allow_edit">
+                            <div class="float-right">
+                                <t t-if="registered_agent_unit and partner_sale_order">
+                                    <a role="button"
+                                       t-attf-href="/my/partner/fulfillments/ra/#{registered_agent_unit.id}?order_id=#{partner_sale_order.id}"
+                                       class="btn btn-sm btn-link"><i class="fa fa-pencil"/>
+                                        Edit
+                                    </a>
+                                </t>
+                            </div>
+                        </t>
+                    </div>
+                    <t t-if="registered_agent_unit">
+                        <div class="col-lg-6 mb-3">
+                            <t t-if="fulfillment">
+                                <div><span t-esc="fulfillment.ra_name"/></div>
+                                <div class="d-flex align-items-baseline">
+                                    <t t-if="not fulfillment.is_ra_cgs_type_address and registered_agent_unit.ra_id">
+                                        <span class="w-100 o_force_ltr d-block" t-esc="registered_agent_unit.ra_id._get_address_display()"/>
+                                    </t>
+                                    <t t-else="">
+                                        <span class="w-100 o_force_ltr d-block" t-esc="fulfillment.ra_address"/>
+                                    </t>
+                                </div>
+                            </t>
+                            <t t-else="">
+                                <div><span t-field="registered_agent_unit.ra_id.name"/></div>
+                                <div class="d-flex align-items-baseline">
+                                    <span class="w-100 o_force_ltr d-block">
+                                        <t t-if="registered_agent_unit.ra_id.street"
+                                           t-esc="registered_agent_unit.ra_id.street"/>
+                                        <t t-if="registered_agent_unit.ra_id.street2">
+                                            <br/><t t-esc="registered_agent_unit.ra_id.street2"/>
+                                        </t>
+                                        <t t-if="registered_agent_unit.ra_id.city or registered_agent_unit.ra_id.state_id or registered_agent_unit.ra_id.zip">
+                                            <br/>
+                                            <t t-if="registered_agent_unit.ra_id.city"
+                                               t-esc="registered_agent_unit.ra_id.city"/>
+                                            <t t-if="registered_agent_unit.ra_id.state_id"
+                                               t-esc="registered_agent_unit.ra_id.state_id.code"/>
+                                            <t t-if="registered_agent_unit.ra_id.zip"
+                                               t-esc="registered_agent_unit.ra_id.zip"/>
+                                        </t>
+                                        <t t-if="registered_agent_unit.ra_id.country_id">
+                                            <br/><t t-esc="registered_agent_unit.ra_id.country_id.name"/>
+                                        </t>
+                                    </span>
+                                </div>
+                            </t>
+                            <t t-if="registered_agent_unit.ra_id.county">
+                                <t t-esc="registered_agent_unit.ra_id.county"/>
+                            </t>
+                            <address t-field="registered_agent_unit.ra_id"
+                                     t-options='{"widget": "contact", "fields": ["phone", "email", "website"], "no_marker": True}'/>
+                        </div>
+                        <div class="col-lg-6 mb-3">
+                            <div class="d-flex align-items-baseline">
+                                <span class="w-100 o_force_ltr d-block">
+                                    <t t-if="ra_disabled">
+                                        <strong>Status: </strong><span>Cancelled</span><br/>
+                                    </t>
+
+                                    <t t-if="ra_subscription_end_date">
+                                        <strong>Set to Expire: </strong> <span t-esc="ra_subscription_end_date"/>
+                                    </t>
+                                    <t t-if="registered_agent_unit.ra_id.agent_number">
+                                        <br/>
+                                        <strong>Agent Number:</strong>
+                                        <span t-field="registered_agent_unit.ra_id.agent_number"/>
+                                    </t>
+                                </span>
+                            </div>
+                        </div>
+                    </t>
+                </div>
+                <div class="row">
+                    <div class="col-xl-12 d-block mb-3 bg-300">
+                        <strong>Appointees</strong>
+                        <t t-if="_allow_edit">
+                            <div class="float-right">
+                                <a role="button"
+                                   t-attf-href="/my/partner/fulfillments/appointee/#{partner_sale_order.id}"
+                                   class="btn btn-sm btn-link"><i class="fa fa-pencil"/>
+                                    Edit
+                                </a>
+                            </div>
+                        </t>
+                    </div>
+                    <t t-if="partner_sale_order.entity_id.entity_type!='Corp'">
+                        <div class="col-lg-6 mb-3">
+                            <strong>Management Structure: </strong><span
+                                t-field="partner_sale_order.entity_id.management_structure"/><br/>
+                            <strong>Number of LLC Members: </strong><span
+                                t-field="partner_sale_order.filing_info_id.llc_members"/><br/>
+                        </div>
+                    </t>
+                    <section id="governance" class="col-xl-12 d-block" style="page-break-inside: auto;">
+                        <table class="table table-sm o_main_table border-black">
+                            <thead>
+                                <tr>
+                                    <th class="text-left">Appointment Type</th>
+                                    <th class="text-left">Title</th>
+                                    <th class="text-left">Appointee</th>
+                                    <th class="text-left">Address</th>
+                                    <t t-if="_allow_edit">
+                                        <th/>
+                                        <th/>
+                                        <div class="float-right pr-0">
+                                            <a role="button"
+                                               t-attf-href="/my/partner/fulfillments/appointee/#{partner_sale_order.id}/add"
+                                               class="btn btn-sm btn-link pr-0"><i class="fa fa-pencil"/>
+                                                Add Appointee
+                                            </a>
+                                        </div>
+                                    </t>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="partner_sale_order.governance_ids" t-as="governance_id">
+                                    <tr>
+                                        <div>
+                                            <td id="appointment_type"><span
+                                                    t-field="governance_id.appointment_type"/></td>
+                                            <td id="function"><span t-field="governance_id.partner_id.function"/></td>
+                                            <td id="partner_id"><span t-field="governance_id.partner_id.name"/></td>
+                                            <td id="address"><span t-field="governance_id.address"/></td>
+                                            <t t-if="_allow_edit">
+                                                <td>
+                                                    <div>
+                                                        <a role="button"
+                                                           t-attf-href="/my/partner/fulfillments/appointee/#{partner_sale_order.id}/#{governance_id.id}"
+                                                           class="btn btn-sm btn-link pr-2"><i class="fa fa-pencil"/>
+                                                            Edit
+                                                        </a>
+                                                    </div>
+                                                </td>
+                                                <td id="remove_governance" class="o_parent_remove_governance pr-0">
+                                                    <div>
+                                                        <a t-att-data-order-id="partner_sale_order.id"
+                                                           t-att-data-governance-id="governance_id.id" t-attf-href="#"
+                                                           class="js_remove_governance p-0">
+                                                            <span class="fa fa-trash"/>
+                                                        </a>
+                                                    </div>
+                                                </td>
+                                            </t>
+                                        </div>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </section>
+                </div>
+                <div class="row">
+                    <div class="col-12 d-block mb-3 bg-300">
+                        <strong>EIN</strong>
+                        <t t-if="_allow_edit">
+                            <div class="float-right">
+                                <a role="button" t-attf-href="/my/partner/fulfillments/ein/#{partner_sale_order.id}"
+                                   class="btn btn-sm btn-link"><i class="fa fa-pencil"/>
+                                    Edit
+                                </a>
+                            </div>
+                        </t>
+                    </div>
+                    <div class="col-lg-6">
+                        <t t-set="first_officer"
+                           t-value="partner_sale_order.governance_ids[0].partner_id if partner_sale_order.governance_ids else None"/>
+                        <strong>Principal Activity: </strong><span
+                            t-field="partner_sale_order.entity_id.business_activity"/><br/>
+                        <t t-if="partner_sale_order.entity_id.entity_type!='Corp'">
+                            <div>
+                                <strong>Management Structure: </strong><span
+                                    t-field="partner_sale_order.entity_id.management_structure"/><br/>
+                                <strong>Number of Members: </strong><span
+                                    t-field="partner_sale_order.filing_info_id.llc_members"/><br/>
+                            </div>
+                        </t>
+                        <strong>Expected Number of Employees: </strong><span
+                            t-field="partner_sale_order.filing_info_id.highest_employee_count_next_twelve_months"/><br/>
+                    </div>
+                    <div class="col-lg-6 mb-3">
+                        <strong>Responsible Party: </strong><span
+                            t-if="partner_sale_order.entity_id.responsible_party_contact_id"
+                            t-field="partner_sale_order.entity_id.responsible_party_contact_id.name"/><br/>
+                        <strong>Officer Name: </strong><span t-esc="first_officer.name if first_officer else ''"/><br/>
+                        <strong>Officer Title: </strong><span
+                            t-esc="first_officer.function if first_officer else ''"/><br/>
+                        <strong>Officer Phone: </strong><span
+                            t-esc="first_officer.phone if first_officer else ''"/><br/>
+                    </div>
+                </div>
+            </div>
+
+            <section id="details" style="page-break-inside: auto;" class="mt32">
+                <div class="row">
+                    <strong class="col-xl-12 d-block mb-3 bg-300">Order Lines</strong>
+                </div>
+                <table t-att-data-order-id="partner_sale_order.id" t-att-data-token="partner_sale_order.access_token"
+                       class="table table-sm" id="sales_order_table">
+                    <thead class="bg-100">
+                        <tr>
+                            <th class="text-left">Item Number</th>
+                            <th class="text-left">Products</th>
+                            <th class="text-left">Jurisdiction</th>
+                            <th class="text-left">Subscription Start</th>
+                            <th class="text-left">Subscription End</th>
+                            <th class="text-left">Status</th>
+                            <th class="text-right">State Cost</th>
+                            <th class="text-right">Evidence</th>
+                            <th class="text-center"/>
+                        </tr>
+                    </thead>
+                    <tbody class="sale_tbody">
+                        <t t-foreach="partner_sale_order.order_line" t-as="line">
+                            <t>
+                                <t t-set="evidence"
+                                   t-value="line.fulfillment_workflow_id.evidence_ids[0] if line.fulfillment_workflow_id.evidence_ids else None"/>
+                                <t t-set="attachment"
+                                   t-value="evidence.attachment_ids[0] if evidence and evidence.attachment_ids else None"/>
+                                <tr t-att-class="'bg-200 font-weight-bold o_line_section' if line.display_type == 'line_section' else 'font-italic o_line_note' if line.display_type == 'line_note' else ''">
+                                    <t t-if="not line.display_type">
+                                        <td id="item_number"><span t-field="line.item_number"/></td>
+                                        <td id="product_name"><span t-field="line.product_id.product_tmpl_id.name"/></td>
+                                        <td id="entity"><span t-field="line.jurisdiction_id"/></td>
+                                        <td id="subscription_start_date" class="text-left"><span
+                                                t-field="line.subscription_start_date"/></td>
+                                        <td id="subscription_end_date" class="text-left"><span
+                                                t-field="line.subscription_end_date"/></td>
+                                        <td id="status"><span t-field="line.external_status"/></td>
+                                        <t t-set="computed_state_cost" t-value="line.base_cost + line.expedite_cost"/>
+                                        <td id="state_cost" class="text-right"><span t-esc="computed_state_cost"
+                                                                                     t-options='{"widget": "monetary", "display_currency": partner_sale_order.currency_id}'/></td>
+                                        <td id="evidence_file" class="text-right">
+                                            <t t-if="attachment != None">
+                                                <a t-attf-href="/web/content/#{attachment.id}?download=true&amp;access_token=#{attachment.generate_access_token()[0]}"
+                                                   target="_blank">
+                                                    <div class='oe_attachment_embedded o_image'
+                                                         t-att-title="attachment.name"
+                                                         t-att-data-mimetype="attachment.mimetype"/>
+                                                </a>
+                                            </t>
+                                        </td>
+                                        <t t-if="_allow_edit">
+                                            <td id="remove_line" class="o_parent_remove_line">
+                                                <a t-att-data-line-id="line.id" t-attf-href="#" class="js_remove_line">
+                                                    <span class="fa fa-trash"/>
+                                                </a>
+                                            </td>
+                                        </t>
+                                    </t>
+                                    <t t-if="line.display_type == 'line_note'">
+                                        <td colspan="99">
+                                            <span t-field="line.name"/>
+                                        </td>
+                                    </t>
+                                </tr>
+                            </t>
+                        </t>
+                    </tbody>
+                </table>
+            </section>
+        </div>
+        <div class="col-12 mb-0 pb-0 text-right">
+            <t t-if="_allow_edit">
+                <button t-att-data-order-id="partner_sale_order.id" type="button"
+                        class="btn btn-link btn-link-cancel float-right mb32 js_cancel_order" title="Cancel Order">
+                    Cancel Order
+                </button>
+            </t>
+        </div>
+    </template>
+
+</odoo>

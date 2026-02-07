@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record model="cgs.fulfillment.exception.reason" id="exception_reason_463">
+            <field name="code">463</field>
+            <field name="text_code">INVALID_ENTITY_NAME_EXCEPTION</field>
+            <field name="name">Entity naming exception</field>
+            <field name="email_text">a new name as there is a name conflict with your current selection</field>
+            <field name="display_order">100</field>
+        </record>
+        <record model="cgs.fulfillment.exception.reason" id="exception_reason_462">
+            <field name="code">462</field>
+            <field name="text_code">MISSING_REQUIRED_DATA_EXCEPTION</field>
+            <field name="name">Missing required data</field>
+            <field name="email_text">PLACEHOLDER, as this information is missing</field>
+            <field name="display_order">200</field>
+        </record>
+        <record model="cgs.fulfillment.exception.reason" id="exception_reason_400">
+            <field name="code">400</field>
+            <field name="text_code">OTHER</field>
+            <field name="name">Other</field>
+            <field name="email_text">PLACEHOLDER</field>
+            <field name="display_order">300</field>
+        </record>
+        <record model="cgs.fulfillment.exception.reason" id="exception_reason_401">
+            <field name="code">401</field>
+            <field name="text_code">UNAUTHORIZED</field>
+            <field name="name">Unauthorized / invalid token</field>
+            <field name="email_text">PLACEHOLDER</field>
+            <field name="display_order">301</field>
+        </record>
+        <record model="cgs.fulfillment.exception.reason" id="exception_reason_404">
+            <field name="code">404</field>
+            <field name="text_code">NOT_FOUND</field>
+            <field name="name">Not found</field>
+            <field name="email_text">PLACEHOLDER</field>
+            <field name="display_order">302</field>
+        </record>
+        <record model="cgs.fulfillment.exception.reason" id="exception_reason_460">
+            <field name="code">460</field>
+            <field name="text_code">PAYMENT_REQUIRED</field>
+            <field name="name">Payment required.  Client hasn't submitted payment</field>
+            <field name="email_text">PLACEHOLDER</field>
+            <field name="display_order">303</field>
+        </record>
+        <record model="cgs.fulfillment.exception.reason" id="exception_reason_461">
+            <field name="code">461</field>
+            <field name="text_code">PAYMENT_EXCEPTION</field>
+            <field name="name">Payment exception.  Expired or invalid credit card</field>
+            <field name="email_text">PLACEHOLDER</field>
+            <field name="display_order">304</field>
+        </record>
+        <record model="cgs.fulfillment.exception.reason" id="exception_reason_464">
+            <field name="code">464</field>
+            <field name="text_code">ENTITY_NAME_REJECTED</field>
+            <field name="name">Entity name rejected</field>
+            <field name="email_text">PLACEHOLDER</field>
+            <field name="display_order">308</field>
+        </record>
+        <record model="cgs.fulfillment.exception.reason" id="exception_reason_465">
+            <field name="code">465</field>
+            <field name="text_code">ENTITY_NAME_NOT_AVAILABLE</field>
+            <field name="name">Entity name not available</field>
+            <field name="email_text">PLACEHOLDER</field>
+            <field name="display_order">309</field>
+        </record>
+        <record model="cgs.fulfillment.exception.reason" id="exception_reason_466">
+            <field name="code">466</field>
+            <field name="text_code">INVALID_ENTITY_ADDRESS</field>
+            <field name="name">Bad or missing entity address</field>
+            <field name="email_text">PLACEHOLDER</field>
+            <field name="display_order">310</field>
+        </record>
+        <record model="cgs.fulfillment.exception.reason" id="exception_reason_467">
+            <field name="code">467</field>
+            <field name="text_code">INVALID_MAILING_ADDRESS</field>
+            <field name="name">Bad or missing mailing address</field>
+            <field name="email_text">PLACEHOLDER</field>
+            <field name="display_order">311</field>
+        </record>
+        <record model="cgs.fulfillment.exception.reason" id="exception_reason_468">
+            <field name="code">468</field>
+            <field name="text_code">INVALID_PRIMARY_CONTACT</field>
+            <field name="name">Bad or missing primary contact information</field>
+            <field name="email_text">PLACEHOLDER</field>
+            <field name="display_order">312</field>
+        </record>
+        <record model="cgs.fulfillment.exception.reason" id="exception_reason_469">
+            <field name="code">469</field>
+            <field name="text_code">INVALID_REGISTERED_AGENT</field>
+            <field name="name">Bad or missing RA information</field>
+            <field name="email_text">PLACEHOLDER</field>
+            <field name="display_order">313</field>
+        </record>
+        <record model="cgs.fulfillment.exception.reason" id="exception_reason_470">
+            <field name="code">470</field>
+            <field name="text_code">INVALID_FILING_DETAIL_DATA</field>
+            <field name="name">Bad or missing filing detail data.  Ancillary filing data (principal business activity, etc.)</field>
+            <field name="email_text">PLACEHOLDER</field>
+            <field name="display_order">314</field>
+        </record>
+        <record model="cgs.fulfillment.exception.reason" id="exception_reason_471">
+            <field name="code">471</field>
+            <field name="text_code">INVALID_GOVERNANCE_DATA</field>
+            <field name="name">Bad or missing governance</field>
+            <field name="email_text">please reply to this email and provide the below.<![CDATA[<br/><br/>]]>You currently have your entity listed as manager managed but all the appointed people are listed as members. Please advise if you would like to switch to member managed, or you may appoint someone to be the manager or managing member</field>
+            <field name="display_order">315</field>
+        </record>
+        <record model="cgs.fulfillment.exception.reason" id="exception_reason_472">
+            <field name="code">472</field>
+            <field name="text_code">INVALID_OWNERSHIP_STOCK_DATA</field>
+            <field name="name">Bad or missing ownership or stock data</field>
+            <field name="email_text">PLACEHOLDER</field>
+            <field name="display_order">316</field>
+        </record>
+        <record model="cgs.fulfillment.exception.reason" id="exception_reason_473">
+            <field name="code">473</field>
+            <field name="text_code">INVALID_JURISDICTION_DETAIL_DATA</field>
+            <field name="name">Bad or missing jurisdiction specific data</field>
+            <field name="email_text">PLACEHOLDER</field>
+            <field name="display_order">317</field>
+        </record>
+        <record model="cgs.fulfillment.exception.reason" id="exception_reason_474">
+            <field name="code">474</field>
+            <field name="text_code">INVALID_ENTITY_TYPE_DATA</field>
+            <field name="name">Bad or missing entity type data required for filing</field>
+            <field name="email_text">PLACEHOLDER</field>
+            <field name="display_order">318</field>
+        </record>
+        <record model="cgs.fulfillment.exception.reason" id="exception_reason_480">
+            <field name="code">480</field>
+            <field name="text_code">FILING_DELAYED_BY_JURISDICTION</field>
+            <field name="name">Filing delayed by jurisdiction.  Any fulfillment that is past it's expected completion date</field>
+            <field name="email_text">PLACEHOLDER</field>
+            <field name="display_order">319</field>
+        </record>
+        <record model="cgs.fulfillment.exception.reason" id="exception_reason_481">
+            <field name="code">481</field>
+            <field name="text_code">FILING_REJECTED_BY_JURISDICTION</field>
+            <field name="name">Filing rejected by jurisdiction.  The jurisdiction has rejected the filing for an unknown reason</field>
+            <field name="email_text">PLACEHOLDER</field>
+            <field name="display_order">320</field>
+        </record>
+        <record model="cgs.fulfillment.exception.reason" id="exception_reason_482">
+            <field name="code">482</field>
+            <field name="text_code">ANNUAL_REPORT_PREREQUISITE_EXCEPTION</field>
+            <field name="name">Annual report prerequisite exception.  A previous year AR error exists that is preventing filing the current year's AR</field>
+            <field name="email_text">PLACEHOLDER</field>
+            <field name="display_order">321</field>
+        </record>
+        <record model="cgs.fulfillment.exception.reason" id="exception_reason_483">
+            <field name="code">483</field>
+            <field name="text_code">EIN_SSN_REJECTED</field>
+            <field name="name">EIN SSN rejected</field>
+            <field name="email_text">PLACEHOLDER</field>
+            <field name="display_order">322</field>
+        </record>
+        <record model="cgs.fulfillment.exception.reason" id="exception_reason_484">
+            <field name="code">484</field>
+            <field name="text_code">EIN_SSN_NAME_MISMATCH</field>
+            <field name="name">EIN SSN does not match person's name</field>
+            <field name="email_text">PLACEHOLDER</field>
+            <field name="display_order">323</field>
+        </record>
+        <record model="cgs.fulfillment.exception.reason" id="exception_reason_485">
+            <field name="code">485</field>
+            <field name="text_code">MULTIPLE_EXCEPTIONS</field>
+            <field name="name">There were multiple of the above exceptions</field>
+            <field name="email_text">PLACEHOLDER</field>
+            <field name="display_order">324</field>
+        </record>
+        <record model="cgs.fulfillment.exception.reason" id="exception_reason_486">
+            <field name="code">486</field>
+            <field name="text_code">INVALID_NAICS_CODE</field>
+            <field name="name">Bad or Missing NAICS Code</field>
+            <field name="email_text">please reply to this email and provide the 6-digit NAICS code for your business.  You can find it by looking it up at <![CDATA[<a href="https://www.naics.com/search-naics-codes-by-industry" target="_blank">NAICS Codes by Industry | NAICS Association</a>]]></field>
+            <field name="display_order">325</field>
+        </record>
+        <record model="cgs.fulfillment.exception.reason" id="exception_reason_487">
+            <field name="code">487</field>
+            <field name="text_code">INVALID_RA_STATE</field>
+            <field name="name">Out of State RA</field>
+            <field name="email_text">please reply to this email and provide the Registered Agent contact details (Persons Name, Address, Email, Phone) of the Registered Agent located in the state of PLACEHOLDER, as the state requires that the Registered Agent address be located in the state of formation.<![CDATA[<br/><br/>]]>Please note: We can not appoint other commercial registered agents (purchased outside of Tailor Brands) through this service</field>
+            <field name="display_order">326</field>
+        </record>
+        <record model="cgs.fulfillment.exception.reason" id="exception_reason_488">
+            <field name="code">488</field>
+            <field name="text_code">LIABILITY_QUESTION</field>
+            <field name="name">HI Liability Question</field>
+            <field name="email_text">please reply to this email and advise if the members 1.Shall not be liable for the debts, obligations, and liabilities of the company., or 2. Shall be liable for all debts, obligations, and liabilities of the company</field>
+            <field name="display_order">327</field>
+        </record>
+        <record model="cgs.fulfillment.exception.reason" id="exception_reason_489">
+            <field name="code">489</field>
+            <field name="text_code">INVALID_PRINCIPLE_ADDRESS</field>
+            <field name="name">Invalid Principle Address (PMB, etc.)</field>
+            <field name="email_text">please reply to this email and provide us with a new principal address that is a physical location within the state of PLACEHOLDER.  PLACEHOLDER will not accept a mailbox, PO box or similar mail service as the principal address</field>
+            <field name="display_order">328</field>
+        </record>
+        <record model="cgs.fulfillment.exception.reason" id="exception_reason_490">
+            <field name="code">490</field>
+            <field name="text_code">AARS_STATE_FEES_NO</field>
+            <field name="name">AARS - State Fees = No</field>
+            <field name="email_text"></field>
+            <field name="display_order">329</field>
+            <field name="required_url">True</field>
+        </record>
+        <record model="cgs.fulfillment.exception.reason" id="exception_reason_491">
+            <field name="code">491</field>
+            <field name="text_code">AARS_STATE_FEES_YES</field>
+            <field name="name">AARS - State Fees = YES</field>
+            <field name="email_text">and the state fee of STATE_FEE_PLACEHOLDER </field>
+            <field name="display_order">330</field>
+            <field name="required_url">True</field>
+        </record>
+        <record model="cgs.fulfillment.exception.reason" id="exception_reason_492">
+            <field name="code">492</field>
+            <field name="text_code">COA_COMPLIANCE_NEEDED</field>
+            <field name="name">COA - Compliance Needed</field>
+            <field name="display_order">331</field>
+            <field name="required_url">True</field>
+        </record>
+        <record model="cgs.fulfillment.exception.reason" id="exception_reason_493">
+            <field name="code">493</field>
+            <field name="text_code">COMPLIANCE_AT_RISK</field>
+            <field name="name">Compliance at risk</field>
+            <field name="display_order">332</field>
+        </record>
+    </data>
+</odoo>

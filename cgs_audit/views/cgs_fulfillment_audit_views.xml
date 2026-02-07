@@ -1,0 +1,229 @@
+<?xml version="1.0"?>
+<odoo>
+    <!-- ========== 1. Action ========== -->
+    <record id="cgs_audit_action" model="ir.actions.act_window">
+        <field name="name">Audit Info</field>
+        <field name="res_model">cgs.fulfillment.audit</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[]</field>
+    </record>
+
+    <!-- ========== 2. Tree View ========== -->
+    <record id="cgs_fulfillment_audit_tree" model="ir.ui.view">
+        <field name="name">cgs.fulfillment.audit.tree</field>
+        <field name="model">cgs.fulfillment.audit</field>
+        <field name="arch" type="xml">
+            <tree string="Fulfillment Audit" default_order="jurisdiction_id" create="false" edit="false">
+                    <field name="order_id"/>
+                    <field name="order_line_id" optional="show"/>
+                    <field name="entity_name"/>
+                    <field name="jurisdiction_id"/>
+                    <field name="audit_forced_name"/>
+                    <field name="state_file_number"/>
+                    <field name="filing_date"/>
+                    <field name="qualification_date"/>
+                    <field name="filing_type"/>
+                    <field name="due_date"/>
+                    <field name="audit_workflow_status"/>
+                    <field name="audit_status"/>
+                    <field name="state_status"/>
+                    <field name="audit_notes"/>
+                    <field name="specialist_id" string="Assigned To"/>
+                    <field name="date_completed"/>
+                </tree>
+        </field>
+    </record>
+
+    <!-- ========== 3. Search View ========== -->
+    <record id="cgs_fulfillment_audit_search" model="ir.ui.view">
+        <field name="name">cgs.fulfillment.audit.search</field>
+        <field name="model">cgs.fulfillment.audit</field>
+        <field name="arch" type="xml">
+            <search string="Fulfillment Audit Search">
+                <field name="state_file_number"/>
+                <field name="entity_name"/>
+                <field name="jurisdiction_id"/>
+                <filter string="My Assignments" name="my_assignments" domain="[('specialist_id', '=', uid)]"></filter>
+                <filter string="To be Assigned" name="to_assign" domain="[('specialist_id', '=', False)]"></filter>
+                <separator/>
+
+                <filter name="filter_audit_ready" string="Ready"
+                        domain="[('audit_workflow_status', '=', '10_ready')]"/>
+                <filter name="filter_audit_in_progress" string="In Progress"
+                        domain="[('audit_workflow_status', '=', '20_in_progress')]"/>
+                <filter name="filter_audit_research" string="Research"
+                        domain="[('audit_workflow_status', '=', '30_research')]"/>
+                <filter name="filter_audit_complete" string="Complete"
+                        domain="[('audit_workflow_status', '=', '40_complete')]"/>
+                <filter name="filter_audit_cancelled" string="Cancelled"
+                        domain="[('audit_workflow_status', '=', '50_cancelled')]"/>
+                <filter name="filter_review_by_am" string="Account Manager Reviewed"
+                        domain="[('account_manager_reviewed', '=', True), ('audit_workflow_status', '=', '40_complete')]"/>
+                <filter name="filter_pending_review_by_am" string="Pending AM Review"
+                        domain="[('account_manager_reviewed', '!=', True), ('audit_workflow_status', '=', '40_complete')]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_by_audit_workflow_status" string="Audit Workflow Status"
+                            context="{'group_by': 'audit_workflow_status'}"/>
+                    <filter name="group_by_audit_status" string="Audit Status"
+                            context="{'group_by': 'audit_status'}"/>
+                    <filter name="group_by_jurisdiction" string="Jurisdiction"
+                            context="{'group_by': 'jurisdiction_id'}"/>
+                    <filter name="group_by_manager_next_steps" string="Manager Next Steps"
+                            context="{'group_by': 'am_next_step_ids'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- ========== 3. Form View ========== -->
+    <record id="cgs_fulfillment_audit_form" model="ir.ui.view">
+            <field name="name">cgs.fulfillment.audit.form</field>
+            <field name="model">cgs.fulfillment.audit</field>
+            <field name="arch" type="xml">
+                <form create="false">
+                    <header>
+                        <field name="company_id" invisible="1"/>
+                        <field name="entity_unit_id" invisible="1"/>
+                        <field name="account_manager_reviewed" invisible="1"/>
+                        <field name="audit_workflow_status" invisible="1"/>
+                        <button name="action_review_audit" class="btn-primary" type="object"
+                                string="Pending Review" groups="cgs_account.cgs_account_manager"
+                                attrs="{'invisible':['|', ('account_manager_reviewed', '=', True ), ('audit_workflow_status', '!=', '40_complete')]}"/>
+                        <field name="status" widget="statusbar" options="{'clickable': '1'}"/>
+                    </header>
+                    <div class="manager-next-steps mt-4 mb-4" groups="cgs_account.cgs_account_manager" attrs="{'invisible':['|', ('account_manager_reviewed', '=', True ), ('am_next_steps_view','=', '')]}">
+                        <label for="am_next_steps_view" class="manager-next-steps-label ml-4 mt-4"/>
+                        <field name="am_next_steps_view"/>
+                    </div>
+                    <sheet>
+                        <widget class="review-ribbon" name="web_ribbon" title="Reviewed" attrs="{'invisible': [('account_manager_reviewed', '=', False)]}"/>
+                        <h1>
+                            <field name="name" readonly="True"/>
+                        </h1>
+                        <group col="3" class="fulfillment_screen">
+                            <!-- Column 1 -->
+                            <group>
+                                <label for="account_id"/>
+                                <div class="o_row">
+                                    <field name="account_id" class="copy_field"
+                                       context="{'form_view_ref': 'cgs_account.cgs_account_view_form'}"/>
+                                    <a onclick="copyToClipboard('account_id')" attrs="{'invisible': [('account_id', 'in', [False, ''])]}" href="#" title="Copy to Clipboard">
+                                        <i class="fa fa-clipboard"/>
+                                    </a>
+                                </div>
+                                <field name="parent_account"/>
+                                <field name="account_manager_id" options="{'no_create': True, 'no_open': True}"/>
+                                <field name="specialist_id" options="{'no_create': True, 'no_create_edit': True}"/>
+                                <separator colspan="2" class="o_horizontal_separator"/>
+                                <label for="order_id"/>
+                                <div class="o_row">
+                                    <field name="order_id" class="copy_field"/>
+                                    <a onclick="copyToClipboard('order_id')" attrs="{'invisible': [('order_id', 'in', [False, ''])]}" href="#" title="Copy to Clipboard">
+                                        <i class="fa fa-clipboard"/>
+                                    </a>
+                                </div>
+                                <label for="item_number"/>
+                                <div class="o_row">
+                                    <field name="item_number" class="copy_field"/>
+                                    <a onclick="copyToClipboard('item_number')" attrs="{'invisible': [('item_number', 'in', [False, ''])]}" href="#" title="Copy to Clipboard">
+                                        <i class="fa fa-clipboard"/>
+                                    </a>
+                                </div>
+                                <label for="project_id"/>
+                                <div class="o_row project_copy_row">
+                                    <field name="project_id" class="copy_field"/>
+                                    <a onclick="copyToClipboard('project_id')" attrs="{'invisible': [('project_id', 'in', [False, ''])]}" href="#" title="Copy to Clipboard">
+                                        <i class="fa fa-clipboard"/>
+                                    </a>
+                                </div>
+                                <separator colspan="2" class="o_horizontal_separator"/>
+                                <label for="entity_name"/>
+                                <div class="o_row">
+                                    <field name="entity_name"/>
+                                    <button name="action_open_entity_tab" type="object" icon="fa-external-link"
+                                            class="btn-link o_icon_button" attrs="{'invisible': [('entity_unit_id', '=', False)]}"/>
+                                </div>
+                                <field name="entity_type" />
+                                <field name="filing_type" />
+                                <div class="o_td_label">
+                                    <label for="jurisdiction_id" string="Foreign Jurisdiction"
+                                           attrs="{'invisible': [('filing_type', '!=', 'foreign')]}"/>
+                                    <label for="jurisdiction_id" string="Domestic Jurisdiction"
+                                           attrs="{'invisible': [('filing_type', '!=', 'domestic')]}"/>
+                                </div>
+                                <field name="jurisdiction_id" options="{'no_create': True, 'no_open': True}" nolabel="1"/>
+                            </group>
+
+                            <!-- Column 2 -->
+                            <group class="line_height">
+                                <field name="audit_workflow_status"/>
+                                <field name="date_completed"/>
+                                <field name="audit_status"/>
+                                <field name="automation_status" invisible="1"/>
+                                <field name="state_status"/>
+                                <field name="audit_notes"/>
+                                <field name="due_date"/>
+                                <separator colspan="2" class="o_horizontal_separator"/>
+                                <field name="audit_forced_name"/>
+                                <field name="filing_date" attrs="{'invisible': [('filing_type', '=', 'foreign')]}"/>
+                                <field name="qualification_date" attrs="{'invisible': [('filing_type', '=', 'domestic')]}"/>
+                                <label for="state_file_number" string="State File Number" />
+                                <div class="o_row">
+                                    <field name="state_file_number" attrs="{'required': [('audit_workflow_status', '=', '40_complete'),
+                                                                                         ('status', '=', 'complete'),
+                                                                                         ('audit_status', '!=', 'not_found')]}"/>
+                                    <a href="#" title="Exists" attrs="{'invisible': [('entity_unit_id', '=', False)]}">
+                                        <i class="fa fa-info-circle"/>
+                                    </a>
+                                </div>
+
+                                <separator colspan="2" class="o_horizontal_separator"/>
+
+                            </group>
+
+                            <!-- Column 3 -->
+                            <group col="1">
+                                <div>
+                                    <field name="service_line_ids">
+                                        <tree editable="bottom" create="0" delete="0">
+                                            <field name="is_admin_account_manager" invisible="1"/>
+                                            <field name="selected" widget="boolean_toggle" nolabel="1" attrs="{'readonly':[('is_admin_account_manager','=',False)]}"/>
+                                            <field name="service_id" readonly="1" class="post-audit-service-description"/>
+                                            <field name="has_quantity" invisible="1"/>
+                                            <field name="quantity" attrs="{'invisible': ['|',('has_quantity', '=', False), ('selected', '=', False)], 'readonly': ['|', ('is_admin_account_manager','=',False), ('selected', '=', False)]}"/>
+                                        </tree>
+                                    </field>
+                                    <field name="recommended_service_line_ids">
+                                        <tree editable="bottom" create="0" delete="0">
+                                            <field name="selected" widget="boolean_toggle" nolabel="1" />
+                                            <field name="service_id" readonly="1" class="post-audit-service-description"/>
+                                            <field name="has_quantity" invisible="1"/>
+                                            <field name="quantity" attrs="{'invisible': ['|',('has_quantity', '=', False), ('selected', '=', False)], 'readonly': [('selected', '=', False)]}"/>
+                                        </tree>
+                                    </field>
+                                </div>
+                            </group>
+                        </group>
+
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids"/>
+                    </div>
+                </form>
+            </field>
+    </record>
+
+    <record id="cgs_fulfillment_audit_action" model="ir.actions.act_window">
+        <field name="name">Fulfillment</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">cgs.fulfillment.audit</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No audit fulfillment found.
+            </p>
+        </field>
+    </record>
+</odoo>

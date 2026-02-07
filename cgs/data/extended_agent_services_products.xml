@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+         <record id="product_template_special_agent_service" model="product.template">
+            <field name="name">Special Agent Service</field>
+            <field name="subscription_type">periodic</field>
+            <field name="tag_ids" eval="[(6, 0, [ref('special_representation')])]"/>
+        </record>
+        <record id="product_template_special_agent_service_dept_of_insurance" model="product.template">
+            <field name="name">Special Agent Service - Dept Of Insurance</field>
+            <field name="subscription_type">periodic</field>
+            <field name="tag_ids" eval="[(6, 0, [ref('special_representation')])]"/>
+        </record>
+        <record id="product_template_special_agent_service_dept_of_insurance_subscription_renewal" model="product.template">
+            <field name="name">Special Agent Service - Dept Of Insurance - Subscription Renewal</field>
+            <field name="subscription_type">periodic</field>
+        </record>
+        <record id="product_template_special_agent_service_fmcsa" model="product.template">
+            <field name="name">Special Agent Service - FMCSA</field>
+            <field name="tag_ids" eval="[(6, 0, [ref('special_representation')])]"/>
+        </record>
+        <record id="product_template_special_agent_service_fmcsa_subscription_renewal" model="product.template">
+            <field name="name">Special Agent Service - FMCSA - Subscription Renewal</field>
+            <field name="subscription_type">periodic</field>
+        </record>
+        <record id="product_template_special_agent_service_charitable" model="product.template">
+            <field name="name">Special Agent Service - Charitable</field>
+            <field name="subscription_type">periodic</field>
+            <field name="tag_ids" eval="[(6, 0, [ref('special_representation')])]"/>
+        </record>
+        <record id="product_template_special_agent_service_charitable_subscription_renewal" model="product.template">
+            <field name="name">Special Agent Service - Charitable - Subscription Renewal</field>
+            <field name="subscription_type">periodic</field>
+        </record>
+        <record id="product_template_contract_agent_services" model="product.template">
+            <field name="name">Contract Agent Services</field>
+            <field name="tag_ids" eval="[(6, 0, [ref('enrollment')])]"/>
+        </record>
+    </data>
+</odoo>

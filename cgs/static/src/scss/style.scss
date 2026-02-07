@@ -1,0 +1,55 @@
+.o_list_view{
+    .o_list_table{
+        tbody{
+            > tr{
+                > td{
+                    &:not(.o_list_record_selector).o_list_button{
+                        padding: 0;
+                        > button{
+                            &.o_icon_button{
+                                height: unset!important;
+                                padding: unset!important;
+                                margin-left: -10px;
+                                font-size: 1.3rem;
+                                border: 0;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+.cgs-inv-disc {
+    display: flex;
+    justify-content: flex-end;
+}
+.customizations_tab table {
+    width: 100% !important;
+}
+
+.customizations_tab div.o_horizontal_separator {
+    box-shadow: none !important;
+}
+
+.customizations_tab > :first-child div.o_horizontal_separator {
+    border-top: none;
+}
+
+.customizations_tab td.o_td_label {
+    width: 20% !important;
+}
+
+div.state-links-tree div {
+    overflow-x: hidden;
+}
+
+.brand-color-picker {
+    font-size: 0;
+}
+.brand-color-picker .sp-replacer {
+    font-size: initial;
+}
+.brand-color-picker > *:not(.sp-replacer) {
+    display: none !important;
+}

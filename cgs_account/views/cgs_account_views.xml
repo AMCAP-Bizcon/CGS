@@ -1,0 +1,581 @@
+<?xml version="1.0"?>
+<odoo>
+
+    <record id="cgs_account_view_form" model="ir.ui.view">
+        <field name="name">cgs.account.form.short</field>
+        <field name="model">res.partner</field>
+        <field name="priority" eval="2"/>
+        <field name="mode">primary</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+
+                    <button name="action_create_quote" class="oe_read_only" type="object" string="Create Quote"/>
+
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" type="action" name="cgs.action_account_orders"
+                                groups="sales_team.group_sale_salesman"
+                                icon="fa-hashtag">
+                            <field string="Orders" name="filtered_order_count" widget="statinfo"/>
+                        </button>
+                        <button class="oe_stat_button" type="object"
+                                name="action_account_credits"
+                                groups="sales_team.group_sale_salesman"
+                                title="Outstanding balance for this customer, calculated as total invoiced amount minus total payments received."
+                                icon="fa-exchange">
+                            <div class="o_form_field o_stat_info">
+                                <span class="o_stat_value">
+                                    <field name="credit_amount_lines" widget='monetary'
+                                           options="{'currency_field': 'currency_id'}"/>
+                                </span>
+                                <span class="o_stat_text">Owed</span>
+                            </div>
+                        </button>
+                        <button type="object" class="oe_stat_button" icon="fa-pencil-square-o"
+                                name="action_view_partner_invoices"
+                                context="{'default_partner_id': active_id}">
+                            <div class="o_form_field o_stat_info">
+                                <span class="o_stat_value">
+                                    <field name="currency_id" invisible="1"/>
+                                    <field name="total_invoiced" widget='monetary'
+                                           options="{'currency_field': 'currency_id'}"/>
+                                </span>
+                                <span class="o_stat_text">Invoiced</span>
+                            </div>
+                        </button>
+                    </div>
+                    <h1>
+                        <group>
+                            <field name="available_for_auto_charge" invisible="1"/>
+                            <widget name="web_ribbon" title="Available for Auto charge" bg_color="bg-success"  attrs="{'invisible': [('available_for_auto_charge', '=', False)]}"/>
+                            <group col="1">
+                                <field name="name" required="True"/>
+                            </group>
+                            <group col="2">
+                                <field name="image_1920" widget='image' class="oe_avatar" string="Logo"
+                                       groups="base.group_system"
+                                       attrs="{'invisible': ['|', ('size', '!=', 'service_provider'), ('cgs_type', '=', 'vendor')]}"/>
+                            </group>
+                        </group>
+                    </h1>
+                    <group colspan="2">
+                        <group col="1">
+                            <field name="street" string="Address 1"/>
+                            <field name="street2" string="Address 2"/>
+                            <field name="city"/>
+                            <field name="is_state_required" invisible="1"/>
+                            <field name="state_id"
+                                   context="{'country_id': country_id, 'default_country_id': country_id, 'zip': zip}"
+                                   options="{'no_open': True, 'no_quick_create': True}"
+                                   widget="selection"
+                                   attrs="{'required': [('is_state_required', '=', True)]}"/>
+                            <field name="zip"/>
+                            <field name="country_id" options="{'no_open': True, 'no_quick_create': True}"/>
+                            <field name="website"/>
+                            <field name="is_admin_user" invisible="1"/>
+                            <field name="category_id" widget="many2many_tags" string="Tags"
+                                   options="{'create': [['is_advanced_readonly', '=', False]], 'color_field': 'color', 'no_edit_color': True   }"
+                                   attrs="{'readonly': [('is_admin_user', '=', False)]}"
+                            />
+                        </group>
+                        <group col="2">
+                            <field name="parent_id" string="Parent Account"
+                                   options='{"no_open": True, "no_create": True}'
+                                   attrs="{'invisible': [('cgs_type', '=', 'vendor')]}"
+                            />
+                            <field name="size" attrs="{'readonly': [('cgs_type', '=', 'vendor')]}"/>
+
+                            <field name="user_id" options="{'no_open': True, 'no_create': True}"
+                                   domain_force="['&amp;', ('groups_id.name', 'in', ['Account Manager']), '|', ('company_id', 'in', company_ids), ('company_id', '=', False)]"
+                                   attrs="{'invisible': [('cgs_type', '=', 'vendor')]}"
+                            />
+
+                            <field name="lead_source"
+                                    attrs="{'invisible': [('cgs_type', '=', 'vendor')]}"
+                            />
+                            <field name="company_id" string="Book of Business" readonly="True"
+                                   options="{'no_open': True, 'no_create': True}"
+                                   attrs="{'invisible': [('cgs_type', '==', 'vendor')], 'required': [('cgs_type', '!=', 'vendor')]}"
+                            />
+
+                            <field name="is_advanced_readonly" invisible="1"/>
+                            <field name="property_product_pricelist"
+                                   attrs="{'invisible': [('cgs_type', '=', 'vendor')],
+                                           'readonly': [('is_advanced_readonly', '=', True)]}"
+                                   options="{'no_open': True, 'no_create': True}"/>
+                            <field name="number" attrs="{'invisible': [('cgs_type', '=', 'vendor')]}" />
+                            <field name="create_date" options="{'format': 'DD/MM/YYYY'}"/>
+                            <field name="active"/>
+                            <field name="paid_referrer_ids" options='{"no_open": True, "no_create": True}'
+                                   attrs="{'invisible': [('cgs_type', '=', 'vendor')]}"
+                                    widget="many2many_tags"/>
+                            <field name="phone" attrs="{'invisible': [('cgs_type', '!=', 'vendor')]}" />
+                            <field name="email" attrs="{'invisible': [('cgs_type', '!=', 'vendor')]}" />
+                            <field name="cpu_approved"
+                                   attrs="{'readonly': [('is_user_vendor_manager', '=', False)], 'invisible': [('cgs_type', '!=', 'vendor')]}"/>
+                            <field name="cgs_type" invisible="1"/>
+                            <field name="vendor_fusion_id" attrs="{'invisible': [('cgs_type', '!=', 'vendor')]}"/>
+                            <field name="vendor_legal_name" attrs="{'invisible': [('cgs_type', '!=', 'vendor')]}"/>
+                            <field name="vendor_dba" attrs="{'invisible': [('cgs_type', '!=', 'vendor')]}"/>
+                            <field name="is_user_vendor_manager" invisible="1"/>
+                            <field name="cc_available_on_contact" invisible="1"/>
+                            <field name="business_unit" invisible="1" />
+                            <field name="enrollment_services" options='{"no_open": True, "no_create": True}'
+                                   attrs="{'required': [('business_unit', '=', 'uag')], 'invisible': [('cgs_type', '=', 'vendor')]}"
+                                    widget="many2many_tags"/>
+                        </group>
+                    </group>
+                    <separator colspan="2" class="o_horizontal_separator"/>
+                    <h3>
+                        <group attrs="{'invisible': [('cgs_type', '!=', 'account')]}">
+                            <group col="1" class="width-15">
+                                <span>Account Review Status</span>
+                            </group>
+                            <group col="2">
+                                <button class="btn-secondary" name="action_mark_as_reviewed" type="object" string="Mark as Reviewed" />
+                            </group>
+                        </group>
+                    </h3>
+                    <group col="1" attrs="{'invisible': [('cgs_type', '!=', 'account')]}">
+                        <field name="last_reviewed_date" readonly="1" />
+                        <field name="last_reviewed_by" readonly="1" />
+                    </group>
+                    <div attrs="{'invisible': [('cc_available_on_contact', '=', False)]}" style="margin-left: auto; display: flex; align-items: center;">
+                        <img src="cgs_account/static/description/credit-card.svg" alt="" width="24" height="20" />
+                        <strong style="margin-left: 15px; font-size: 1.2em; color: rgb(22, 102, 111);">*credit card profile linked to account</strong>
+                    </div>
+                    <notebook>
+                        <page string="Contacts" name="contact_addresses" autofocus="autofocus">
+                            <field name="contact_ids" mode="kanban"
+                                   context="{'default_cgs_type':'contact', 'default_is_company': False, 'default_parent_id': active_id, 'default_street': street, 'default_street2': street2, 'default_city': city, 'default_state_id': state_id, 'default_zip': zip, 'default_country_id': country_id,  'default_type': 'contact', 'force_disable_inline_editing': True}">
+                                <kanban>
+                                    <field name="id"/>
+                                    <field name="cgs_type"/>
+                                    <field name="color"/>
+                                    <field name="name"/>
+                                    <field name="title"/>
+                                    <field name="type"/>
+                                    <field name="email"/>
+                                    <field name="parent_id"/>
+                                    <field name="is_company"/>
+                                    <field name="function"/>
+                                    <field name="phone"/>
+                                    <field name="street"/>
+                                    <field name="street2"/>
+                                    <field name="zip"/>
+                                    <field name="city"/>
+                                    <field name="country_id"/>
+                                    <field name="mobile"/>
+                                    <field name="state_id"/>
+                                    <field name="image_128"/>
+                                    <field name="avatar_128"/>
+                                    <field name="lang"/>
+                                    <!-- fields in form x2many view to diminish requests -->
+                                    <field name="notes"/>
+                                    <field name="display_name"/>
+                                    <field name="cc_available_on_contact"/>
+                                    <templates>
+                                        <t t-name="kanban-box">
+
+                                            <t t-set="color" t-value="kanban_color(record.color.raw_value)"/>
+
+                                            <div t-if="record.cgs_type.raw_value == 'contact'"
+                                                 t-att-class="color + (record.title.raw_value == 1 ? ' oe_kanban_color_alert' : '') + ' oe_kanban_global_click'">
+                                                <!--                                                <div class="o_kanban_image">-->
+                                                <!--                                                    <img alt="Contact image"-->
+                                                <!--                                                         t-att-src="kanban_image('res.partner', 'avatar_128', record.id.raw_value)"/>-->
+                                                <!--                                                </div>-->
+                                                <div class="oe_kanban_details">
+                                                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                                                        <field name="name"/>
+                                                        <div t-if="record.cc_available_on_contact.raw_value">
+                                                            <div t-if="record.cc_available_on_contact.raw_value" style="margin-left: auto; display: flex; align-items: center;">
+                                                                <img src="cgs_account/static/description/credit-card.svg" alt="" width="24" height="20" />
+                                                                <strong style="margin-left: 5px; font-weight: bold; font-size: 1.2em; color: rgb(22, 102, 111);">CC</strong>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div t-if="record.category_id.raw_value"><field
+                                                            name="category_id"/></div>
+                                                    <div t-if="record.function.raw_value"><field name="function"/></div>
+                                                    <div t-if="record.email.raw_value"><field name="email"
+                                                                                              widget="email"/></div>
+                                                    <div t-if="record.phone.raw_value">Phone: <t
+                                                            t-esc="record.phone.value"/></div>
+                                                    <div t-if="record.mobile.raw_value">Mobile: <t
+                                                            t-esc="record.mobile.value"/></div>
+                                                </div>
+                                            </div>
+                                        </t>
+
+                                    </templates>
+                                </kanban>
+                                <form string="Contacts">
+                                    <sheet>
+                                        <!-- parent_id and type fields needed in attrs in base_address_city module which overwrites
+                                        _fields_view_get() of partner. It would be better to put those fields there but the web client
+                                        dosen't support when a field is displayed several times in the same view.-->
+                                        <field name="parent_id" invisible="1"/>
+                                        <group colspan="2">
+                                            <group col="1">
+                                                <field name="category_id" widget="many2many_tags"
+                                                       options="{'create': False, 'color_field': 'color', 'no_edit_color': True   }"/>
+                                                <field name="is_company" string="Company/Department"/>
+                                                <field name="name"
+                                                       attrs="{'required' : [('is_company','=', True)], 'invisible': [('is_company','=', False)]}"/>
+                                                <field name="first_name"
+                                                       attrs="{'required' : [('is_company','=', False)], 'invisible': [('is_company','=', True)]}"/>
+                                                <field name="last_name"
+                                                       attrs="{'required' : [('is_company','=', False)], 'invisible': [('is_company','=', True)]}"/>
+                                                <!--                                                <field name="category_id" string="Contact Type"-->
+                                                <!--                                                       widget="many2many_tags"/>-->
+                                                <field name="function" string="Title"/>
+                                                <field name="email" widget="email" attrs="{'required' : True}"/>
+                                                <field name="phone" widget="phone"/>
+                                                <field name="mobile" widget="phone"/>
+                                                <field name="company_id" invisible="1"/>
+                                            </group>
+                                            <group col="2">
+
+                                                <field name="street" string="Address 1"/>
+                                                <field name="street2" string="Address 2"/>
+                                                <field name="city"/>
+                                                <field name="state_id"
+                                                       options="{'no_open': True, 'no_quick_create': True, 'no_create': True}"
+                                                       context="{'country_id': country_id, 'default_country_id': country_id, 'zip': zip}"/>
+                                                <field name="zip"/>
+                                                <field name="country_id"
+                                                       options='{"no_open": True, "no_create": True}'/>
+                                            </group>
+                                        </group>
+                                        <notebook>
+                                            <page string="Internal Notes">
+                                                <field name="notes"/>
+                                            </page>
+                                        </notebook>
+                                    </sheet>
+                                </form>
+                            </field>
+                        </page>
+                        <page name="customizations" string="Customizations">
+                            <group name="account_custom_setting_groups" class="customizations_tab">
+                                <field name="show_sub_account_fields" attrs="{'invisible': True}"/>
+                                <group>
+                                    <label for="em_platform_id" string="Entity Management Platform"/>
+                                    <div class="o_row">
+                                        <field name="em_platform_id" options="{'no_open': True, 'no_create': True}"
+                                               attrs="{'required': [('cgs_type','=', 'account')],'readonly': [('show_sub_account_fields','=', True)]}" />
+                                        <div attrs="{'invisible': [('em_platform_id', '!=', %(cgs.generic_inherit)d)]}">(<field name="implied_em_platform_id" options='{"no_open": True}'/>)</div>
+                                    </div>
+                                </group>
+                                <group string="Billing Settings">
+                                    <label for="billing_responsible_party_id" string="Billing Account"/>
+                                    <div class="o_row">
+                                        <field name="billing_responsible_party_id" options="{'no_open': True, 'no_create': True}"
+                                               domain="[('type', 'in', (parent_id and 'inherit' or '', 'billing_responsible_party'))]"/>
+                                        <div>
+                                            <t attrs="{'invisible': [('billing_responsible_party_id', '!=', %(cgs.generic_inherit)d), ('implied_billing_responsible_party_id', '!=', %(cgs.billing_responsible_party_top_level)d)]}">(</t>
+                                            <t attrs="{'invisible': [('billing_responsible_party_id', '!=', %(cgs.generic_inherit)d)]}"><field name="implied_billing_responsible_party_id" options='{"no_open": True}'/></t>
+                                            <span attrs="{'invisible': ['|', ('billing_responsible_party_id', '!=', %(cgs.generic_inherit)d), ('implied_billing_responsible_party_id', '!=', %(cgs.billing_responsible_party_top_level)d)]}"> / </span>
+                                            <t attrs="{'invisible': [('implied_billing_responsible_party_id', '!=', %(cgs.billing_responsible_party_top_level)d)]}"><field name="root_parent_name" options='{"no_open": True}'/></t>
+                                            <t attrs="{'invisible': [('billing_responsible_party_id', '!=', %(cgs.generic_inherit)d), ('implied_billing_responsible_party_id', '!=', %(cgs.billing_responsible_party_top_level)d)]}">)</t>
+                                        </div>
+                                        <p style="color: #b94a48;" attrs="{'invisible': [('show_sub_account_fields','=', False)]}">
+                                            The other settings are disabled when the Billing Account is set to
+                                            the Top Level Parent.
+                                        </p>
+                                    </div>
+                                    <label for="property_billing_method_id" string="Billing Method" groups="base.group_system"/>
+                                    <div class="o_row" groups="base.group_system">
+                                        <field name="property_billing_method_id" options="{'no_open': True, 'no_create': True}"
+                                               attrs="{'required': [('cgs_type','=', 'account')], 'readonly': [('show_sub_account_fields','=', True)]}"/>
+                                        <div attrs="{'invisible': [('property_billing_method_id', '!=', %(cgs.generic_inherit)d)]}">(<field name="implied_billing_method_id" options='{"no_open": True}'/>)</div>
+                                    </div>
+                                    <label for="transactional_billing_method_id" string="Billing Method (Transactional)"/>
+                                    <div class="o_row">
+                                        <field name="transactional_billing_method_id" options="{'no_open': True, 'no_create': True}"
+                                               attrs="{'required': [('cgs_type','=', 'account')], 'readonly': [('show_sub_account_fields','=', True)]}"/>
+                                        <div attrs="{'invisible': [('transactional_billing_method_id', '!=', %(cgs.generic_inherit)d)]}">(<field name="implied_transactional_billing_method_id" options='{"no_open": True}'/>)</div>
+                                    </div>
+                                    <label for="sop_billing_method_id" string="Billing Method (SOPs)" groups="base.group_system"/>
+                                    <div class="o_row" groups="base.group_system">
+                                        <field name="sop_billing_method_id" options="{'no_open': True, 'no_create': True}"
+                                               attrs="{'required': [('cgs_type','=', 'account')], 'readonly': [('show_sub_account_fields','=', True)]}"/>
+                                        <div attrs="{'invisible': [('sop_billing_method_id', '!=', %(cgs.generic_inherit)d)]}">(<field name="implied_sop_billing_method_id" options='{"no_open": True}'/>)</div>
+                                    </div>
+                                    <label for="renewal_billing_method_id" string="Billing Method (Renewals)"/>
+                                    <div class="o_row">
+                                        <field name="renewal_billing_method_id" options="{'no_open': True, 'no_create': True}"
+                                               attrs="{'required': [('cgs_type','=', 'account')], 'readonly': [('show_sub_account_fields','=', True)]}"/>
+                                        <div attrs="{'invisible': [('renewal_billing_method_id', '!=', %(cgs.generic_inherit)d)]}">(<field name="implied_renewal_billing_method_id" options='{"no_open": True}'/>)</div>
+                                    </div>
+                                    <label for="ar_filing_billing_method_id" string="Billing Method (AR Filing)" groups="base.group_system"/>
+                                    <div class="o_row" groups="base.group_system">
+                                        <field name="ar_filing_billing_method_id" options="{'no_open': True, 'no_create': True}"
+                                               attrs="{'required': [('cgs_type','=', 'account')], 'readonly': [('show_sub_account_fields','=', True)]}"/>
+                                        <div attrs="{'invisible': [('ar_filing_billing_method_id', '!=', %(cgs.generic_inherit)d)]}">(<field name="implied_ar_filing_billing_method_id" options='{"no_open": True}'/>)</div>
+                                    </div>
+                                    <label for="billing_in_arrears_frequency_id" attrs="{'invisible':[('implied_transactional_billing_method_id', '!=', %(cgs.billing_method_in_arrears)d), ('implied_sop_billing_method_id', '!=', %(cgs.billing_method_in_arrears)d), ('implied_renewal_billing_method_id', '!=', %(cgs.billing_method_in_arrears)d), ('implied_ar_filing_billing_method_id', '!=', %(cgs.billing_method_in_arrears)d)]}"/>
+                                    <div class="o_row">
+                                        <field name="billing_in_arrears_frequency_id" options="{'no_open': True, 'no_create': True}"
+                                               attrs="{'required': [('cgs_type','=', 'account'), '|', '|', '|', ('implied_transactional_billing_method_id', '=', %(cgs.billing_method_in_arrears)d), ('implied_sop_billing_method_id', '=', %(cgs.billing_method_in_arrears)d), ('implied_renewal_billing_method_id', '=', %(cgs.billing_method_in_arrears)d), ('implied_ar_filing_billing_method_id', '=', %(cgs.billing_method_in_arrears)d)],
+                                                       'readonly': [('show_sub_account_fields','=', True)],
+                                                       'invisible': [('implied_transactional_billing_method_id', '!=', %(cgs.billing_method_in_arrears)d), ('implied_sop_billing_method_id', '!=', %(cgs.billing_method_in_arrears)d), ('implied_renewal_billing_method_id', '!=', %(cgs.billing_method_in_arrears)d), ('implied_ar_filing_billing_method_id', '!=', %(cgs.billing_method_in_arrears)d)]}"/>
+                                        <div attrs="{'invisible': ['|', '&amp;', '&amp;', '&amp;', ('implied_transactional_billing_method_id', '!=', %(cgs.billing_method_in_arrears)d), ('implied_sop_billing_method_id', '!=', %(cgs.billing_method_in_arrears)d), ('implied_renewal_billing_method_id', '!=', %(cgs.billing_method_in_arrears)d), ('implied_ar_filing_billing_method_id', '!=', %(cgs.billing_method_in_arrears)d), ('billing_in_arrears_frequency_id', '!=', %(cgs.generic_inherit)d)]}">(<field name="implied_billing_in_arrears_frequency_id" options='{"no_open": True}'/>)</div>
+                                    </div>
+                                    <label for="renewal_proforma_required_id" string="Proforma for Renewals"/>
+                                    <div class="o_row">
+                                        <field name="renewal_proforma_required_id" options="{'no_open': True, 'no_create': True}"
+                                               attrs="{'required': [('cgs_type','=', 'account')], 'readonly': [('show_sub_account_fields','=', True)]}"/>
+                                        <div attrs="{'invisible': [('renewal_proforma_required_id', '!=', %(cgs.generic_inherit)d)]}">(<field name="implied_renewal_proforma_required_id" options='{"no_open": True}'/>)</div>
+                                    </div>
+                                    <field string="Payment Terms" name="property_payment_term_id"
+                                           options="{'no_open': True, 'no_create': True}"
+                                           attrs="{'readonly': ['|', ('is_advanced_readonly', '=', True), ('show_sub_account_fields', '=', True)]}"/>
+                                    <field name="vendor_po"/>
+                                    <field name="customer_invoice_portal_id"/>
+                                </group>
+                                <group string="Subscription Settings">
+                                    <label for="sub_renewal_default" string="Subscription Auto-Renew Default"/>
+                                    <div class="o_row">
+                                        <field name="sub_renewal_default" attrs="{'readonly': [('show_sub_account_fields','=', True)]}"/>
+                                        <div attrs="{'invisible': [('sub_renewal_default', '!=', 'inherit_parent_setting')]}">(<field name="implied_sub_renewal_default"/>)</div>
+                                    </div>
+                                    <label for="sub_renewal_timing_id" string="Subscription Renewal Timing"/>
+                                    <div class="o_row">
+                                        <field name="sub_renewal_timing_id" options="{'no_open': True, 'no_create': True}"
+                                               attrs="{'required': [('cgs_type','=', 'account')], 'readonly': [('show_sub_account_fields','=', True)]}"/>
+                                        <div attrs="{'invisible': [('sub_renewal_timing_id', '!=', %(cgs.generic_inherit)d)]}">(<field name="implied_sub_renewal_timing" options='{"no_open": True}'/>)</div>
+                                    </div>
+                                    <label for="yearly_renewal_month" string="Yearly Renewal Month"/>
+                                    <div class="o_row">
+                                        <field name="yearly_renewal_month"
+                                               attrs="{'required': [('cgs_type','=', 'account')], 'readonly': [('show_sub_account_fields','=', True)]}"/>
+                                        <div attrs="{'invisible': [('yearly_renewal_month', '!=', 'inherit_parent_setting')]}">(<field name="implied_yearly_renewal_month"/>)</div>
+                                    </div>
+                                    <label for="property_ar_subscription_product" string="AR Subscription Product Default"/>
+                                    <div class="o_row">
+                                        <field name="property_ar_subscription_product" options="{'no_open': True, 'no_create': True}"
+                                               attrs="{'required': [('cgs_type','=', 'account')], 'readonly': [('show_sub_account_fields','=', True)]}"/>
+                                        <div attrs="{'invisible': [('property_ar_subscription_product', '!=', %(cgs.response_deadline_inherit)d)]}">(<field name="implied_ar_subscription_product" options='{"no_open": True}'/>)</div>
+                                    </div>
+                                    <label for="ar_filing_timing_id" string="AR Subscription &amp; Filing Timing"/>
+                                    <div class="o_row">
+                                        <field name="ar_filing_timing_id" options="{'no_open': True, 'no_create': True}"
+                                               attrs="{'required': [('cgs_type','=', 'account')],'readonly': [('show_sub_account_fields','=', True)]}"/>
+                                        <div attrs="{'invisible': [('ar_filing_timing_id', '!=', %(cgs.generic_inherit)d)]}">(<field name="implied_ar_filing_timing" options='{"no_open": True}'/>)</div>
+                                    </div>
+                                    <label for="ar_pre_payment_required_id" string="AR Prepayment Required"/>
+                                    <div class="o_row">
+                                        <field name="ar_pre_payment_required_id" options="{'no_open': True, 'no_create': True}"
+                                               attrs="{'required': [('cgs_type','=', 'account')], 'readonly': [('show_sub_account_fields','=', True)]}"/>
+                                        <div attrs="{'invisible': [('ar_pre_payment_required_id', '!=', %(cgs.generic_inherit)d)]}">(<field name="implied_ar_pre_payment_required" options='{"no_open": True}'/>)</div>
+                                    </div>
+                                    <label for="property_ar_response_deadline_id" string="AR Response Deadline Default"/>
+                                    <div class="o_row">
+                                        <field name="property_ar_response_deadline_id" options="{'no_open': True, 'no_create': True}"
+                                               attrs="{'required': [('cgs_type','=', 'account')], 'readonly': [('show_sub_account_fields','=', True)]}"/>
+                                        <div attrs="{'invisible': [('property_ar_response_deadline_id', '!=', %(cgs.response_deadline_inherit)d)]}">(<field name="implied_ar_response_deadline_id" options='{"no_open": True}'/>)</div>
+                                    </div>
+                                    <field name="auto_enroll_ar" attrs="{'readonly': [('show_sub_account_fields','=', True)]}"/>
+                                </group>
+                                <group string="Templates" name="templates_group">
+                                <field name="default_field" string="Invoice Template" attrs="{'readonly': True}"/>
+                            </group>
+                            </group>
+                        </page>
+                        <page string="Communications" name="communications">
+                            <table class="table w-25">
+                                <tr>
+                                    <th>Communication Event Name</th>
+                                    <th>Enabled</th>
+                                </tr>
+                                <tr>
+                                    <td><label for="renewal_email_enabled" string="Subscription Renewals"/></td>
+                                    <td><field name="renewal_email_enabled" widget="boolean_toggle"/></td>
+                                </tr>
+                            </table>
+                        </page>
+                        <page string="Branding" name="branding_settings">
+                            <group string="Branding Settings" class="customizations_tab">
+                                <label for="default_from_name_id"/>
+                                <div class="o_row">
+                                    <field name="default_from_name_id" options="{'no_open': True, 'no_create': True}"
+                                           attrs="{'required': [('cgs_type','=', 'account')]}"/>
+                                    <div attrs="{'invisible': [('default_from_name_id', '!=', %(cgs.branding_inherit)d)]}">(<field name="implied_default_from_name_id" options='{"no_open": True}'/>)</div>
+                                </div>
+                                <label for="default_from_email_id"/>
+                                <div class="o_row">
+                                    <field name="default_from_email_id" options="{'no_open': True, 'no_create': True}"
+                                           attrs="{'required': [('cgs_type','=', 'account')]}"/>
+                                    <div attrs="{'invisible': [('default_from_email_id', '!=', %(cgs.branding_inherit)d)]}">(<field name="implied_default_from_email_id" options='{"no_open": True}'/>)</div>
+                                </div>
+                                <label for="header_color"/>
+                                <div class="o_row mb-2">
+                                    <field name="header_color" widget="ks_color_dashboard_picker" class="brand-color-picker"/>
+                                    <button type="object" name="set_default_header_custom_color" string="Restore Default" class="btn-secondary ml-4 oe_read_only"/>
+                                </div>
+                                <field name="secondary_logo" string="Secondary Logo" widget="image" class="float-left oe_avatar"/>
+                                <label for="brand_signature_line_id"/>
+                                <div class="o_row">
+                                    <field name="brand_signature_line_id" options="{'no_open': True, 'no_create': True}"
+                                           attrs="{'required': [('cgs_type','=', 'account')]}"/>
+                                    <div attrs="{'invisible': [('brand_signature_line_id', '!=', %(cgs.branding_inherit)d)]}">(<field name="implied_brand_signature_line_id" options='{"no_open": True}'/>)</div>
+                                </div>
+                                <label for="co_branded_id"/>
+                                <div class="o_row">
+                                    <field name="co_branded_id" options="{'no_open': True, 'no_create': True}"
+                                           attrs="{'required': [('cgs_type','=', 'account')]}"/>
+                                    <div attrs="{'invisible': [('co_branded_id', '!=', %(cgs.branding_inherit)d)]}">(<field name="implied_co_branded_id" options='{"no_open": True}'/>)</div>
+                                </div>
+                                <label for="cta_button_color"/>
+                                <div class="o_row mb-2">
+                                    <field name="cta_button_color" widget="ks_color_dashboard_picker" class="brand-color-picker"/>
+                                    <button type="object" name="set_default_cta_button_color_custom" string="Restore Default" class="btn-secondary ml-4 oe_read_only"/>
+                                </div>
+                                <label for="web_help_url_id"/>
+                                <div class="o_row">
+                                    <field name="web_help_url_id" options="{'no_open': True, 'no_create': True}"
+                                           attrs="{'required': [('cgs_type','=', 'account')]}"/>
+                                    <div attrs="{'invisible': [('web_help_url_id', '!=', %(cgs.branding_inherit)d)]}">(<field name="implied_web_help_url_id" options='{"no_open": True}'/>)</div>
+                                </div>
+                                <label for="invoice_help_email_id"/>
+                                <div class="o_row">
+                                    <field name="invoice_help_email_id"
+                                        options="{'no_open': True, 'no_create': True}"
+                                        attrs="{'required': [('cgs_type','=', 'account')]}"
+                                    />
+                                    <div attrs="{'invisible': [('invoice_help_email_id', '!=', %(cgs.branding_inherit)d)]}">
+                                        (<field name="implied_invoice_help_email_id" options="{'no_open': True}" />)
+                                    </div>
+                                </div>
+                            </group>
+                        </page>
+                        <page string="Internal Notes" name="internal_notes">
+                            <group>
+                                <field name="notes" colspan="2"/>
+                            </group>
+                            <group col="2">
+                                <group>
+                                    <field name="contract_date"/>
+                                    <field name="term_length"/>
+                                </group>
+                                <group/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+
+        </field>
+    </record>
+
+
+    <record id="cgs_account_view_tree" model="ir.ui.view">
+        <field name="name">res.partner.tree</field>
+        <field name="model">res.partner</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name" optional="show"/>
+                <field name="number" optional="hide"/>
+                <field name="parent_id" optional="hide" string="Parent Account"/>
+                <field name="city" optional="show"/>
+                <field name="state_id" optional="show"/>
+                <field name="country_id" optional="hide"/>
+                <field name="size" optional="show"/>
+                <field name="company_id" string="Book of Business" optional="show"/>
+                <field name="user_id" optional="show"/>
+                <field name="create_date" options="{'format': 'DD/MM/YYYY'}" optional="show"/>
+                <field name="paid_referrer_ids" widget="many2many_tags" optional="hide"/>
+                <field name="active" optional="show"/>
+                <field name="last_reviewed_date" optional="show"/>
+                <field name="last_reviewed_by" optional="show"/>
+                <field name="legacy_id" optional="hide"/>
+                <field name="category_id" string="Tags" widget="many2many_tags" optional="show"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="cgs_account_search" model="ir.ui.view">
+        <field name="name">cgs.account.search</field>
+        <field name="model">res.partner</field>
+        <field name="arch" type="xml">
+            <search string="Accounts">
+                <field name="name"/>
+                <field name="user_id"/>
+                <field name="state_id"/>
+                <field name="number"/>
+                <field name="legacy_id"/>
+                <field name="property_payment_term_id"/>
+                <field name="paid_referrer_ids"/>
+                <field name="category_id" string="Tags"/>
+                <separator/>
+                <filter string="My Accounts" name="my_accounts" domain="[('user_id', '=', uid)]"/>
+                <filter name="last_reviewed_date" string="Last Reviewed Date is empty" domain="[('last_reviewed_date', '=', None)]" />
+                <filter name="last_reviewed_date"
+                        string="Last Reviewed Date is older than 1 year from yesterday"
+                        domain="[('last_reviewed_date', '&lt;=', (context_today() - relativedelta(years=1, days=1)).strftime('%Y-%m-%d'))]" />
+                <separator/>
+                <group expand="0" string="Group By">
+                    <filter name="name" domain="[]" context="{'group_by': 'name'}"/>
+                    <filter name="number" domain="[]" context="{'group_by': 'number'}"/>
+                    <filter name="parent_id" domain="[]" context="{'group_by': 'parent_id'}"/>
+                    <filter name="city" domain="[]" context="{'group_by': 'city'}"/>
+                    <filter name="state_id" domain="[]" context="{'group_by': 'state_id'}"/>
+                    <filter name="country_id" domain="[]" context="{'group_by': 'country_id'}"/>
+                    <filter name="size" domain="[]" context="{'group_by': 'size'}"/>
+                    <filter name="company_id" domain="[]" context="{'group_by': 'company_id'}"/>
+                    <filter name="user_id" domain="[]" context="{'group_by': 'user_id'}"/>
+                    <filter name="create_date" domain="[]" context="{'group_by': 'create_date'}"/>
+                    <filter name="paid_referrer_ids" domain="[]" context="{'group_by': 'paid_referrer_ids'}"/>
+                    <filter name="group_by_category" string="Tags" context="{'group_by': 'category_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+
+    <record id="cgs_account_action" model="ir.actions.act_window">
+        <field name="name">Accounts</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="cgs_account_search"/>
+        <field name="domain">[('cgs_type', '=', 'account')]</field>
+        <field name="context">{'default_is_company': True, 'default_user_id': uid, 'default_cgs_type': 'account',
+                               'default_property_payment_term_id': 1}</field>
+        <field name="view_ids"
+               eval="[(5, 0, 0),
+                          (0, 0, {'view_mode': 'tree', 'view_id': ref('cgs_account_view_tree')}),
+                          (0, 0, {'view_mode': 'form', 'view_id': ref('cgs_account_view_form')})]"/>
+    </record>
+
+    <record id="enable_renewal_comms_action_server" model="ir.actions.server">
+        <field name="name">Enable Renewal Communications</field>
+        <field name="model_id" ref="model_res_partner"/>
+        <field name="binding_model_id" ref="model_res_partner"/>
+        <field name="groups_id" eval="[Command.link(ref('cgs_account.cgs_lead_account_manager'))]"/>
+        <field name="state">code</field>
+        <field name="code">
+            records.write({'renewal_email_enabled': True})
+        </field>
+    </record>
+
+    <record id="disable_renewal_comms_action_server" model="ir.actions.server">
+        <field name="name">Disable Renewal Communications</field>
+        <field name="model_id" ref="model_res_partner"/>
+        <field name="binding_model_id" ref="model_res_partner"/>
+        <field name="groups_id" eval="[Command.link(ref('cgs_account.cgs_lead_account_manager'))]"/>
+        <field name="state">code</field>
+        <field name="code">
+            records.write({'renewal_email_enabled': False})
+        </field>
+    </record>
+
+</odoo>

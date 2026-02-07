@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_cgs_order_wizard_ucc_addon" model="ir.ui.view">
+        <field name="name">cgs.order.wizard.ucc.form</field>
+        <field name="model">cgs.order.wizard.ucc.addon</field>
+        <field name="arch" type="xml">
+            <form string="Add Service">
+                <sheet>
+                    <separator string="Add-Ons"/>
+                    <field name="wizard_id" invisible="True"/>
+                    <field name="addon_selection_ids" widget='one2many'>
+                        <tree editable="bottom" multi_edit="1">
+                            <field name="add_on_name"/>
+                            <field name="search_term"/>
+                            <field name="jurisdiction_ptav_id" domain="[('attribute_id.name', '=', 'Jurisdiction'),
+                                                        ('product_tmpl_id.name', '=', add_on_name)]"/>
+                        </tree>
+                    </field>
+                </sheet>
+                <footer>
+                    <button name="action_previous" string="Previous" type="object"/>
+<!--                    The visibility of the buttons is controlled by the presence of the context variable.
+                        It is invisible when the context variable exists which signifies the lines were added through Add UCC services Button.-->
+                    <button name="action_next" string="Next" type="object" class="btn-primary" invisible="context.get('is_ucc_order_wizard')"/>
+                    <button name="action_create_quote" string="Add to Quote/Order" type="object" class="btn-primary" invisible="not context.get('is_ucc_order_wizard')"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,130 @@
+.o-autocomplete--dropdown {
+    border: 1px solid #ced4da;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+    border-radius: 0 0 4px 4px;
+    background: #fff;
+    padding: 0;
+}
+
+.o-autocomplete--dropdown .dropdown-item {
+    padding: 6px 12px;
+    cursor: pointer;
+}
+
+.o-autocomplete--dropdown .dropdown-item:hover,
+.o-autocomplete--dropdown .dropdown-item.active {
+    background-color: #0f6e7e;
+    color: white;
+}
+
+.o-autocomplete--dropdown .text-muted {
+    font-style: italic;
+    padding-left: 12px;
+}
+
+#audit_container {
+    padding-top: 2rem;
+    min-height: 80px;
+    box-shadow: none;
+    margin-left: 0;
+    justify-content: flex-start;
+}
+
+#audit_container .audit_section {
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 3rem;
+}
+
+#audit_container .oe_stat_button {
+    border-radius: 6px !important;
+    min-width: 200px;
+    font-size: 14px;
+    min-height: 80px;
+    border: 1px solid #ccc;
+    color: white !important;
+    margin-right: 1rem !important;
+}
+
+#audit_container .oe_button_box {
+    margin:0px;
+}
+
+
+.audit-label {
+    font-weight: bold !important;
+    font-size: 2rem !important;
+    margin-left: 1rem !important;
+    display: block;
+}
+
+.audit-status-count {
+    font-size: x-large !important;
+    color: white !important;
+}
+
+#audit_container .oe_stat_button .fa {
+    color: white !important;
+}
+.custom-checkbox {
+    margin-bottom: 8px;
+}
+
+#pre_audit_section .oe_stat_button.ready {
+    background-color: rgba(60, 60, 60, 0.99);
+}
+#pre_audit_section .oe_stat_button.in_progress {
+    background-color: rgba(94, 185, 94, 0.99);
+}
+#pre_audit_section .oe_stat_button.research {
+    background-color: rgba(47, 106, 47, 0.99);
+}
+#pre_audit_section .oe_stat_button.complete {
+    background-color: rgba(76, 19, 110, 0.99);
+}
+#pre_audit_section .oe_stat_button.cancelled {
+    background-color: rgba(246, 144, 50, 0.99);
+}
+#pre_audit_section .oe_stat_button.to_review {
+    background-color: rgba(217, 85, 81, 0.99);
+}
+
+
+#post_audit_section .oe_stat_button.ready {
+    background-color: rgba(60, 60, 60, 0.99);
+}
+#post_audit_section .oe_stat_button.action_required {
+    background-color: rgba(47, 106, 47, 0.99);
+}
+#post_audit_section .oe_stat_button.in_progress {
+    background-color: rgba(94, 185, 94, 0.99);
+}
+#post_audit_section .oe_stat_button.cancelled {
+    background-color: rgba(246, 144, 50, 0.99);
+}
+#post_audit_section .oe_stat_button.complete {
+    background-color: rgba(76, 19, 110, 0.99);
+}
+.o_list_view .o_data_cell.post-audit-service-description{
+    max-width: 18rem !important;
+    white-space: pre-wrap !important;
+}
+label.manager-next-steps-label {
+    font-size: 1.5rem !important;
+}
+div.manager-next-steps {
+    border: 1px solid #c8c8d3;
+    border-radius: 5px;
+    box-shadow: none;
+    background-color: #ffc107;
+}
+.review-wizard td {
+    height: 50px !important;
+}
+.review-wizard tr:has(td label.o_invisible_modifier) {
+    display: none !important;
+}
+.review-ribbon .bg-success {
+    z-index: 1000 !important;
+}
+

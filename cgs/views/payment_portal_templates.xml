@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="cgs_portal_breadcrumb" name="Portal layout : breadcrumb" inherit_id="payment.portal_breadcrumb" priority="20">
+        <xpath expr="//a[@href='/my/home']" position="attributes">
+            <attribute name="href">#</attribute>
+        </xpath>
+    </template>
+
+</odoo>

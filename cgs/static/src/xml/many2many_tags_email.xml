@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-inherit="mail.FieldMany2ManyTagsEmail" t-inherit-mode="extension">
+        <xpath expr="//t[@t-esc='el.display_name']" position="replace">
+            <t t-esc="el.email ? el.email : el.display_name"/>
+        </xpath>
+    </t>
+</templates>

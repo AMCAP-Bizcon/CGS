@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo noupdate="1">
+    <data>
+        <record id="delivery_method_reg_mail_email_pdf" model="cgs.routing.delivery.method">
+            <field name="name">Regular Mail and Email with PDF Link</field>
+            <field name="routing_type">SOP/GOV</field>
+        </record>
+
+        <record id="delivery_method_reg_mail_email_pdf_att" model="cgs.routing.delivery.method">
+            <field name="name">Regular Mail and Email with PDF Link and PDF Attachment</field>
+            <field name="routing_type">SOP/GOV</field>
+        </record>
+
+        <record id="delivery_method_email_pdf_att" model="cgs.routing.delivery.method">
+            <field name="name">Email Only with PDF Link and PDF Attachment</field>
+            <field name="routing_type">SOP/GOV</field>
+        </record>
+
+        <record id="delivery_method_email_pdf" model="cgs.routing.delivery.method">
+            <field name="name">Email Only with PDF Link</field>
+            <field name="routing_type">SOP/GOV</field>
+        </record>
+
+        <record id="delivery_method_scan_upload" model="cgs.routing.delivery.method">
+            <field name="name">Scan and Upload image into BEACON Only</field>
+            <field name="routing_type">SOP/GOV</field>
+        </record>
+
+        <record id="delivery_method_fedex_saver_email_pdf" model="cgs.routing.delivery.method">
+            <field name="name">FedEx Saver and Email with PDF Link</field>
+            <field name="routing_type">SOP/GOV</field>
+        </record>
+
+        <record id="delivery_method_fedex_ground_email_pdf" model="cgs.routing.delivery.method">
+            <field name="name">FedEx Ground and Email with PDF Link</field>
+            <field name="routing_type">SOP/GOV</field>
+        </record>
+
+        <record id="delivery_method_fedex_overnight_email_pdf" model="cgs.routing.delivery.method">
+            <field name="name">FedEx Standard Overnight and Email with PDF Link</field>
+            <field name="routing_type">SOP/GOV</field>
+        </record>
+
+        <record id="delivery_method_ups_nextday_saver_email_pdf" model="cgs.routing.delivery.method">
+            <field name="name">UPS Next Day Air Saver and Email with PDF Link</field>
+            <field name="routing_type">SOP/GOV</field>
+        </record>
+
+        <record id="delivery_method_ups_nextday_email_pdf" model="cgs.routing.delivery.method">
+            <field name="name">UPS Next Day Air and Email with PDF Link</field>
+            <field name="routing_type">SOP/GOV</field>
+        </record>
+
+        <record id="delivery_method_fedex_saver" model="cgs.routing.delivery.method">
+            <field name="name">FedEx Saver Only</field>
+            <field name="routing_type">SOP/GOV</field>
+        </record>
+
+        <record id="delivery_method_reg_mail" model="cgs.routing.delivery.method">
+            <field name="name">Regular Mail Only</field>
+            <field name="routing_type">SOP/GOV</field>
+        </record>
+
+        <record id="delivery_method_certified_mail_email_pdf" model="cgs.routing.delivery.method">
+            <field name="name">Certified Mail and Email with PDF Link</field>
+            <field name="routing_type">SOP/GOV</field>
+        </record>
+
+        <record id="delivery_method_fedex_intl_email_pdf" model="cgs.routing.delivery.method">
+            <field name="name">FedEx International and Email with PDF Link</field>
+            <field name="routing_type">SOP/GOV</field>
+        </record>
+
+        <record id="delivery_method_priority_mail_confirm" model="cgs.routing.delivery.method">
+            <field name="name">Priority Mail With Delivery Confirmation</field>
+            <field name="routing_type">SOP/GOV</field>
+        </record>
+
+        <record id="delivery_method_priority_mail_confirm_email_pdf" model="cgs.routing.delivery.method">
+            <field name="name">Priority Mail With Delivery Confirmation and Email with PDF Link</field>
+            <field name="routing_type">SOP/GOV</field>
+        </record>
+
+        <record id="delivery_method_priority_mail_email_pdf" model="cgs.routing.delivery.method">
+            <field name="name">Priority Mail and Email with PDF Link</field>
+            <field name="routing_type">SOP/GOV</field>
+        </record>
+
+        <record id="delivery_method_email" model="cgs.routing.delivery.method">
+            <field name="name">Email</field>
+            <field name="routing_type">Invoicing</field>
+        </record>
+    </data>
+</odoo>

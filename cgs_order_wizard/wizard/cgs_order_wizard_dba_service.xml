@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_cgs_order_wizard_dba_service" model="ir.ui.view">
+        <field name="name">cgs.order.wizard.dba.service.form</field>
+        <field name="model">cgs.order.wizard.dba.service</field>
+        <field name="arch" type="xml">
+            <form string="Quote Builder DBA service">
+                    <header>
+                        <field name="state" widget="statusbar" options="{'clickable': '1'}"/>
+                    </header>
+                        <sheet>
+                            <group>
+                                <field name="service" options='{"no_create": True}'/>
+                            </group>
+
+                            <group colspan="2">
+                                <group col="1">
+                                    <field name="name" />
+                                    <field name="show_publication_button" invisible="1"/>
+                                    <field name="publication" attrs="{'invisible' : [('show_publication_button', '=', False)]}"/>
+                                </group>
+                                <group col="2">
+                                    <field name="valid_sub_jurisdiction_ids" invisible="1"/>
+                                    <field name="valid_jurisdiction_type_ids" invisible="1"/>
+                                    <field name="prod_tmpl_jurisdiction_enabled" invisible="1"/>
+                                    <field name="prod_tmpl_jurisdiction_type_enabled" invisible="1"/>
+                                    <field name="prod_tmpl_sub_jurisdiction_enabled" invisible="1"/>
+                                    <field name="is_multiple_jurisdiction_selected" invisible="1"/>
+                                    <field name="jurisdiction_id" widget="many2many_tags" domain="[('attribute_id.name', '=', 'Jurisdiction'),
+                                                    ('product_tmpl_id', '=', service)]" options='{"no_quick_create": True,"no_create": True}'  attrs="{'required':[('prod_tmpl_jurisdiction_enabled', '==', True)]}"/>
+                                    <field name="jurisdiction_type_id" domain="[('id', 'in', valid_jurisdiction_type_ids)]" options='{"no_create": True}'
+                                           attrs="{ 'invisible' : [('is_multiple_jurisdiction_selected', '=', True)], 'required':[('prod_tmpl_jurisdiction_type_enabled', '==', True), ('is_multiple_jurisdiction_selected', '==', False)]}"/>
+                                    <field name="default_jurisdiction_type" attrs="{'invisible' : [('is_multiple_jurisdiction_selected', '=', False)]}" readonly="1"/>
+                                    <field name="sub_jurisdiction_id" domain="[('id', 'in', valid_sub_jurisdiction_ids)]" options='{"no_create": True}' attrs="{'invisible' : [('is_multiple_jurisdiction_selected', '=', True)], 'required':[('prod_tmpl_sub_jurisdiction_enabled', '==', True),('is_multiple_jurisdiction_selected', '==', False)]}"/>
+                                    <field name="default_sub_jurisdiction" attrs="{'invisible' : [('is_multiple_jurisdiction_selected', '=', False)]}" readonly="1"/>
+                                </group>
+                            </group>
+                            <group>
+                                <button name="action_create_line_items" string="Create Line Items" class="oe_stat_button" type="object"
+                                    style="color: #16666f !important;"/>
+                            </group>
+                            <group>
+                                <field name="line_items" nolabel="1" confirmOnDelete="1">
+                                    <tree editable="bottom" create="false">
+                                        <field name="valid_sub_jurisdiction_ids" invisible="1"/>
+                                        <field name="valid_jurisdiction_type_ids" invisible="1"/>
+                                        <field name="prod_tmpl_jurisdiction_enabled" invisible="1"/>
+                                        <field name="prod_tmpl_jurisdiction_type_enabled" invisible="1"/>
+                                        <field name="prod_tmpl_sub_jurisdiction_enabled" invisible="1"/>
+                                        <field name="service" readonly="1"/>
+                                        <field name="name" />
+                                        <field name="jurisdiction_id" domain="[('attribute_id.name', '=', 'Jurisdiction'),
+                                                    ('product_tmpl_id', '=', service)]" options='{"no_quick_create": True,"no_create": True}'  attrs="{'required':[('prod_tmpl_jurisdiction_enabled', '==', True)]}"/>
+                                        <field name="jurisdiction_type_id" domain="[('id', 'in', valid_jurisdiction_type_ids)]" options='{"no_create": True}'/>
+                                        <field name="sub_jurisdiction_id" domain="[('id', 'in', valid_sub_jurisdiction_ids)]" options='{"no_create": True}'/>
+                                        <field name="show_publication_button" invisible="1"/>
+                                        <field name="publication" attrs="{'invisible' : [('show_publication_button', '=', False)]}"/>
+                                    </tree>
+                                </field>
+                            </group>
+                        </sheet>
+                    <footer>
+                        <button name="action_previous" string="Previous" type="object"/>
+                        <button name="action_create_quote" string="Create Quote" type="object" class="btn-primary"/>
+                        <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,302 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data noupdate="0">
+
+        <!-- ===== Fulfillment Boat Exception Email (CS) ===== -->
+        <record id="mail_template_fulfillment_exception_boat_cs" model="mail.template">
+            <field name="name">Fulfillment Boat: Exception Email (CS)</field>
+            <field name="model_id" ref="cgs_fulfillment.model_cgs_fulfillment_boat"/>
+            <field name="subject">[{{ object.order_id_right_index }}] Action Required for {{ object.order_id.ro_ordered_for_id.name }}</field>
+            <field name="email_from">{{ object.ordered_by_account_from_email_address }}</field>
+            <field name="reply_to">{{ object.ordered_by_account_from_email_address }}</field>
+            <field name="email_to">{{ object.ordered_for_account_primary_contact_email }}</field>
+            <field name="email_cc">{{ object.ordered_by_account_support_contact_email }}</field>
+            <field name="body_html" type="html">
+                <div class="emailBodyWrapper">
+                    <table role="presentation" border="0" cellpadding="0" cellspacing="0" class="emailTemplateContent">
+                        <thead>
+                            <tr>
+                                <th>
+                                    <img t-att-src="'%s/cgs/static/src/img/corpcreations_logo.png' % (object.get_base_url())"
+                                         t-att-alt="'Computershare Logo'"
+                                         style="max-height: 60px;"/>
+                                </th>
+                            </tr>
+                            <tr>
+                                <th><h1>Info Needed to Complete Your Order</h1></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <p>Hi <strong><t t-out="object.ordered_for_account_primary_contact_name"/></strong>,</p>
+                                    <p>Your order for <strong><t t-out="object.entity_id.name"/></strong> in 
+                                       <strong><t t-out="object.entity_unit_jurisdiction_id.display_name"/></strong> requires additional action.</p>
+                                    <p>In order to complete this order as quickly as possible, 
+                                       <strong><span id="EXCEPTION_REASON"><t t-out="exception_reason"/></span></strong>.</p>
+                                    <p>Thank you for letting us serve you.</p>
+                                    <br />
+                                    <p><t t-out="object.order_id.ro_ordered_by_id.parent_name"/></p>
+                                    <br />
+                                    <p>We know things get busy, especially as you launch the business of your dreams. 
+                                       We are here to help. In order to avoid cancellations or additional fees, please respond to this email ASAP.</p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p class="text-center">
+                        Need help?
+                        <t t-if="object.ordered_by_account_support_contact_phone">
+                            Contact: Phone: 
+                            <a t-attf-href="tel:{{object.ordered_by_account_support_contact_phone}}">
+                                <t t-out="object.ordered_by_account_support_contact_phone"/>
+                            </a> or 
+                        </t>
+                        Email: 
+                        <a t-attf-href="mailto:{{object.ordered_by_account_support_contact_email}}">
+                            <t t-out="object.ordered_by_account_support_contact_email"/>
+                        </a>
+                    </p>
+                    <p class="text-center small">
+                        <strong>
+                            Powered by Corporate Creations, a Computershare Company, in Partnership with 
+                            <t t-out="object.order_id.ro_ordered_by_id.parent_id.display_name"/>
+                        </strong>
+                    </p>
+                    <hr/>
+                    <p>
+                        For internal use: <br/>
+                        Customer Email: <t t-out="object.ordered_for_account_primary_contact_email"/><br/>
+                        Reference Number: <t t-out="object.order_id_right_index"/>
+                    </p>
+                    <hr/>
+                </div>
+            </field>
+            <field name="lang">en_US</field>
+            <field name="auto_delete" eval="True"/>
+        </record>
+
+        <!-- ===== Fulfillment DBA Exception Email (CS) ===== -->
+        <record id="mail_template_fulfillment_exception_dba_cs" model="mail.template">
+            <field name="name">Fulfillment DBA: Exception Email (CS)</field>
+            <field name="model_id" ref="cgs_fulfillment.model_cgs_fulfillment_dba"/>
+            <field name="subject">[{{ object.order_id_right_index }}] Action Required for {{ object.order_id.ro_ordered_for_id.name }}</field>
+            <field name="email_from">{{ object.ordered_by_account_from_email_address }}</field>
+            <field name="reply_to">{{ object.ordered_by_account_from_email_address }}</field>
+            <field name="email_to">{{ object.ordered_for_account_primary_contact_email }}</field>
+            <field name="email_cc">{{ object.ordered_by_account_support_contact_email }}</field>
+            <field name="body_html" type="html">
+                <div class="emailBodyWrapper">
+                    <table role="presentation" border="0" cellpadding="0" cellspacing="0" class="emailTemplateContent">
+                        <thead>
+                            <tr>
+                                <th>
+                                    <img t-att-src="'%s/cgs/static/src/img/corpcreations_logo.png' % (object.get_base_url())"
+                                         t-att-alt="'Computershare Logo'"
+                                         style="max-height: 60px;"/>
+                                </th>
+                            </tr>
+                            <tr>
+                                <th><h1>Info Needed to Complete Your Order</h1></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <p>Hi <strong><t t-out="object.ordered_for_account_primary_contact_name"/></strong>,</p>
+                                    <p>Your order for <strong><t t-out="object.entity_id.name"/></strong> in 
+                                       <strong><t t-out="object.entity_unit_jurisdiction_id.display_name"/></strong> requires additional action.</p>
+                                    <p>In order to complete this order as quickly as possible, 
+                                       <strong><span id="EXCEPTION_REASON"><t t-out="exception_reason"/></span></strong>.</p>
+                                    <p>Thank you for letting us serve you.</p>
+                                    <br />
+                                    <p><t t-out="object.order_id.ro_ordered_by_id.parent_name"/></p>
+                                    <br />
+                                    <p>We know things get busy, especially as you launch the business of your dreams. 
+                                       We are here to help. In order to avoid cancellations or additional fees, please respond to this email ASAP.</p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p class="text-center">
+                        Need help?
+                        <t t-if="object.ordered_by_account_support_contact_phone">
+                            Contact: Phone: 
+                            <a t-attf-href="tel:{{object.ordered_by_account_support_contact_phone}}">
+                                <t t-out="object.ordered_by_account_support_contact_phone"/>
+                            </a> or 
+                        </t>
+                        Email: 
+                        <a t-attf-href="mailto:{{object.ordered_by_account_support_contact_email}}">
+                            <t t-out="object.ordered_by_account_support_contact_email"/>
+                        </a>
+                    </p>
+                    <p class="text-center small">
+                        <strong>
+                            Powered by Corporate Creations, a Computershare Company, in Partnership with 
+                            <t t-out="object.order_id.ro_ordered_by_id.parent_id.display_name"/>
+                        </strong>
+                    </p>
+                    <hr/>
+                    <p>
+                        For internal use: <br/>
+                        Customer Email: <t t-out="object.ordered_for_account_primary_contact_email"/><br/>
+                        Reference Number: <t t-out="object.order_id_right_index"/>
+                    </p>
+                    <hr/>
+                </div>
+            </field>
+            <field name="lang">en_US</field>
+            <field name="auto_delete" eval="True"/>
+        </record>
+
+        <!-- ===== Fulfillment Unit Exception Email (CS) ===== -->
+        <record id="mail_template_fulfillment_exception_unit_cs" model="mail.template">
+            <field name="name">Fulfillment Unit: Exception Email (CS)</field>
+            <field name="model_id" ref="cgs_fulfillment.model_cgs_fulfillment_unit"/>
+            <field name="subject">[{{ object.order_id_right_index }}] Action Required for {{ object.order_id.ro_ordered_for_id.name }}</field>
+            <field name="email_from">{{ object.ordered_by_account_from_email_address }}</field>
+            <field name="reply_to">{{ object.ordered_by_account_from_email_address }}</field>
+            <field name="email_to">{{ object.ordered_for_account_primary_contact_email }}</field>
+            <field name="email_cc">{{ object.ordered_by_account_support_contact_email }}</field>
+            <field name="body_html" type="html">
+                <div class="emailBodyWrapper">
+                    <table role="presentation" border="0" cellpadding="0" cellspacing="0" class="emailTemplateContent">
+                        <thead>
+                            <tr>
+                                <th>
+                                    <img t-att-src="'%s/cgs/static/src/img/corpcreations_logo.png' % (object.get_base_url())"
+                                         t-att-alt="'Computershare Logo'"
+                                         style="max-height: 60px;"/>
+                                </th>
+                            </tr>
+                            <tr>
+                                <th><h1>Info Needed to Complete Your Order</h1></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <p>Hi <strong><t t-out="object.ordered_for_account_primary_contact_name"/></strong>,</p>
+                                    <p>Your order for <strong><t t-out="object.entity_id.name"/></strong> in 
+                                       <strong><t t-out="object.entity_unit_jurisdiction_id.display_name"/></strong> requires additional action.</p>
+                                    <p>In order to complete this order as quickly as possible,  
+                                       <strong><span id="EXCEPTION_REASON"><t t-out="exception_reason"/></span></strong>.</p>
+                                    <p>Thank you for letting us serve you.</p>
+                                    <br />
+                                    <p><t t-out="object.order_id.ro_ordered_by_id.parent_name"/></p>
+                                    <br />
+                                    <p>We know things get busy, especially as you launch the business of your dreams. 
+                                       We are here to help. In order to avoid cancellations or additional fees, please respond to this email ASAP.</p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p class="text-center">
+                        Need help?
+                        <t t-if="object.ordered_by_account_support_contact_phone">
+                            Contact: Phone: 
+                            <a t-attf-href="tel:{{object.ordered_by_account_support_contact_phone}}">
+                                <t t-out="object.ordered_by_account_support_contact_phone"/>
+                            </a> or 
+                        </t>
+                        Email: 
+                        <a t-attf-href="mailto:{{object.ordered_by_account_support_contact_email}}">
+                            <t t-out="object.ordered_by_account_support_contact_email"/>
+                        </a>
+                    </p>
+                    <p class="text-center small">
+                        <strong>
+                            Powered by Corporate Creations, a Computershare Company, in Partnership with 
+                            <t t-out="object.order_id.ro_ordered_by_id.parent_id.display_name"/>
+                        </strong>
+                    </p>
+                    <hr/>
+                    <p>
+                        For internal use: <br/>
+                        Customer Email: <t t-out="object.ordered_for_account_primary_contact_email"/><br/>
+                        Reference Number: <t t-out="object.order_id_right_index"/>
+                    </p>
+                    <hr/>
+                </div>
+            </field>
+            <field name="lang">en_US</field>
+            <field name="auto_delete" eval="True"/>
+        </record>
+
+        <!-- ===== Fulfillment UCC Exception Email (CS) ===== -->
+        <record id="mail_template_fulfillment_exception_ucc_cs" model="mail.template">
+            <field name="name">Fulfillment UCC: Exception Email (CS)</field>
+            <field name="model_id" ref="cgs_fulfillment.model_cgs_fulfillment_ucc"/>
+            <field name="subject">[{{ object.order_id_right_index }}] Action Required for {{ object.order_id.ro_ordered_for_id.name }}</field>
+            <field name="email_from">{{ object.ordered_by_account_from_email_address }}</field>
+            <field name="reply_to">{{ object.ordered_by_account_from_email_address }}</field>
+            <field name="email_to">{{ object.ordered_for_account_primary_contact_email }}</field>
+            <field name="email_cc">{{ object.ordered_by_account_support_contact_email }}</field>
+            <field name="body_html" type="html">
+                <div class="emailBodyWrapper">
+                    <table role="presentation" border="0" cellpadding="0" cellspacing="0" class="emailTemplateContent">
+                        <thead>
+                            <tr>
+                                <th>
+                                    <img t-att-src="'%s/cgs/static/src/img/corpcreations_logo.png' % (object.get_base_url())"
+                                         t-att-alt="'Computershare Logo'"
+                                         style="max-height: 60px;"/>
+                                </th>
+                            </tr>
+                            <tr>
+                                <th><h1>Info Needed to Complete Your Order</h1></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <p>Hi <strong><t t-out="object.ordered_for_account_primary_contact_name"/></strong>,</p>
+                                    <p>Your order for <strong><t t-out="object.entity_id.name"/></strong> in 
+                                       <strong><t t-out="object.entity_unit_jurisdiction_id.display_name"/></strong> requires additional action.</p>
+                                    <p>In order to complete this order as quickly as possible, 
+                                       <strong><span id="EXCEPTION_REASON"><t t-out="exception_reason"/></span></strong>.</p>
+                                    <p>Thank you for letting us serve you.</p>
+                                    <br />
+                                    <p><t t-out="object.order_id.ro_ordered_by_id.parent_name"/></p>
+                                    <br />
+                                    <p>We know things get busy, especially as you launch the business of your dreams. 
+                                       We are here to help. In order to avoid cancellations or additional fees, please respond to this email ASAP.</p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p class="text-center">
+                        Need help?
+                        <t t-if="object.ordered_by_account_support_contact_phone">
+                            Contact: Phone: 
+                            <a t-attf-href="tel:{{object.ordered_by_account_support_contact_phone}}">
+                                <t t-out="object.ordered_by_account_support_contact_phone"/>
+                            </a> or 
+                        </t>
+                        Email: 
+                        <a t-attf-href="mailto:{{object.ordered_by_account_support_contact_email}}">
+                            <t t-out="object.ordered_by_account_support_contact_email"/>
+                        </a>
+                    </p>
+                    <p class="text-center small">
+                        <strong>
+                            Powered by Corporate Creations, a Computershare Company, in Partnership with 
+                            <t t-out="object.order_id.ro_ordered_by_id.parent_id.display_name"/>
+                        </strong>
+                    </p>
+                    <hr/>
+                    <p>
+                        For internal use: <br/>
+                        Customer Email: <t t-out="object.ordered_for_account_primary_contact_email"/><br/>
+                        Reference Number: <t t-out="object.order_id_right_index"/>
+                    </p>
+                    <hr/>
+                </div>
+            </field>
+            <field name="lang">en_US</field>
+            <field name="auto_delete" eval="True"/>
+        </record>
+
+    </data>
+</odoo>

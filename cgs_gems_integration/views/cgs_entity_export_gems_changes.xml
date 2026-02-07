@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+<odoo>
+    <record id="action_export_entity_changes_gems" model="ir.actions.act_url">
+        <field name="name">Export for Entity Changes for GEMS</field>
+        <field name="url">/export/entity/changes/gems</field>
+        <field name="target">self</field>
+    </record>
+</odoo>

@@ -1,0 +1,133 @@
+<?xml version="1.0"?>
+<odoo>
+    <record id="view_product_product_list_inherit" model="ir.ui.view">
+        <field name="name">Product Variant List View Custom</field>
+        <field name="model">product.product</field>
+        <field name="inherit_id" ref="product.product_product_tree_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//tree" position="attributes">
+                <attribute name="js_class">button_in_tree</attribute>
+                <attribute name="delete">false</attribute>
+            </xpath>
+            <xpath expr="//field[@name='name']" position="attributes">
+                <attribute name="string">Product</attribute>
+            </xpath>
+            <xpath expr="//field[@name='type']" position="attributes">
+                <attribute name="string">Product Type</attribute>
+            </xpath>
+            <xpath expr="//field[@name='default_code']" position="replace"/>
+            <xpath expr="//field[@name='qty_available']" position="replace"/>
+            <xpath expr="//field[@name='virtual_available']" position="replace"/>
+            <xpath expr="//field[@name='barcode']" position="replace"/>
+            <field name="name" position="after">
+                <field name="jurisdiction_name"/>
+                <field name="sub_jurisdiction_name" optional="hide"/>
+                <field name="jurisdiction_type_name" optional="hide"/>
+                <field name="entity_type_name" string="Entity Type" optional="show"/>
+                <field name="filing_speed_name" string="Filing Speed" optional="show"/>
+            </field>
+            <xpath expr="//field[@name='product_template_variant_value_ids']" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </xpath>
+            <xpath expr="//field[@name='standard_price']" position="attributes">
+                <attribute name="optional"/>
+            </xpath>
+            <xpath expr="//field[@name='lst_price']" position="attributes">
+                <attribute name="optional"/>
+            </xpath>
+            <field name="standard_price" position="after">
+                <field name="tat" optional="hide"/>
+            </field>
+        </field>
+    </record>
+    <record id="view_product_product_form" model="ir.ui.view">
+        <field name="name">product.product.form</field>
+        <field name="model">product.product</field>
+        <field name="inherit_id" ref="product.product_normal_form_view"/>
+        <field name="arch" type="xml">
+            <group name="group_standard_price" position="inside">
+                <field name="tat"/>
+            </group>
+            <group name="group_general" position="inside">
+                <field name="is_ar_filing" invisible="1"/>
+                <field name="ar_filing_state_requirements" readonly="0" attrs="{'invisible': [('is_ar_filing', '=', False)]}"/>
+                <field name="ar_filing_state_req_notes" readonly="0" attrs="{'invisible': [('is_ar_filing', '=', False)]}"/>
+                <field name="ar_custom_fee_one" readonly="0" attrs="{'invisible': [('is_ar_filing', '=', False)]}"/>
+                <field name="ar_custom_fee_one_notes" readonly="0" attrs="{'invisible': [('is_ar_filing', '=', False)]}"/>
+                <field name="ar_variant_filing_state_fee" readonly="0" attrs="{'invisible': [('is_ar_filing', '=', False)]}"/>
+                <field name="ar_variant_filing_state_fee_notes" readonly="0" attrs="{'invisible': [('is_ar_filing', '=', False)]}"/>
+                <field name="ar_variant_filing_state_tax_fee" readonly="0" attrs="{'invisible': [('is_ar_filing', '=', False)]}"/>
+                <field name="ar_variant_filing_state_convenience_fee" readonly="0" attrs="{'invisible': [('is_ar_filing', '=', False)]}"/>
+                <field name="ar_variant_filing_state_penalty" readonly="0" attrs="{'invisible': [('is_ar_filing', '=', False)]}"/>
+            </group>
+        </field>
+    </record>
+    <record id="action_cgs_vendor_pricelist_wizard" model="ir.actions.server">
+        <field name="name">Generate Vendor Pricelists</field>
+        <field name="model_id" ref="model_product_product"/>
+        <field name="binding_model_id" ref="model_product_product"/>
+        <field name="binding_type">action</field>
+        <field name="state">code</field>
+        <field name="code">
+            action = {
+                'type': 'ir.actions.act_window',
+                'name': 'Configure Pricelist Rules',
+                'res_model': 'cgs.vendor.pricelist.wizard',
+                'view_mode': 'form',
+                'target': 'new',
+                'context': {
+                    'default_product_variant_ids': env.context.get('active_ids')
+                }
+            }
+        </field>
+    </record>
+    <record id="product.action_product_price_list_report" model="ir.actions.server">
+        <field name="groups_id" eval="[Command.set([ref('sales_team.group_sale_manager'), ref('base.group_system')])]"/>
+    </record>
+    <record id="view_product_product_search_inherit" model="ir.ui.view">
+        <field name="name">Product Variant List View Search</field>
+        <field name="model">product.product</field>
+        <field name="inherit_id" ref="product.product_search_form_view"/>
+        <field name="arch" type="xml">
+            <field name="name" position="after">
+                <field name="jurisdiction_id" domain="[('attribute_id.name', '=', 'Jurisdiction')]"/>
+                <field name="jurisdiction_id" domain="[('attribute_id.name', '=', 'Jurisdiction')]" string="Jurisdiction Including Empty" filter_domain="['|', ('jurisdiction_id', '=', False), ('jurisdiction_id', 'ilike' if self == raw_value else '=', raw_value)]"/>
+                <field name="sub_jurisdiction_id" domain="[('attribute_id.name', '=', 'Sub Jurisdiction')]"/>
+                <field name="sub_jurisdiction_id" domain="[('attribute_id.name', '=', 'Sub Jurisdiction')]" string="Sub Jurisdiction Including Empty" filter_domain="['|', ('sub_jurisdiction_id', '=', False), ('sub_jurisdiction_id', 'ilike' if self == raw_value else '=', raw_value)]"/>
+                <field name="jurisdiction_type_id" domain="[('attribute_id.name', '=', 'Jurisdiction Type')]"/>
+                <field name="jurisdiction_type_id" domain="[('attribute_id.name', '=', 'Jurisdiction Type')]" string="Jurisdiction Type Including Empty" filter_domain="['|', ('jurisdiction_type_id', '=', False), ('jurisdiction_type_id', 'ilike' if self == raw_value else '=', raw_value)]"/>
+                <field name="filing_speed_name" string="Filing Speed"/>
+                <field name="filing_speed_name" string="Filing Speed Including Empty" filter_domain="['|', ('filing_speed_name', '=', ''), ('filing_speed_name', 'ilike', self)]"/>
+                <field name="entity_type_name" string="Entity Type"/>
+                <field name="entity_type_name" string="Entity Type Including Empty" filter_domain="['|', ('entity_type_name', '=', ''), ('entity_type_name', 'ilike', self)]"/>
+            </field>
+            <xpath expr="//filter[@name='categ_id']" position="after">
+                <filter name="product_tmpl_id" string="Product" domain="[]" context="{'group_by': 'product_tmpl_id'}"/>
+                <filter name="jurisdiction_id" string="Jurisdiction" domain="[]" context="{'group_by': 'jurisdiction_id'}"/>
+                <filter name="jurisdiction_type_id" string="Jurisdiction Type" domain="[]" context="{'group_by': 'jurisdiction_type_id'}"/>
+                <filter name="filing_speed_name" string="Filing Speed" domain="[]" context="{'group_by': 'filing_speed_name'}"/>
+            </xpath>
+            <xpath expr="//filter[@name='inactive']" position="after">
+                <separator/>
+                <filter string="Routine" name="routine" domain="[('filing_speed_name', '=', 'Routine')]"/>
+                <filter string="Expedited" name="expedited" domain="[('filing_speed_name', '=', 'Expedited')]"/>
+                <separator/>
+                <filter string="Corp" name="filter_corp_product" domain="[('entity_type_name', '=', 'Corp')]"/>
+                <filter string="LLC" name="filter_llc_product" domain="[('entity_type_name', '=', 'LLC')]"/>
+                <filter string="LP" name="filter_lp_product" domain="[('entity_type_name', '=', 'LP')]"/>
+                <filter string="Nonprofit" name="filter_nonprofit_product" domain="[('entity_type_name', '=', 'Nonprofit')]"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="product_product_tree_view_delete_form" model="ir.ui.view">
+        <field name="name">Product Variant List View Custom Delete</field>
+        <field name="model">product.product</field>
+        <field name="inherit_id" ref="cgs.view_product_product_list_inherit"/>
+        <field name="groups_id" eval="[Command.set([ref('sales_team.group_sale_manager'), ref('base.group_system')])]"/>
+        <field name="arch" type="xml">
+            <xpath expr="//tree" position="attributes">
+                <attribute name="delete">true</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

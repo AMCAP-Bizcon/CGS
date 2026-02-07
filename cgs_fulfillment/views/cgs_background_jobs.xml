@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_cgs_background_jobs_tree" model="ir.ui.view">
+            <field name="name">cgs.background.jobs.tree</field>
+            <field name="model">cgs.background.jobs</field>
+            <field name="arch" type="xml">
+            <tree create="false" edit="false" default_order="create_date desc">
+                <field name="name"/>
+                <field name="order_id"/>
+                <field name="account_id"/>
+                <field name="total_execution_time"/>
+                <field name="status" optional="hide"/>
+                <field name="exception_message" optional="hide"/>
+                <field name="create_date" optional="hide"/>
+                <field name="date_done" optional="hide"/>
+            </tree>
+            </field>
+        </record>
+
+        <record id="view_cgs_background_jobs_form" model="ir.ui.view">
+            <field name="name">cgs.background.jobs.form</field>
+            <field name="model">cgs.background.jobs</field>
+            <field name="arch" type="xml">
+                <form>
+                    <group>
+                        <group col="1">
+                            <field name="name"/>
+                            <field name="order_id"/>
+                            <field name="account_id"/>
+                        </group>
+                        <group col="2">
+                            <field name="total_execution_time"/>
+                            <field name="status"/>
+                            <label for="exception_message" groups="!base.group_system" attrs="{'invisible': [('status', '!=', 'failed')]}">Exception Message</label>
+                            <span attrs="{'invisible': [('status', '!=', 'failed')]}" class="o_field_widget" groups="!base.group_system">
+                                There was system error on this job. The message has been sent to the engineering team with more specific details to troubleshoot.
+                            </span>
+                            <field name="exception_message" groups="base.group_system"/>
+                            <field name="create_date"/>
+                            <field name="date_done"/>
+                        </group>
+                    </group>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="act_open_cgs_background_jobs_view">
+            <field name="name">Background Jobs</field>
+            <field name="res_model">cgs.background.jobs</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[]</field>
+        </record>
+
+        <menuitem id="menu_cgs_background_jobs"
+                  web_icon="code_backend_theme,static/src/img/icons/Dashboards.png"
+                  name="Background Jobs"
+                  sequence="700" action="act_open_cgs_background_jobs_view"/>
+
+    </data>
+</odoo>

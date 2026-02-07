@@ -1,0 +1,19 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_cgs_entity,access_cgs_entity,model_cgs_entity,base.group_user,1,1,1,1
+access_cgs_entity_dba,access_cgs_entity_dba,model_cgs_entity_dba,base.group_user,1,1,1,1
+access_cgs_entity_evidence,access_cgs_entity_evidence,model_cgs_entity_evidence,base.group_user,1,1,1,1
+access_cgs_entity_governance,access_cgs_entity_governance,model_cgs_entity_governance,base.group_user,1,1,1,1
+access_cgs_entity_ownership_classification,access_cgs_entity_ownership_classification,model_cgs_entity_ownership_classification,base.group_user,1,1,1,1
+access_cgs_entity_ownership,access_cgs_entity_ownership,model_cgs_entity_ownership,base.group_user,1,1,1,1
+access_cgs_entity_unit,access_cgs_entity_unit,model_cgs_entity_unit,base.group_user,1,1,1,1
+access_cgs_boat,access_cgs_boat,model_cgs_boat,base.group_user,1,1,1,1
+access_cgs_evidence_attachment_util,access_cgs_evidence_attachment_util,model_cgs_evidence_attachment_util,base.group_system,1,1,1,1
+cgs_entity.access_cgs_quote_reminder,access_cgs_quote_reminder,cgs_entity.model_cgs_quote_reminder,base.group_system,1,1,1,1
+cgs_entity.access_cgs_entity_notice,access_cgs_entity_notice,cgs_entity.model_cgs_entity_notice,base.group_system,1,1,1,1
+cgs_entity.access_cgs_entity_notice_user,access_cgs_entity_notice_user  ,cgs_entity.model_cgs_entity_notice,base.group_user,1,0,0,0
+cgs_entity.access_cgs_renewal_update,access_cgs_renewal_update,cgs_entity.model_cgs_renewal_update,base.group_user,1,1,1,1
+cgs_entity.access_cgs_unit_update_wizard,access_cgs_unit_update_wizard,cgs_entity.model_cgs_unit_update_wizard,base.group_user,1,1,1,1
+access_cgs_automation_result,access_cgs_automation_result,model_cgs_automation_result,base.group_user,1,1,1,1
+access_cgs_entity_supporting_document,access_cgs_entity_supporting_document,model_cgs_entity_supporting_document,base.group_user,1,1,1,1
+access_cgs_bill_group,access_cgs_bill_group,model_cgs_bill_group,base.group_user,1,1,1,1
+access_cgs_invoice_type,access_cgs_invoice_type,model_cgs_invoice_type,base.group_user,1,1,1,1

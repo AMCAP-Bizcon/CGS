@@ -1,0 +1,84 @@
+<odoo>
+    <record id="email_template_fulfillment_email_evidence" model="mail.template">
+        <field name="name">Evidence: Send by email</field>
+        <field name="model_id" ref="cgs_fulfillment.model_cgs_fulfillment_email_evidence"/>
+        <field name="subject">{{ ctx['company_id'] }} - Evidence for {{ ctx['entity_name'] }} {{ ctx['order_id'] }}</field>
+        <field name="email_from">{{ ctx['email_from'] }}</field>
+        <field name="email_to">{{ ctx['email_to'] }}</field>
+        <field name="email_cc">{{ ctx['email_cc'] }}</field>
+        <field name="body_html" type="html">
+<!--            <div>-->
+<!--                Hello-->
+<!--            </div>-->
+<!--            <html>-->
+                <head>
+                    <style>
+
+                        .center {
+                        text-align: center;
+                        }
+
+                        body {
+                        font-family: "Tahoma";
+                        font-size: 14px;
+                        color: rgb(68,68,68);
+                        }
+
+                        table {
+                        min-width: 500px;
+                        margin: auto;
+                        border:1px solid black;
+                        }
+
+                        th, td {
+                        margin: auto;
+                        border:1px solid black;
+                        padding: 10px;
+                        max-width: 400px;
+                        }
+                    </style>
+                </head>
+                <body>
+                    <div>
+                        <p>
+                            Please find the completed items for order <t t-out="ctx.get('order_id')"></t> attached.
+                        </p>
+                    </div>
+                    <div class="center">
+
+                        <table>
+                            <tr>
+                                <th>Item</th>
+                                <th>Jurisdiction</th>
+                                <th>Document(s) attached</th>
+                            </tr>
+                            <t t-set="fulfillment_items" t-value="ctx.get('fulfillment_items')"></t>
+                            <t t-foreach="fulfillment_items" t-as="workflow">
+                                <tr>
+                                    <td><t t-out="workflow.name"></t></td>
+                                    <td><t t-out="workflow.order_line_id.jurisdiction_id.display_name"></t></td>
+                                    <td>
+                                        <t t-foreach="fulfillment_items.get(workflow)" t-as="evidence">
+                                            <t t-out="evidence"></t>
+                                            <br />
+                                        </t>
+                                    </td>
+                                </tr>
+                            </t>
+                        </table>
+
+                    </div>
+                    <div>
+                        <p>
+                            Regards,
+                        </p>
+                        <p>
+                            <t t-out="ctx.get('from_display_name')"></t> <br />
+                            <t t-out="ctx.get('company_id')"></t>
+                        </p>
+                    </div>
+                </body>
+<!--            </html>-->
+        </field>
+    </record>
+</odoo>

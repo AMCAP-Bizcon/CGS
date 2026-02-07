@@ -1,0 +1,31 @@
+<odoo>
+    <record id="view_cgs_order_wizard_configuration_inherit_audit" model="ir.ui.view">
+        <field name="name">cgs.order.wizard.configuration.form.inherit.audit</field>
+        <field name="model">cgs.order.wizard.configuration</field>
+        <field name="inherit_id" ref="cgs_order_wizard.view_cgs_order_wizard_configuration"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[.//field[@name='order_priority']]" position="after">
+                <group cols="2" invisible="context.get('order_template') != 'audit'">
+                    <group col="2">
+                        <span class="o_form_label font-weight-bold">Types of Services - Post Audit</span>
+                        <div>
+                            <field name="audit_services"
+                               widget="many2many_checkboxes"
+                               domain="[('tag_ids', 'in', [%(cgs.audit)d])]"
+                                   class="checkbox-spacing"
+                            />
+
+                        </div>
+                    </group>
+                </group>
+            </xpath>
+            <xpath expr="//footer/button[@name='action_next']" position="attributes">
+                <attribute name="invisible">context.get('order_template') in ['audit', 'other', 'agent_services', 'ucc_search/filing']</attribute>
+            </xpath>
+
+            <xpath expr="//footer/button[@name='action_create_quote']" position="attributes">
+                <attribute name="invisible">context.get('order_template') not in ['audit', 'other', 'agent_services', 'ucc_search/filing']</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

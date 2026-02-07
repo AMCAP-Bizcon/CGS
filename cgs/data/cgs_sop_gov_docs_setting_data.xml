@@ -1,0 +1,71 @@
+<?xml version="1.0"?>
+<odoo>
+    <data>
+        <record id="sop_gov_inherit" model="cgs.sop.gov.docs.setting">
+            <field name="name">Inherit Parent Setting</field>
+            <field name="value">inherit_parent_setting</field>
+            <field name="description">Settings will be inherited.</field>
+            <field name="type">inherit</field>
+        </record>
+        <record id="cover_sheet_yes" model="cgs.sop.gov.docs.setting">
+            <field name="name">Yes</field>
+            <field name="value">yes</field>
+            <field name="description">SOP doc requires a cover sheet.</field>
+            <field name="type">sop_cover_sheet</field>
+        </record>
+        <record id="cover_sheet_no" model="cgs.sop.gov.docs.setting">
+            <field name="name">No</field>
+            <field name="value">no</field>
+            <field name="description">SOP doc does not require a cover sheet.</field>
+            <field name="type">sop_cover_sheet</field>
+        </record>
+        <record id="sop_from_name_team" model="cgs.sop.gov.docs.setting">
+            <field name="name">Service of Process Team</field>
+            <field name="value">sop-team</field>
+            <field name="description">The document was from the SOP team</field>
+            <field name="type">sop_from_name</field>
+        </record>
+        <record id="sop_from_name_uag" model="cgs.sop.gov.docs.setting">
+            <field name="name">United Agent Group</field>
+            <field name="value">uag</field>
+            <field name="description">The document was from the UAG team</field>
+            <field name="type">sop_from_name</field>
+        </record>
+        <record id="sop_from_email_team" model="cgs.sop.gov.docs.setting">
+            <field name="name">process@corpcreations.com</field>
+            <field name="value">process@corpcreations.com</field>
+            <field name="description">From address of the SOP doc email</field>
+            <field name="type">sop_from_email</field>
+        </record>
+        <record id="sop_from_email_uag" model="cgs.sop.gov.docs.setting">
+            <field name="name">process@unitedagentgroup.com</field>
+            <field name="value">process@unitedagentgroup.com</field>
+            <field name="description">From address of the SOP doc email</field>
+            <field name="type">sop_from_email</field>
+        </record>
+        <record id="gov_from_name_team" model="cgs.sop.gov.docs.setting">
+            <field name="name">Government Documents Team</field>
+            <field name="value">gov-team</field>
+            <field name="description">The document was from the Gov Docs team</field>
+            <field name="type">gov_from_name</field>
+        </record>
+        <record id="gov_from_name_uag" model="cgs.sop.gov.docs.setting">
+            <field name="name">United Agent Group</field>
+            <field name="value">uag</field>
+            <field name="description">The document was from the UAG team</field>
+            <field name="type">gov_from_name</field>
+        </record>
+        <record id="gov_from_email_team" model="cgs.sop.gov.docs.setting">
+            <field name="name">govdocs@corpcreations.com</field>
+            <field name="value">govdocs@corpcreations.com</field>
+            <field name="description">From address of the GOV doc email</field>
+            <field name="type">gov_from_email</field>
+        </record>
+        <record id="gov_from_email_uag" model="cgs.sop.gov.docs.setting">
+            <field name="name">govdocs@unitedagentgroup.com</field>
+            <field name="value">govdocs@unitedagentgroup.com</field>
+            <field name="description">From address of the GOV doc email</field>
+            <field name="type">gov_from_email</field>
+        </record>
+    </data>
+</odoo>

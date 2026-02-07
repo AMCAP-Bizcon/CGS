@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_cgs_order_wizard_audit_selection" model="ir.ui.view">
+        <field name="name">cgs.order.wizard.audit.selection.form</field>
+        <field name="model">cgs.order.wizard.audit.selection</field>
+        <field name="arch" type="xml">
+            <form string="Quote Builder">
+                <header>
+                    <field name="wizard_id" invisible="1"/>
+                    <field name="state" widget="statusbar" options="{'clickable': '1'}" invisible="context.get('is_audit_order_wizard')"/>
+                </header>
+
+                <group colspan="2">
+                    <field name="selection_type" widget="radio" readonly="not context.get('enable_manual_selection')"/>
+                </group>
+
+                <field name="show_manual_fields" invisible="1" />
+
+                <div attrs="{'invisible': [('show_manual_fields', '=', False)]}">
+                    <group>
+                        <div class="row">
+                            <div class="col-2" invisible="1">
+                                <field name="account_id"/>
+                            </div>
+                            <div class="col-4">
+                                <label for="entity_name" class="d-block">Entity</label>
+                                <field name="entity_name" widget="autocomplete_entity" attrs="{'required': [('show_manual_fields', '=', True)]}"/>
+                                <field name="entity_id" invisible="1"/>
+                            </div>
+
+                            <div class="col-4">
+                                <label for="entity_type" class="d-block">Entity Type</label>
+                                <field name="entity_type" class="w-100" attrs="{'readonly': [('entity_id', '!=', False)], 'required': [('show_manual_fields', '=', True)]}"/>
+                            </div>
+
+                            <div class="col-4">
+                                <label for="matter_number" class="d-block">Matter Number</label>
+                                <field name="matter_number" class="w-100"/>
+                            </div>
+                        </div>
+                    </group>
+                    <group>
+                        <div class="row mt-3 align-items-start">
+                            <div class="col-4">
+                                <label for="jurisdiction_domestic_id" class="d-block">State</label>
+                                <field name="jurisdiction_domestic_id" widget="selection" attrs="{'required': [('show_manual_fields', '=', True)]}" options="{'no_create': True}"/>
+                            </div>
+                            <div class="col-4">
+                                <div class="o_row">
+                                <label for="jurisdiction_foreign_ids" class="d-block">Foreign</label>
+                                    <field name="nationwide"/>
+                                    <label for="nationwide" class="d-block">Nationwide</label>
+                                </div>
+                                <field name="jurisdiction_foreign_ids" widget="many2many_tags" attrs="{'required': [('show_manual_fields', '=', True)]}" options="{'no_create': True}"/>
+                            </div>
+                        </div>
+                    </group>
+                    <group>
+                        <div class="oe_button_container" css_class="d-flex gap-2 align-items-start">
+                            <button type="object" name="action_add_line_item" string="Create Line Items" class="btn-link"/>
+                            <button name="action_clear_fields" string="Clear" type="object" class="btn-link"/>
+                        </div>
+                    </group>
+
+                    <field name="is_line_item_present" invisible="1" />
+                    <div attrs="{'invisible': [('is_line_item_present', '=', False)]}">
+                        <separator string="Line Items"/>
+                        <field name="line_item_ids">
+                            <tree string="Line Items" create="0" edit="0">
+                                <field name="entity_name"/>
+                                <field name="entity_type"/>
+                                <field name="matter_number"/>
+                                <field name="jurisdiction_id"/>
+                                <field name="filing_type_text" class="text-capitalize"/>
+                                <field name="entity_id" invisible="1"/>
+                            </tree>
+                        </field>
+                    </div>
+                </div>
+
+                <div attrs="{'invisible': [('show_manual_fields', '=', True)]}">
+                    <group>
+                        <div class="row">
+                            <div class="col-4">
+                                <a href="/cgs_audit/static/src/downloads/audit_data_import_template_galaxy.xlsx" download="audit_data_import_template_galaxy.xlsx">
+                                    DOWNLOAD TEMPLATE
+                                </a>
+                            </div>
+                            <div class="col-8">
+                                <group>
+                                    <div class="d-flex align-items-center">
+                                        <field name="file_upload" string=""
+                                               options="{'accept': '.xlsx,.xls'}"
+                                               filename="file_name"
+                                               attrs="{'required': [('show_manual_fields', '=', False)]}"
+                                               class="flex-grow-1 me-2"/>
+                                        <field name="file_name" invisible="1"/>
+                                        <button type="object" name="delete_uploaded_file"
+                                                class="btn btn-danger btn-sm"
+                                                icon="fa-trash"
+                                                attrs="{'invisible': [('file_upload', '=', False)]}"
+                                                />
+                                    </div>
+                                </group>
+                            </div>
+                        </div>
+                    </group>
+                    <field name="success_count" invisible="1" />
+                    <field name="failed_count" invisible="1" />
+                    <group string="Summary" attrs="{'invisible': [('success_count', '=', 0)]}">
+                        <field name="success" nolabel="1">
+                            <tree editable="false" create="false" delete="false">
+                                <field name="jurisdiction"/>
+                                <field name="unit_count"/>
+                            </tree>
+                        </field>
+                    </group>
+
+                    <group string="Rejection" attrs="{'invisible': [('failed_count', '=', 0)]}">
+                        <field name="failed" nolabel="1">
+                            <tree editable="false" create="false" delete="false">
+                                <field name="jurisdiction"/>
+                                <field name="unit_count"/>
+                            </tree>
+                        </field>
+                    </group>
+                </div>
+
+                <footer>
+                    <button name="action_previous" string="Previous" type="object" invisible="context.get('is_audit_order_wizard')"/>
+                    <button name="action_next" string="Next" type="object" invisible="context.get('is_audit_order_wizard')"/>
+                    <button name="add_line_items_to_existing_order" string="Add line item" type="object" invisible="not context.get('is_audit_order_wizard')"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_cgs_audit_quote_confirmation" model="ir.ui.view">
+        <field name="name">CGS Audit Quote Confirmation</field>
+        <field name="model">cgs.audit.quote.confirmation</field>
+        <field name="inherit_id" ref="cgs.custom_popup_wizard_form"/>
+        <field name="arch" type="xml">
+            <form>
+                <footer>
+                    <button special="cancel" string="Close"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

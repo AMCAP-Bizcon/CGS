@@ -1,0 +1,405 @@
+<odoo>
+    <data>
+
+        <record id="cgs_fulfillment_workflow_model_action" model="ir.actions.act_window">
+            <field name="name">Fulfillment Workflow</field>
+            <field name="res_model">cgs.fulfillment.workflow</field>
+            <field name="view_mode">tree,form</field>
+            <field name="context">{'search_default_my_assignments': 1, 'search_default_filter_workflow_status_ready': 1, 'search_default_groupby_order_id':1}</field>
+        </record>
+
+        <record id="cgs_fulfillment_workflow_default_groupby_order_model_action" model="ir.actions.act_window">
+            <field name="name">Fulfillment Workflow Default Group By Order</field>
+            <field name="res_model">cgs.fulfillment.workflow</field>
+            <field name="view_mode">tree,form</field>
+            <field name="context">{'search_default_groupby_order_id':1}</field>
+        </record>
+
+        <record id="cgs_fulfillment_readonly_form" model="ir.ui.view">
+            <field name="name">cgs.fulfillment.form</field>
+            <field name="model">cgs.fulfillment.workflow</field>
+            <field name="mode">primary</field>
+            <field name="priority">10</field>
+            <field name="arch" type="xml">
+                <form create="false" edit="false">
+                    <sheet>
+                        <field name="subtask_id" invisible="1"/>
+                        <field name="subtask_model" invisible="1"/>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="cgs_fulfillment_workflow_view_tree" model="ir.ui.view">
+            <field name="name">cgs.fulfillment.workflow.tree</field>
+            <field name="model">cgs.fulfillment.workflow</field>
+            <field name="mode">primary</field>
+            <field name="priority">10</field>
+            <field name="arch" type="xml">
+                <tree create="false" default_order="fulfillment_priority_score asc">
+                    <field name="fulfillment_priority_tooltip" invisible="1"/>
+                    <field name="fulfillment_priority_score" string="Order Priority" class="priorityDot_fulfillment"  widget="badge_with_tooltip" decoration-danger="fulfillment_priority_score &lt; 1000" decoration-warning="fulfillment_priority_score &lt; 2000 and fulfillment_priority_score &gt;= 1000" decoration-success="fulfillment_priority_score &lt; 3000 and fulfillment_priority_score &gt;= 2000" decoration-info="fulfillment_priority_score &gt;= 3000"/>
+                    <field name="subtask_id" invisible="1"/>
+                    <field name="subtask_model" invisible="1"/>
+                    <field name="order_id" optional="show"/>
+                    <field name="item_number" string="Order Line Item #"></field>
+                    <button name="action_tab" type="object" icon="fa-external-link"/>
+                    <field name="account_id" optional="show"/>
+                    <field name="entity_id" optional="show"/>
+                    <field name="entity_previous_name" optional="hide"/>
+                    <field name="forced_name" optional="show"/>
+                    <field name="failed_entity_name" optional="show"/>
+                    <field name="product_template_id" optional="show"/>
+                    <field name="jurisdiction_ptav_id" optional="show"/>
+                    <field name="sub_jurisdiction_ptav_id" optional="hide"/>
+                    <field name="jurisdiction_type_ptav_id" optional="hide"/>
+                    <field name="ucc_regarding_description" optional="hide"/>
+                    <field name="ucc_regarding_reference" optional="hide"/>
+                    <field name="ucc_regarding_result" optional="hide"/>
+                    <field name="vendor" optional="hide"/>
+                    <field name="copies" optional="hide"/>
+                    <field name="ucc_regarding_from_date" optional="hide"/>
+                    <field name="ucc_regarding_through_date" optional="hide"/>
+                    <field name="filing_speed_id" optional="show"/>
+                    <field name="due_date" optional="hide"/>
+                    <field name="first_evidence_attachment_name" invisible="1"/>
+                    <field name="first_evidence_attachment_file" optional="show" widget="binary"
+                           filename="first_evidence_attachment_name" nolabel="0" class="cgs_hide_text"/>
+                    <field name="order_line_id" optional="hide"/>
+                    <field name="account_manager_id" optional="show"/>
+                    <field name="specialist_id" optional="show"/>
+                    <field name="status" string="Status" optional="show"/>
+                    <field name="action_required_reason_id" optional="hide" string="Action Req. Reason"/>
+                    <field name="status_updated_timestamp" string="Status Updated on" optional="hide"/>
+                    <field name="date_sent_to_state" optional="hide"/>
+                    <field name="exception_reason_id" string="Exception Reason" optional="show"/>
+                    <field name="date_expected"/>
+                    <field name="automation_status" string="Automation Status" optional="show"/>
+                    <field name="create_date" optional="show"/>
+                    <field name="write_date" optional="show"/>
+                    <field name="parent_account" optional="hide"/>
+                    <field name="carrier_service" optional="hide"/>
+                    <field name="tracking_number" optional="hide"/>
+                    <field name="order_legacy_id" optional="hide"/>
+                    <field name="account_legacy_id" optional="hide"/>
+                    <field name="client_order_ref" optional="hide"/>
+                    <field name="dba_id" optional="hide"/>
+                </tree>
+            </field>
+        </record>
+
+         <record id="cgs_fulfillment_annual_report_workflow_view_tree" model="ir.ui.view">
+            <field name="name">cgs.fulfillment.annual.report.workflow.tree</field>
+            <field name="model">cgs.fulfillment.workflow</field>
+            <field name="mode">primary</field>
+            <field name="priority">20</field>
+            <field name="arch" type="xml">
+                <tree create="false" default_order="due_date asc">
+                    <field name="subtask_id" invisible="1"/>
+                    <field name="subtask_model" invisible="1"/>
+                    <field name="priority_by_due_date" class="priorityDot" string=" " optional="show" widget="badge" decoration-warning="priority_by_due_date == '1'" decoration-success="priority_by_due_date == '2'" decoration-info="priority_by_due_date == '3'" />
+                    <field name="order_id" optional="show"/>
+                    <button name="action_tab" type="object" icon="fa-external-link" context="{'menu_id': 'cgs_fulfillment.fulfillment_ar_menu_root'}"/>
+                    <field name="account_id" optional="show"/>
+                    <field name="entity_id" optional="show"/>
+                    <field name="forced_name" optional="show"/>
+                    <field name="product_template_id" optional="show"/>
+                    <field name="jurisdiction_ptav_id" optional="show"/>
+                    <field name="due_date" optional="show"/>
+                    <field name="first_evidence_attachment_file" optional="show" widget="binary"
+                           filename="first_evidence_attachment_name" nolabel="0" class="cgs_hide_text"/>
+                    <field name="account_manager_id" optional="show"/>
+                    <field name="specialist_id" optional="show"/>
+                    <field name="status" string="Status" optional="show"/>
+                    <field name="action_required_reason_id" optional="hide" string="Action Req. Reason"/>
+                    <field name="date_sent_to_state" optional="show"/>
+                    <field name="exception_reason_id" string="Exception Reason" optional="show"/>
+                    <field name="date_expected"/>
+                    <field name="automation_status" string="Automation Status" optional="show"/>
+                    <field name="item_number" string="Order Line Item #" optional="hide" />
+                    <field name="create_date" optional="hide"/>
+                    <field name="failed_entity_name" optional="hide"/>
+                    <field name="sub_jurisdiction_ptav_id" optional="hide"/>
+                    <field name="jurisdiction_type_ptav_id" optional="hide"/>
+                    <field name="ucc_regarding_description" optional="hide"/>
+                    <field name="ucc_regarding_reference" optional="hide"/>
+                    <field name="ucc_regarding_result" optional="hide"/>
+                    <field name="vendor" optional="hide"/>
+                    <field name="copies" optional="hide"/>
+                    <field name="ucc_regarding_from_date" optional="hide"/>
+                    <field name="ucc_regarding_through_date" optional="hide"/>
+                    <field name="filing_speed_id" optional="hide"/>
+                    <field name="first_evidence_attachment_name" invisible="1"/>
+                    <field name="order_line_id" optional="hide"/>
+                    <field name="status_updated_timestamp" string="Status Updated on" optional="hide"/>
+                    <field name="write_date" optional="hide"/>
+                    <field name="parent_account" optional="hide"/>
+                    <field name="carrier_service" optional="hide"/>
+                    <field name="tracking_number" optional="hide"/>
+                    <field name="payment_status" optional="hide"/>
+                    <field name="implied_ar_pre_payment_required" optional="hide"/>
+                    <field name="order_legacy_id" optional="hide"/>
+                    <field name="account_legacy_id" optional="hide"/>
+                    <field name="client_order_ref" optional="hide"/>
+                </tree>
+            </field>
+        </record>
+        <record id="cgs_fulfillment_annual_report_workflow_model_action" model="ir.actions.act_window">
+            <field name="name">Annual Report Workflow</field>
+            <field name="res_model">cgs.fulfillment.workflow</field>
+            <field name="view_mode">tree,form</field>
+            <field name="view_id" ref ="cgs_fulfillment_annual_report_workflow_view_tree"/>
+            <field name="context">{'search_default_my_assignments': 1, 'from_ar_dashboard': True}</field>
+        </record>
+        <function name="write" model="ir.actions.act_window">
+            <value eval="[ref('cgs_fulfillment.cgs_fulfillment_annual_report_workflow_model_action')]"/>
+            <value eval="{'domain': [('product_template_id.is_ar_filing', '=', True)]}"/>
+        </function>
+
+        <record id="cgs_fulfillment_workflow_view_pivot" model="ir.ui.view">
+            <field name="name">cgs.fulfillment.workflow.pivot</field>
+            <field name="model">cgs.fulfillment.workflow</field>
+            <field name="arch" type="xml">
+                <pivot>
+                    <field name="automation_status" type="col" />
+                </pivot>
+            </field>
+        </record>
+
+        <record id="cgs_fulfillment_workflow_view_search" model="ir.ui.view">
+            <field name="name">cgs.fulfillment.workflow.view.search</field>
+            <field name="model">cgs.fulfillment.workflow</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="item_number"></field>
+                    <field name="account_id" filter_domain="['|', ('account_id.display_name', 'ilike', self), ('account_id.legacy_id', 'ilike', self)]"/>
+                    <field name="order_id" filter_domain="['|', '|', ('order_id.name', 'ilike', self), ('order_id.legacy_id', 'ilike', self), ('order_id.client_order_ref', 'ilike', self)]"/>
+                    <field name="entity_id" filter_domain="[
+                        '|',
+                        '|',
+                        ('entity_id.name', 'ilike', self),
+                        ('entity_id.previous_name', 'ilike', self),
+                        ('forced_name', 'ilike', self)
+                    ]" />
+                    <field name="failed_entity_name"></field>
+                    <field name="status" string="Status"></field>
+                    <field name="specialist_id"></field>
+                    <field name="account_manager_id"></field>
+                    <field name="filing_speed_id"></field>
+                    <field name="jurisdiction_ptav_id"></field>
+                    <field name="sub_jurisdiction_ptav_id"></field>
+                    <field name="jurisdiction_type_ptav_id"></field>
+                    <field name="ucc_regarding_description"></field>
+                    <field name="ucc_regarding_reference"></field>
+                    <field name="ucc_regarding_result"></field>
+                    <field name="vendor"></field>
+                    <field name="order_line_id" string="Service"/>
+                    <field name="disbursement_ids" string="State Disbursements" filter_domain="['|', '|', ('disbursement_ids.payment_method_id.name', 'ilike', self), ('disbursement_ids.amount', 'ilike', self), ('disbursement_ids.payee_id', 'ilike', self)]"/>
+                    <field name="date_expected"/>
+                    <field name="exception_reason_id" string="Exception Reason"/>
+                    <field name="carrier_service" />
+                    <field name="tracking_number" />
+                    <field name="confirmation_number"/>
+<!--                We can use any Char no searchable field.-->
+                    <field name="parent_account" string="State File Number" filter_domain="[('entity_unit_id.state_file_number', 'ilike', self)]"/>
+                    <field name="dba_id" string="DBA Name"/>
+                    <group>
+                        <filter string="Ready" name="filter_workflow_status_ready"
+                                domain="[('status', '=', 'ready')]"></filter>
+                        <filter string="Action Required" name="filter_workflow_status_action_required"
+                                domain="[('status', '=', 'action_required')]"></filter>
+                        <filter string="Waiting for Client" name="filter_workflow_status_waiting_for_client"
+                                domain="[('status', '=', 'waiting_for_client')]"></filter>
+                        <filter string="Cancelled" name="filter_workflow_status_canceled"
+                                domain="[('status', '=', 'cancelled')]"></filter>
+                        <filter string="Waiting for State" name="filter_workflow_status_waiting_for_state"
+                                domain="[('status', '=', 'waiting_for_state')]"></filter>
+                        <filter string="Ready for Delivery" name="filter_workflow_status_ready_for_delivery"
+                                domain="[('status', '=', 'ready_for_delivery')]"></filter>
+                        <filter string="Complete" name="filter_workflow_status_complete"
+                                domain="[('status', '=', 'complete')]"></filter>
+                        <separator/>
+
+                        <filter string="Paid" name="paid" domain="[('payment_status','=','paid')]"/>
+                        <filter string="Partially Paid" name="partially_paid"
+                        domain="[('payment_status','=','partially_paid')]"/>
+                        <filter string="Unpaid" name="unpaid" domain="[('payment_status','=','unpaid')]"/>
+                        <separator/>
+
+                        <filter string="Urgent" name="urgent" domain="[('order_priority', '=', '10')]"></filter>
+                        <filter string="High" name="high" domain="[('order_priority', '=', '20')]"></filter>
+                        <filter string="Medium" name="medium" domain="[('order_priority', '=', '30')]"></filter>
+                        <filter string="Low" name="low" domain="[('order_priority', '=', '40')]"></filter>
+                        <separator/>
+
+                        <filter string="My Assignments" name="my_assignments"
+                                domain="[('specialist_id', '=', uid)]"></filter>
+                        <filter string="Unassigned" name="unassigned"
+                                domain="[('specialist_id', '=', None)]"></filter>
+                        <separator/>
+                        <filter string="Waiting for vendor" name="waiting_for_vendor"
+                                domain="[('is_ribbon', '=', True)]"></filter>
+                        <separator/>
+
+                        <filter string="Delaware" name="delaware"
+                                domain="[('jurisdiction_ptav_id', '=', 'Delaware')]"></filter>
+                        <separator/>
+
+                        <filter string="30 Minute" name="30_min"
+                                domain="[('filing_speed_id', '=', '30 Minute')]"></filter>
+                        <filter string="1 Hour" name="1_hour"
+                                domain="[('filing_speed_id', '=', '1 Hour')]"></filter>
+                        <filter string="2 Hour" name="2_hour"
+                                domain="[('filing_speed_id', '=', '2 Hour')]"></filter>
+                        <filter string="Same Day" name="same_day"
+                                domain="[('filing_speed_id', '=', 'Same Day')]"></filter>
+                        <filter string="24 Hour" name="24_hour"
+                                domain="[('filing_speed_id', '=', '24 Hour')]"></filter>
+                        <filter string="Expedited" name="expedited"
+                                domain="[('filing_speed_id', '=', 'Expedited')]"></filter>
+                        <filter string="Routine" name="routine"
+                                domain="[('filing_speed_id', '=', 'Routine')]"></filter>
+
+                        <separator/>
+                        <filter string="Automation Manual" name="filter_automation_status_manual"
+                                domain="[('automation_status', '=', 'none')]"></filter>
+                        <filter string="Automation Ready" name="filter_automation_status_ready"
+                                domain="[('automation_status', '=', 'waiting_for_automation')]"></filter>
+                        <filter string="Automation In Progress" name="filter_automation_status_in_progress"
+                                domain="[('automation_status', '=', 'in_progress')]"></filter>
+                        <filter string="Automation Error" name="filter_automation_status_error"
+                                domain="[('automation_status', '=', 'error')]"></filter>
+                        <filter string="Automation Complete" name="filter_automation_status_complete"
+                                domain="[('automation_status', '=', 'complete')]"></filter>
+                        <separator/>
+                        <filter string="Create Date" name="filter_create_date" date="create_date"/>
+                        <separator/>
+                        <filter string="Due Date" name="filter_due_date" date="due_date"/>
+                        <filter string="This Week" name="filter_due_date_this_week" domain="['&amp;',('due_date', '&gt;=', (context_today() + relativedelta(weeks=-1,days=1,weekday=0)).strftime('%Y-%m-%d')),('due_date', '&lt;=', (context_today() + relativedelta(weekday=6)).strftime('%Y-%m-%d'))]"/>
+                        <filter string="This Month" name="filter_due_date_this_month" domain="['&amp;',('due_date', '&gt;=', context_today().strftime('%Y-%m-01')),('due_date', '&lt;', (context_today() + relativedelta(months=1)).strftime('%Y-%m-01'))]"/>
+                        <filter string="Next 2 Weeks" name="filter_due_date_this_week" domain="['&amp;',('due_date', '&gt;=', (context_today() + relativedelta(weeks=-1,days=1,weekday=0)).strftime('%Y-%m-%d')),('due_date', '&lt;=', (context_today() + relativedelta(weeks=1,weekday=6)).strftime('%Y-%m-%d'))]"/>
+                        <filter string="Next 3 Weeks" name="filter_due_date_this_week" domain="['&amp;',('due_date', '&gt;=', (context_today() + relativedelta(weeks=-1,days=1,weekday=0)).strftime('%Y-%m-%d')),('due_date', '&lt;=', (context_today() + relativedelta(weeks=2,weekday=6)).strftime('%Y-%m-%d'))]"/>
+                        <filter string="Next 4 Weeks" name="filter_due_date_this_week" domain="['&amp;',('due_date', '&gt;=', (context_today() + relativedelta(weeks=-1,days=1,weekday=0)).strftime('%Y-%m-%d')),('due_date', '&lt;=', (context_today() + relativedelta(weeks=3,weekday=6)).strftime('%Y-%m-%d'))]"/>
+                        <filter string="Next 2 Months" name="filter_due_date_this_week" domain="['&amp;',('due_date', '&gt;=', (context_today() + relativedelta(weeks=-1,days=1,weekday=0)).strftime('%Y-%m-%d')),('due_date', '&lt;=', (context_today() + relativedelta(months=2)).strftime('%Y-%m-%d'))]"/>
+                        <filter string="Next 3 Months" name="filter_due_date_this_week" domain="['&amp;',('due_date', '&gt;=', (context_today() + relativedelta(weeks=-1,days=1,weekday=0)).strftime('%Y-%m-%d')),('due_date', '&lt;=', (context_today() + relativedelta(months=3)).strftime('%Y-%m-%d'))]"/>
+                        <separator/>
+                        <filter string="Expected by Date" name="date_expected" date="date_expected"/>
+                        <filter string="This Week" name="filter_date_expected_this_week" domain="['&amp;',('date_expected', '&gt;=', (context_today() + relativedelta(weeks=-1,days=1,weekday=0)).strftime('%Y-%m-%d')),('date_expected', '&lt;=', (context_today() + relativedelta(weekday=6)).strftime('%Y-%m-%d'))]"/>
+                        <filter string="This Month" name="filter_date_expected_this_month" domain="['&amp;',('date_expected', '&gt;=', context_today().strftime('%Y-%m-01')), ('date_expected', '&lt;', (context_today() + relativedelta(months=1)).strftime('%Y-%m-01'))]"/>
+                        <filter string="Next 2 Weeks" name="filter_date_expected_this_week" domain="['&amp;',('date_expected', '&gt;=', (context_today() + relativedelta(weeks=-1,days=1,weekday=0)).strftime('%Y-%m-%d')),('date_expected', '&lt;=', (context_today() + relativedelta(weeks=1,weekday=6)).strftime('%Y-%m-%d'))]"/>
+                        <filter string="Next 3 Weeks" name="filter_date_expected_this_week" domain="['&amp;',('date_expected', '&gt;=', (context_today() + relativedelta(weeks=-1,days=1,weekday=0)).strftime('%Y-%m-%d')),('date_expected', '&lt;=', (context_today() + relativedelta(weeks=2,weekday=6)).strftime('%Y-%m-%d'))]"/>
+                        <filter string="Next 4 Weeks" name="filter_date_expected_this_week" domain="['&amp;',('date_expected', '&gt;=', (context_today() + relativedelta(weeks=-1,days=1,weekday=0)).strftime('%Y-%m-%d')),('date_expected', '&lt;=', (context_today() + relativedelta(weeks=3,weekday=6)).strftime('%Y-%m-%d'))]"/>
+                        <filter string="Next 2 Months" name="filter_date_expected_this_week" domain="['&amp;',('date_expected', '&gt;=', (context_today() + relativedelta(weeks=-1,days=1,weekday=0)).strftime('%Y-%m-%d')),('date_expected', '&lt;=', (context_today() + relativedelta(months=2)).strftime('%Y-%m-%d'))]"/>
+                        <filter string="Next 3 Months" name="filter_date_expected_this_week" domain="['&amp;',('date_expected', '&gt;=', (context_today() + relativedelta(weeks=-1,days=1,weekday=0)).strftime('%Y-%m-%d')),('date_expected', '&lt;=', (context_today() + relativedelta(months=3)).strftime('%Y-%m-%d'))]"/>
+                        <separator/>
+                        <filter string="Status Updated Date" name="filter_status_date" date="status_updated_timestamp"/>
+                        <separator/>
+                        <filter string="Date Sent to State" name="filter_date_sent_to_state" date="date_sent_to_state"/>
+                        <separator/>
+
+                        <filter string="With Copies" name="filter_with_copies"
+                                domain="[('copies', '=', 'yes')]"></filter>
+                        <separator/>
+                        <filter string="Without Copies" name="filter_without_copies"
+                                domain="[('copies', '=', 'no')]"></filter>
+                        <separator/>
+                        <filter string="Search Result Clear" name="filter_search_result_clear"
+                                domain="[('ucc_regarding_result', 'ilike', 'clear')]"></filter>
+                        <separator/>
+                        <filter string="Search Result Not Clear" name="filter_search_result_not_clear"
+                                domain="[ '|', ('ucc_regarding_result', 'not ilike', 'clear'), ('ucc_regarding_result', '=', False)]"/>
+                        <separator/>
+                        <filter string="Annual Report" name="filter_ar"
+                                domain="[('product_template_id', 'ilike', 'annual report'), ('subtask_model', '!=', 'cgs.fulfillment.ucc')]"/>
+                        <separator/>
+                        <filter string="Formation" name="filter_formation"
+                                domain="[('product_template_id', 'ilike', 'formation'), ('subtask_model', '!=', 'cgs.fulfillment.ucc')]"/>
+                        <separator/>
+                    </group>
+                    <group>
+
+                    </group>
+                    <group expand="0" string="Group By">
+                        <filter name="account_id" domain="[]" context="{'group_by': 'account_id'}"/>
+                        <filter name="groupby_order_id" domain="[]" context="{'group_by': 'order_id'}"/>
+                        <filter name="entity_id" domain="[]" context="{'group_by': 'entity_id'}"/>
+                        <filter name="company_id" domain="[]" context="{'group_by': 'company_id'}"/>
+                        <filter name="product_template_id" domain="[]" context="{'group_by': 'product_template_id'}"/>
+                        <filter name="order_priority" domain="[]" context="{'group_by': 'order_priority'}"/>
+                        <filter name="jurisdiction_name" domain="[]" context="{'group_by': 'jurisdiction_name'}"/>
+                        <filter name="filing_speed_name" domain="[]" context="{'group_by': 'filing_speed_name'}"/>
+                        <filter name="order_line_id" domain="[]" context="{'group_by': 'order_line_id'}"/>
+                        <filter name="account_manager_id" domain="[]" context="{'group_by': 'account_manager_id'}"/>
+                        <filter name="groupby_specialist_id" domain="[]" context="{'group_by': 'specialist_id'}"/>
+                        <filter name="status" domain="[]" context="{'group_by': 'status'}"/>
+                        <filter name="automation_status" domain="[]" context="{'group_by': 'automation_status'}"/>
+                        <filter name="create_date" domain="[]" context="{'group_by': 'create_date'}"/>
+                        <filter name="write_date" domain="[]" context="{'group_by': 'write_date'}"/>
+                        <filter name="ucc_regarding_description" domain="[]" context="{'group_by': 'ucc_regarding_description'}"/>
+                        <filter name="ucc_regarding_reference" domain="[]" context="{'group_by': 'ucc_regarding_reference'}"/>
+                        <filter name="vendor" domain="[]" context="{'group_by': 'vendor'}"/>
+                        <filter name="exception_reason_id" context="{'group_by': 'exception_reason_id'}"/>
+                        <filter name="payment_status" context="{'group_by': 'payment_status'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record model="ir.actions.server" id="cgs_ucc_report_action">
+            <field name="name">Generate Results Report</field>
+            <field name="model_id" ref="model_cgs_fulfillment_workflow"/>
+            <field name="binding_model_id" ref="model_cgs_fulfillment_workflow"/>
+            <field name="state">code</field>
+            <field name="code">
+                action = records.ucc_report_action()
+            </field>
+        </record>
+
+<!--        reports-->
+
+        <record id="cgs_fulfillment_workflow_report1_action" model="ir.actions.act_window">
+            <field name="name">User</field>
+            <field name="res_model">cgs.fulfillment.workflow</field>
+            <field name="view_mode">pivot,tree,form</field>
+            <field name="context">{'search_default_groupby_specialist_id': 1, 'search_default_filter_due_date_this_month': 1}</field>
+        </record>
+
+        <record id="cgs_fulfillment_workflow_report2_action" model="ir.actions.act_window">
+            <field name="name">State</field>
+            <field name="res_model">cgs.fulfillment.workflow</field>
+            <field name="view_mode">pivot,tree,form</field>
+            <field name="context">{'search_default_jurisdiction_name': 1, 'search_default_filter_due_date_this_month': 1}</field>
+        </record>
+
+        <record id="cgs_fulfillment_workflow_report3_action" model="ir.actions.act_window">
+            <field name="name">Annual Report</field>
+            <field name="res_model">cgs.fulfillment.workflow</field>
+            <field name="view_mode">pivot,tree,form</field>
+            <field name="context">{'search_default_jurisdiction_name': 1, 'search_default_filter_due_date_this_month': 1, 'search_default_filter_ar': 1}</field>
+        </record>
+
+        <record id="cgs_fulfillment_workflow_report4_action" model="ir.actions.act_window">
+            <field name="name">Formation</field>
+            <field name="res_model">cgs.fulfillment.workflow</field>
+            <field name="view_mode">pivot,tree,form</field>
+            <field name="context">{'search_default_jurisdiction_name': 1, 'search_default_filter_due_date_this_month': 1, 'search_default_filter_formation': 1}</field>
+        </record>
+
+        <menuitem id="menu_ra_reports"
+                  parent="cgs_fulfillment.fulfillment_menu_root"
+                  name="Reports"
+                  sequence="100">
+            <menuitem id="menu_fulfillment_workflow_reports"
+                      name="Automation Breakdown">
+                <menuitem id="menu_fulfillment_workflow_report1"
+                          action="cgs_fulfillment_workflow_report1_action"/>
+                <menuitem id="menu_fulfillment_workflow_report2"
+                          action="cgs_fulfillment_workflow_report2_action"/>
+                <menuitem id="menu_fulfillment_workflow_report3"
+                          action="cgs_fulfillment_workflow_report3_action"/>
+                <menuitem id="menu_fulfillment_workflow_report4"
+                          action="cgs_fulfillment_workflow_report4_action"/>
+            </menuitem>
+        </menuitem>
+    </data>
+</odoo>

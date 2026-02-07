@@ -1,0 +1,65 @@
+<?xml version="1.0"?>
+<odoo>
+    <data noupdate="1">
+        <record id="branding_inherit" model="cgs.branding.setting">
+            <field name="name">Inherit Parent Setting</field>
+            <field name="value">inherit_parent_setting</field>
+            <field name="type">inherit</field>
+        </record>
+        <record id="branding_from_name_corporate_creations" model="cgs.branding.setting">
+            <field name="name">Corporate Creations, a Computershare Company</field>
+            <field name="value">computershare_company</field>
+            <field name="type">from_name</field>
+        </record>
+        <record id="branding_from_name_computershare" model="cgs.branding.setting">
+            <field name="name">Computershare Entity Solutions</field>
+            <field name="value">computershare_entity_solutions</field>
+            <field name="type">from_name</field>
+        </record>
+        <record id="branding_from_email_contactus" model="cgs.branding.setting">
+            <field name="name">contactus@corpcreations.com</field>
+            <field name="value">contactus@corpcreations.com</field>
+            <field name="type">from_email</field>
+        </record>
+        <record id="branding_from_email_partnerships" model="cgs.branding.setting">
+            <field name="name">partnerships@corpcreations.com</field>
+            <field name="value">partnerships@corpcreations.com</field>
+            <field name="type">from_email</field>
+        </record>
+        <record id="branding_signature_computershare" model="cgs.branding.setting">
+            <field name="name">Computershare Entity Solutions</field>
+            <field name="value">computershare_entity_solutions</field>
+            <field name="type">signature_line</field>
+        </record>
+        <record id="branding_signature_corporate_creations" model="cgs.branding.setting">
+            <field name="name">Corporate Creations Network, Inc.</field>
+            <field name="value">corp_creations</field>
+            <field name="type">signature_line</field>
+        </record>
+        <record id="branding_signature_uag" model="cgs.branding.setting">
+            <field name="name">United Agent Group, Inc.</field>
+            <field name="value">uag</field>
+            <field name="type">signature_line</field>
+        </record>
+        <record id="branding_url_corporate_creations" model="cgs.branding.setting">
+            <field name="name">https://www.corporatecreations.com/contact-us</field>
+            <field name="value">https://www.corporatecreations.com/contact-us</field>
+            <field name="type">web_help_url</field>
+        </record>
+        <record id="branding_url_cgs" model="cgs.branding.setting">
+            <field name="name">https://www.cgsregisteredagent.com/contact-us</field>
+            <field name="value">https://www.cgsregisteredagent.com/contact-us</field>
+            <field name="type">web_help_url</field>
+        </record>
+        <record id="branding_co_branded" model="cgs.branding.setting">
+            <field name="name">Co-branded (Shows Primary and Secondary Logos)</field>
+            <field name="value">co-branded</field>
+            <field name="type">is_co_branded</field>
+        </record>
+        <record id="branding_not_co_branded" model="cgs.branding.setting">
+            <field name="name">Not Co-branded (Shows Primary Logo only)</field>
+            <field name="value">not-co-branded</field>
+            <field name="type">is_co_branded</field>
+        </record>
+    </data>
+</odoo>

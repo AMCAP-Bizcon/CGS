@@ -1,0 +1,50 @@
+<odoo>
+    <!-- Tree View for Audit Logs -->
+    <record id="view_account_audit_logs_tree" model="ir.ui.view">
+        <field name="name">cgs.routing.audit.logs.tree</field>
+        <field name="model">cgs.routing.audit.logs</field>
+        <field name="arch" type="xml">
+            <tree string="Audit Logs" create="false" export_xlsx="false" duplicate="false" default_order="date desc">
+                <field name="date" string="Date"/>
+                <field name="create_uid" string="User"/>
+                <field name="model" string="Model"/>
+                <field name="record_name" string="Record Name"/>
+                <field name="action_type" string="Action"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Search View for Audit Logs -->
+    <record id="view_account_audit_logs_search" model="ir.ui.view">
+        <field name="name">cgs.routing.audit.logs.search</field>
+        <field name="model">cgs.routing.audit.logs</field>
+        <field name="arch" type="xml">
+            <search string="Audit Logs Search">
+                <field name="record_name" string="Record Name"/>
+                <field name="date" string="Date"/>
+                <field name="create_uid" string="Created By"/>
+                <field name="model" string="Model"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- Form View for Audit Logs -->
+    <record id="view_cgs_routing_audit_logs_form" model="ir.ui.view">
+        <field name="name">cgs.routing.audit.logs.form</field>
+        <field name="model">cgs.routing.audit.logs</field>
+        <field name="arch" type="xml">
+            <form string="Audit Logs" duplicate="false">
+                <sheet>
+                    <group>
+                        <field name="record_name" string="Record Name" readonly="1"/>
+                        <field name="date" string="Date" readonly="1"/>
+                        <field name="create_uid" string="Created By" readonly="1"/>
+                        <field name="model" string="Model" readonly="1"/>
+                        <field name="message" string="Message" readonly="1"/>
+                        <field name="routing_type" string="Routing Type" invisible="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

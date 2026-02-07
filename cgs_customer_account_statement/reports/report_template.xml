@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <template id="report_customer_statement_template_inherit"
+                  inherit_id="om_customer_account_statement.report_customer_statement_template">
+
+            <xpath expr="//div[@class='page']" position="before">
+                <h3>Statement</h3>
+            </xpath>
+            <xpath expr="//span[@t-field='o.to_date']" position="after">
+                <br/>
+                <b>Payment Terms:</b> <span t-field="o.property_payment_term_id"/>
+            </xpath>
+
+            <xpath expr="//table[@name='statement_line_table']/preceding-sibling::br" position="replace">
+                <span>Click on invoice number to pay <t></t></span>
+            </xpath>
+
+            <xpath expr="//td[@name='invoice_number']/span" position="replace">
+                <t t-if="line.portal_url">
+                    <u><a t-att-href="line.portal_url"><t t-esc="line.invoice_ref"/></a></u>
+                </t>
+                <t t-else="">
+                    <span t-field="line.invoice_ref"/>
+                </t>
+            </xpath>
+            <xpath expr="//table[@name='statement_line_table']/thead/tr" position="attributes">
+                <attribute name="style">background: #F5F5F5; color:black</attribute>
+            </xpath>
+
+            <xpath expr="//tbody[@class='invoice_tbody']//tr" position="attributes">
+                <attribute name="style">color:black</attribute>
+                <attribute name="t-att-class">'font-weight-normal'</attribute>
+            </xpath>
+            <xpath expr="//td[@name='invoice_balance']" position="replace">
+                <td name="invoice_balance"
+                    t-att-class="'text-right font-weight-bold text-danger' if line.is_due and line.balance > 0 else 'text-right o_line_note'">
+                    <span t-field="line.balance"/>
+                </td>
+            </xpath>
+
+            <xpath expr="//th[@name='invoice_amount']" position="before">
+                <th name="entity" class="text-center"><span>Entity</span></th>
+                <th name="order" class="text-center"><span>Order #</span></th>
+            </xpath>
+            <xpath expr="//th[@name='invoice_date_due']" position="replace">
+            </xpath>
+            <xpath expr="//td[@name='invoice_date_due']" position="replace">
+            </xpath>
+            <xpath expr="//th[@name='invoice_amount']" position="replace">
+                <th name="invoice_amount" class="text-right"><span>Invoice Amount</span></th>
+            </xpath>
+
+            <xpath expr="//td[@name='invoice_amount']" position="before">
+                <td name="entity" class="text-center">
+                    <span t-field="line.entity_name"/>
+                </td>
+                <td name="entity" class="text-center">
+                    <span t-field="line.order_name"/>
+                </td>
+            </xpath>
+            <xpath expr="//tbody[@class='aging_body']/preceding-sibling::thead/tr" position="attributes">
+                <attribute name="style">background: #F5F5F5; color:black</attribute>
+            </xpath>
+            <xpath expr="//span[@t-field='line.invoice_date']" position="attributes">
+                <attribute name="t-options">{"format": "MM/dd/yyyy"}</attribute>
+            </xpath>
+            <!--            <xpath expr="//span[@t-field='line.due_date']" position="attributes">-->
+            <!--                <attribute name="t-options">{"format": "MM/dd/yyyy"}</attribute>-->
+            <!--            </xpath>-->
+            <xpath expr="//span[@t-field='o.to_date']" position="attributes">
+                <attribute name="t-options">{"format": "MM/dd/yyyy"}</attribute>
+            </xpath>
+
+        </template>
+    </data>
+</odoo>

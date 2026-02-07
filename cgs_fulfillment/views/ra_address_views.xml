@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_ra_address_tree" model="ir.ui.view">
+            <field name="name">cgs.ra.address.tree</field>
+            <field name="model">cgs.ra.address</field>
+            <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="company_id" optional="show"/>
+                <field name="is_company" invisible="1"/>
+                <field name="jurisdiction_id"/>
+                <field name="partner_id" optional="show"/>
+                <field name="phone" optional="show"/>
+            </tree>
+            </field>
+        </record>
+        
+        <record id="view_ra_address_form" model="ir.ui.view">
+            <field name="name">cgs.ra.address.form</field>
+            <field name="model">cgs.ra.address</field>
+            <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field class="text-break" name="name" placeholder="RA Office name"/></h1>
+                    </div>
+                    <group>
+                        <group name="address_group">
+                            <label for="street" string="Address"/>
+                            <div class="o_address_format">
+                                <field name="street" placeholder="Street..." class="o_address_street"/>
+                                <field name="street2" placeholder="Street 2..." class="o_address_street"/>
+                                <field name="city" placeholder="City" class="o_address_city"/>
+                                <field name="state_id" class="o_address_state" placeholder="State" options='{"no_open": True}'/>
+                                <field name="zip" placeholder="ZIP" class="o_address_zip"/>
+                                <field name="country_id" placeholder="Country" class="o_address_country" options='{"no_open": True, "no_create": True}'/>
+                            </div>
+                            <field name="county"/>
+                            <field name="phone"/>
+                            <field name="email"/>
+                        </group>
+                        <group name="jurisdiction_group">
+                            <field name="company_id"/>
+                            <field name="jurisdiction_id"/>
+                            <field name="agent_number"/>
+                            <field name="cgs_type" invisible="1"/>
+                            <field name="type" invisible="1"/>
+                            <field name="is_company" invisible="1"/>
+                        </group>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+            </field>
+        </record>
+        
+        <record id="view_ra_address_search" model="ir.ui.view">
+            <field name="name">cgs.ra.address.search</field>
+            <field name="model">cgs.ra.address</field>
+            <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="phone"/>
+                <field name="jurisdiction_id" select="1"/>
+                <field name="company_id" select="1"/>
+                <separator/>
+                <group expand="0" string="Group By...">
+                    <filter string="Jurisdiction" name="jurisdiction_id" domain="[]" context="{'group_by': 'jurisdiction_id'}"/>
+                    <filter string="Business Unit" name="company_id" domain="[]" context="{'group_by': 'company_id'}"/>
+                </group>
+            </search>
+            </field>
+        </record>
+        
+        <record model="ir.actions.act_window" id="act_open_ra_address_view">
+            <field name="name">RA Address</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">cgs.ra.address</field>
+            <field name="view_mode">tree,form</field>
+            <field name="search_view_id" ref="view_ra_address_search"/>
+            <field name="domain">[]</field>
+            <field name="context">{}</field>
+        </record>
+        
+        <menuitem id="menu_ra_config"
+                  parent="cgs_fulfillment.fulfillment_menu_root"
+                  name="Configuration"
+                  sequence="200">
+            <menuitem id="menu_ra_address"
+                      action="act_open_ra_address_view"/>
+            <menuitem id="menu_state_link"
+                      action="cgs.act_open_state_link_view"/>
+        </menuitem>
+
+
+    </data>
+</odoo>

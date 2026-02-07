@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_cgs_entity_form" model="ir.ui.view">
+            <field name="name">cgs.entity.form</field>
+            <field name="model">cgs.entity</field>
+            <field name="inherit_id" ref="cgs_entity.cgs_entity_view_form"/>
+            <field name="arch" type="xml">
+                <field name="subscription_ids" position="attributes">
+                    <attribute name="attrs">{}</attribute>
+                    <attribute name="readonly">1</attribute>
+                </field>
+                <xpath expr="//field[@name='evidence_ids']/tree/field[@name='type']"  position="replace">
+                    <field name="visible_type"/>
+                </xpath>
+            </field>
+        </record>
+        <record id="view_cgs_entity_fulfillment_admin_form" model="ir.ui.view">
+            <field name="name">cgs.entity.form</field>
+            <field name="model">cgs.entity</field>
+            <field name="inherit_id" ref="cgs_fulfillment.view_cgs_entity_form"/>
+            <field name="groups_id" eval="[Command.link(ref('cgs_fulfillment.group_fulfillment_admin')),Command.link(ref('cgs_account.cgs_lead_account_manager'))]"/>
+            <field name="arch" type="xml">
+                <field name="subscription_ids" position="attributes">
+                    <attribute name="readonly">0</attribute>
+                </field>
+            </field>
+        </record>
+
+        <record id="view_cgs_entity_dba_form" model="ir.ui.view">
+            <field name="model">cgs.entity.dba</field>
+            <field name="inherit_id" ref="cgs_entity.cgs_entity_dba_view_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//sheet/group[last()]" position="after">
+                    <div attrs="{'invisible': [('jurisdiction_id', '=', False)]}">
+                        <separator string="DBA Rules"/>
+                        <group>
+                            <group col="1">
+                                <field name="dba_jurisdiction_id" options='{"no_open": True}'/>
+                                <field name="dba_signature_requirement" />
+                                <field name="dba_term" />
+                            </group>
+                            <group col="2">
+                                <field name="dba_filing_type" />
+                                <field name="dba_original_signature" />
+                                <field name="dba_address_requirement" />
+                                <field name="dba_name_availability" />
+                            </group>
+                            <group cols="1">
+                                <field name="dba_notes"/>
+                            </group>
+                        </group>
+                    </div>
+                </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>

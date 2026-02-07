@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<odoo>
+    <record id="product_template_tree" model="ir.ui.view">
+        <field name="name">Product Template Tree Custom</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_tree_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_open_label_layout']" position="replace">
+                <!-- Removing the print label button here -->
+            </xpath>
+        </field>
+    </record>
+
+    <record id="product_template_cgs_form" model="ir.ui.view">
+        <field name="name">product.template.cgs.form</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_only_form_view"/>
+        <field name="arch" type="xml">
+            <field name="detailed_type" position="after">
+                <field name="tag_ids" widget="many2many_tags" />
+                <field name="subscription_type"/>
+                <field name="fulfillment_model"/>
+                <field name="multi_service_enabled"/>
+                <field name="multi_allowed"/>
+            </field>
+        </field>
+    </record>
+</odoo>

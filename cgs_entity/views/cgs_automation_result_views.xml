@@ -1,0 +1,115 @@
+<?xml version="1.0"?>
+<odoo>
+    <record id="cgs_automation_result_form" model="ir.ui.view">
+        <field name="name">cgs.automation.result.form</field>
+        <field name="model">cgs.automation.result</field>
+
+        <field name="arch" type="xml">
+            <form string="Units" duplicate="false" create="false">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="type"/>
+                            <field name="create_date"/>
+                            <label for="account_id"/>
+                            <div class="o_row">
+                                <field name="account_id" class="copy_field"
+                                   options="{'no_create': True, 'no_quick_create' : True}"
+                                   context="{'form_view_ref': 'cgs_account.cgs_account_view_form'}"/>
+                                <a onclick="copyToClipboard('account_id')" attrs="{'invisible': [('account_id', 'in', [False, ''])]}" href="#" title="Copy to Clipboard">
+                                    <i class="fa fa-clipboard"/>
+                                </a>
+                            </div>
+                            <label for="entity_id"/>
+                            <div class="o_row">
+                                <field name="entity_id" class="copy_field"/>
+                                <a onclick="copyToClipboard('entity_id')" attrs="{'invisible': [('entity_id', 'in', [False, ''])]}" href="#" title="Copy to Clipboard">
+                                    <i class="fa fa-clipboard"/>
+                                </a>
+                            </div>
+                        </group>
+                        <group>
+                            <label for="order_id"/>
+                            <div class="o_row">
+                                <field name="order_id" class="copy_field"/>
+                                <a onclick="copyToClipboard('order_id')" attrs="{'invisible': [('order_id', 'in', [False, ''])]}" href="#" title="Copy to Clipboard">
+                                    <i class="fa fa-clipboard"/>
+                                </a>
+                            </div>
+                            <field name="result"/>
+                            <field name="details"/>
+                        </group>
+                    </group>
+<!--                    <notebook>-->
+<!--                        <page string="Units">-->
+<!--                            <field name="unit_ids"/>-->
+<!--                        </page>-->
+<!--                    </notebook>-->
+                </sheet>
+
+            </form>
+        </field>
+    </record>
+
+    <record id="cgs_automation_result_search" model="ir.ui.view">
+        <field name="name">cgs.automation.result.search</field>
+        <field name="model">cgs.automation.result</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="entity_id"/>
+                <field name="type"/>
+                <field name="order_id"/>
+                <field name="result"/>
+                <field name="details"/>
+
+                <filter string="Success" name="success"
+                        domain="[('result', '=', 'Success')]"></filter>
+                <filter string="Failure" name="failure"
+                        domain="[('result', '=', 'Failure')]"></filter>
+
+                <group expand="0" string="Group By">
+                    <filter name="type" domain="[]" context="{'group_by': 'type'}"/>
+                    <filter name="entity_id" domain="[]" context="{'group_by': 'entity_id'}"/>
+                    <filter name="order_id" domain="[]" context="{'group_by': 'order_id'}"/>
+                    <filter name="result" domain="[]" context="{'group_by': 'result'}"/>
+                    <filter name="details" domain="[]" context="{'group_by': 'details'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+
+    <record id="cgs_automation_result_tree" model="ir.ui.view">
+        <field name="name">cgs.automation.result.tree</field>
+        <field name="model">cgs.automation.result</field>
+        <field name="arch" type="xml">
+            <tree default_order="create_date desc" create="false" delete="false" edit="false">
+                <field name="type"/>
+                <field name="create_date"/>
+                <field name="entity_id"/>
+                <field name="order_id"/>
+                <field name="result"/>
+                <field name="details"/>
+            </tree>
+        </field>
+    </record>
+
+
+    <record id="cgs_automation_result_action" model="ir.actions.act_window">
+        <field name="name">Auto Renewal Results</field>
+        <field name="res_model">cgs.automation.result</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="cgs_unit_menu_units"
+              name="Units"
+              action="cgs_entity.cgs_entity_units_action"
+              parent="cgs_entity.cgs_unit_menu"
+              sequence="1"/>
+
+    <menuitem id="cgs_unit_menu_renewal_results"
+              name="Auto Renewal Results"
+              action="cgs_automation_result_action"
+              parent="cgs_entity.cgs_unit_menu"
+              sequence="2"/>
+</odoo>

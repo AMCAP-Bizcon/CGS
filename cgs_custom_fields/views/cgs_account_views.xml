@@ -1,0 +1,86 @@
+<?xml version="1.0"?>
+<odoo>
+    <record id="cgs_account_view_form_inherit" model="ir.ui.view">
+        <field name="name">cgs.account.form.short.inherit</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="cgs_account.cgs_account_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='internal_notes']" position="after">
+                <page string="Custom Fields" attrs="{'invisible': [('cgs_type', '!=', 'account')]}">
+                    <button name="action_open_custom_field_wizard"
+                            type="object"
+                            string="Add Custom Field"
+                            class="btn-primary"
+                            icon="fa-plus"/>
+                    <group string="Custom Fields">
+                    <field name="custom_field_ids" nolabel="1">
+                        <tree editable="bottom" create="0" delete="0" default_order="id asc">
+                            <field name="name" />
+                            <field name="description" />
+                            <field name="field_type" readonly="1"/>
+                            <field name="target_model" readonly="1"/>
+                            <field name="is_active" widget="boolean_toggle"/>
+                            <field name="export_ids" widget="many2many_tags" options="{'no_create': True, 'no_create_edit': True}" />
+                            <field name="parent_field_id" attrs="{'invisible': [('field_type', '!=', 'dropdown')]}" readonly="1"/>
+                            <button attrs="{'invisible': [('field_type', '!=', 'dropdown')]}" name="action_show_options"
+                                    type="object"
+                                    string="Values"
+                                    context="{'is_editable': True}"
+                                    icon="fa-list"/>
+                        </tree>
+                    </field>
+                        <separator string="Custom Fields (Inherited)" colspan="2"/>
+                    <field name="inherited_custom_field_ids" nolabel="1">
+                        <tree editable="bottom" create="0" delete="0" edit="0" default_order="id asc">
+                            <field name="name" readonly="1"/>
+                            <field name="description" readonly="1" />
+                            <field name="field_type" readonly="1"/>
+                            <field name="target_model" readonly="1"/>
+                            <field name="is_active"/>
+                            <field name="export_ids" widget="many2many_tags" readonly="1" />
+                            <field name="parent_field_id" attrs="{'invisible': [('field_type', '!=', 'dropdown')]}" readonly="1"/>
+                            <button attrs="{'invisible': [('field_type', '!=', 'dropdown')]}" name="action_show_options"
+                                    type="object"
+                                    string="Values"
+                                    context="{'is_editable': False}"
+                                    icon="fa-list"/>
+                        </tree>
+                    </field>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_cgs_custom_field_option_tree" model="ir.ui.view">
+      <field name="name">cgs.custom.field.option.tree</field>
+      <field name="model">cgs.custom.field.option</field>
+      <field name="arch" type="xml">
+        <tree string="Custom Field Options"
+              editable="bottom"
+              create="0"
+              edit="0"
+        >
+            <field name="value"/>
+            <field name="parent_option_id"
+                   domain="[('field_id', '=', context.get('default_parent_field_id'))]"
+                   options="{'no_create': True, 'no_create_edit': True}"/>
+        </tree>
+      </field>
+    </record>
+
+    <record id="view_cgs_custom_field_option_tree_editable" model="ir.ui.view">
+      <field name="name">cgs.custom.field.option.tree.editable</field>
+      <field name="model">cgs.custom.field.option</field>
+      <field name="arch" type="xml">
+        <tree string="Custom Field Options"
+              editable="bottom"
+        >
+            <field name="value"/>
+            <field name="parent_option_id"
+                   domain="[('field_id', '=', context.get('default_parent_field_id'))]"
+                   options="{'no_create': True, 'no_create_edit': True}"/>
+        </tree>
+      </field>
+    </record>
+</odoo>

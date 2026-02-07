@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_send_email_to_vendor" model="ir.ui.view">
+        <field name="name">Send to Vendor</field>
+        <field name="model">cgs.fulfillment.email.vendor</field>
+        <field name="inherit_id" ref="mail.email_compose_message_wizard_form"/>
+        <field name="arch" type="xml">
+            <field name="subject" position="after">
+                <field name="due_date"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="action_open_email_wizard" model="ir.actions.server">
+        <field name="name">Send to Vendor</field>
+        <field name="model_id" ref="model_cgs_fulfillment_workflow"/>
+        <field name="binding_model_id" ref="model_cgs_fulfillment_workflow"/>
+        <field name="state">code</field>
+        <field name="code">
+            action = records.action_open_ucc_email_wizard()
+        </field>
+    </record>
+</odoo>

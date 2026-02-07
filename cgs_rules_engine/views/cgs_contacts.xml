@@ -1,0 +1,79 @@
+<odoo>
+    <data>
+        <record id="view_cgs_routing_rule_union_tree" model="ir.ui.view">
+            <field name="name">cgs.routing.rule.union.tree</field>
+            <field name="model">cgs.routing.rule.union</field>
+            <field name="arch" type="xml">
+                <tree create="false" export_xlsx="false" >
+                    <field name="email" string="Email"/>
+                    <field name="emp_name" string="Name"/>
+                    <button name="open_edit_modal"
+                            type="object"
+                            icon="fa-pencil"
+                            class="btn-secondary o_form_button_edit"
+                            attrs="{'invisible': [('is_galaxy_contact', '=', True)]}" />
+                    <field name="to_count" string="To"/>
+                    <field name="cc_count" string="Cc"/>
+                    <field name="is_galaxy_contact" invisible="1" />
+                    <button name="action_open_reassign_popup" string="Reassign" type="object" icon="fa-edit" class="btn-primary" attrs="{'invisible': ['|', ('id', '>', 0), '&amp;', ('to_count', '=', 0), ('cc_count', '=', 0)]}"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_cgs_contact_reassign_wizard_form" model="ir.ui.view">
+            <field name="name">cgs.routing.contact.reassign.wizard.form</field>
+            <field name="model">cgs.routing.contact.reassign.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Contact: Reassign Email">
+                    <div class="alert alert-info" style="margin-bottom: 15px;">
+                        <b>Note:</b> This change will update all the rules associated with this Email.
+                    </div>
+                    <group>
+                        <field name="email" invisible="1" class="rule-field-readonly-background"/>
+                        <field name="email_display" readonly="1" class="rule-field-readonly-background"/>
+                        <field name="account_id" invisible="1"/>
+                        <field name="reassign_to" required="1"  options="{'no_quick_create': True}" context="{'default_account_id':account_id}"/>
+
+                    </group>
+                    <footer>
+                        <button string="Reassign" type="object" name="action_reassign" class="btn-primary"/>
+                        <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_cgs_contact_reassign_wizard" model="ir.actions.act_window">
+            <field name="name">Reassign Contact</field>
+            <field name="res_model">cgs.routing.contact.reassign.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+
+        <record id="view_cgs_routing_rule_union_search" model="ir.ui.view">
+            <field name="name">cgs.routing.rule.union.search</field>
+            <field name="model">cgs.routing.rule.union</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="email" string="Email"/>
+                </search>
+            </field>
+        </record>
+
+        <record id="action_cgs_mailinglist" model="ir.actions.act_window">
+            <field name="name">Mailinglist List</field>
+            <field name="res_model">cgs.routing.rule.union</field>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="view_cgs_routing_rule_union_tree" />
+            <field name="search_view_id" ref="view_cgs_routing_rule_union_search"/>
+            <field name="domain">[('account_id', '=', active_id)]</field>
+            <field name="context">
+                {
+                    'create': False,
+                    'import_enabled': False,
+                    'default_account_id': active_id,
+                }
+            </field>
+        </record>
+    </data>
+</odoo>

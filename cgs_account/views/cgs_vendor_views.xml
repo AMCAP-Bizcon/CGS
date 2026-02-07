@@ -1,0 +1,54 @@
+<?xml version="1.0"?>
+<odoo>
+    <record id="view_vendor_search" model="ir.ui.view">
+        <field name="name">res.vendor.search</field>
+        <field name="model">res.partner</field>
+        <field name="arch" type="xml">
+            <search string="Vendors">
+                <field name="name" string="Vendors"/>
+                <field name="street"/>
+                <field name="street2" />
+                <field name="city"/>
+                <field name="state_id"/>
+                <field name="country_id"/>
+                <field name="phone"/>
+                <field name="email"/>
+                <filter string="CPU Approved - Yes" name="active" domain="[('cpu_approved', '=', 'yes')]"/>
+                <filter string="CPU Approved - No" name="active" domain="[('cpu_approved', '!=', 'yes')]"/>
+            </search>
+        </field>
+    </record>
+    <record id="view_vendor_tree" model="ir.ui.view">
+        <field name="name">res.vendor.tree</field>
+        <field name="model">res.partner</field>
+        <field name="arch" type="xml">
+            <tree string="Vendors">
+                <field name="name" string="Vendors"/>
+                <field name="street" optional="show"/>
+                <field name="street2" optional="show"/>
+                <field name="city" optional="show"/>
+                <field name="state_id" optional="show"/>
+                <field name="country_id" optional="show"/>
+                <field name="cpu_approved" optional="show"/>
+                <field name="phone" optional="show"/>
+                <field name="email" optional="show"/>
+                <field name="user_id" optional="hide"/>
+                <field name="activity_ids" optional="hide"/>
+            </tree>
+        </field>
+    </record>
+    <record id="vendor_action_window" model="ir.actions.act_window">
+        <field name="name">My Vendors</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('cgs_type', '=', 'vendor')]</field>
+        <field name="context">{'default_cgs_type': 'vendor', 'default_company_id': False, 'cgs_type': 'vendor', 'default_size': 'service_provider', 'size': 'service_provider' }
+        </field>
+        <field name="search_view_id" ref="view_vendor_search"/>
+        <field name="view_id" ref="view_vendor_tree"/>
+    </record>
+    <record id="purchase.menu_procurement_management_supplier_name" model="ir.ui.menu">
+        <field name="name">Vendors</field>
+        <field name="action" ref="cgs_account.vendor_action_window"/>
+    </record>
+</odoo>

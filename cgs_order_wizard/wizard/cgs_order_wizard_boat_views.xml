@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_cgs_order_wizard_boat" model="ir.ui.view">
+        <field name="name">cgs.order.wizard.boat.form</field>
+        <field name="model">cgs.order.wizard.boat</field>
+        <field name="arch" type="xml">
+            <form string="Quote Builder">
+                <header>
+                    <field name="state" widget="statusbar" options="{'clickable': '1'}"/>
+                </header>
+                <sheet>
+                    <group colspan="2">
+                        <group col="1">
+                            <field name="qty_a" options='{"type": "number"}'/>
+                            <field name="qty_1" options='{"type": "number"}'/>
+                            <field name="qty_2" options='{"type": "number"}'/>
+                            <field name="qty_3" options='{"type": "number"}'/>
+                            <field name="qty_4" options='{"type": "number"}'/>
+                        </group>
+                        <group col="2">
+                            <field name="duration"/>
+                            <field name="courier_fees"/>
+                            <field name="is_new_boat_registration" widget='radio' options="{'horizontal': true}" />
+                        </group>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_previous" string="Previous" type="object"/>
+                    <button name="action_create_quote" string="Create Quote" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

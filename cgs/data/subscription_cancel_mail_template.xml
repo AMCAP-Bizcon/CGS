@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<odoo>
+    <data>
+        <record id="email_template_subscription_cancel_mp" model="mail.template">
+            <field name="name">Subscription Cancel request for manual processing</field>
+            <field name="model_id" ref="cgs.model_sale_order"/>
+            <field name="subject">[Needs Attention] Subscription Cancel request for manual processing</field>
+            <field name="email_from">{{ (object.user_id.email_formatted) }}</field>
+            <field name="partner_to" />
+            <field name="email_to">{{ ctx['email_to'] }}</field>
+            <field name="body_html" type="html">
+                <div class="emailBodyWrapper">
+                    <table role="presentation" border="0" cellpadding="0" cellspacing="0" class="emailTemplateContent">
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <p>A subscription was identified in our system, but could not be automatically canceled due to having a related order that has been marked paid, or included in an invoice.</p>
+                                    <p>Please review the following details to find and cancel any related orders as needed for the customer.</p>
+                                    <br />
+                                    <p>Entity Name: <strong><t t-out="object.entity_id.display_name"/></strong></p>
+                                    <p>Entity Type: <strong><t t-out="object.entity_id.entity_type"/></strong></p>
+                                    <p>Jurisdiction: <strong><t t-out="ctx['jurisdiction']"/></strong></p>
+                                    <p>Order ID: <strong><t t-out="object.name"/></strong></p>
+                                    <p>CPL: <strong><t t-out="ctx['item_number']"/></strong></p>
+                                    <p>Subscription Name: <strong><t t-out="ctx['product_template']"/></strong></p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </field>
+            <field name="lang">{{ object.partner_id.lang }}</field>
+            <field name="auto_delete" eval="True"/>
+        </record>
+    </data>
+</odoo>

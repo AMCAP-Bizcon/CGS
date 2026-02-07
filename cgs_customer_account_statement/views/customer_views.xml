@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="cgs_account_view_form_inherit" model="ir.ui.view">
+        <field name="name">cgs.account.form.short</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="cgs_account.cgs_account_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='customizations']" position="before">
+                <page string='Statement' name="customer_statement">
+                    <group>
+                        <group>
+                            <field name="by_date"/>
+                            <field name="to_date" attrs="{'invisible':[('by_date','=',False)]}"/>
+                        </group>
+                        <group>
+                            <div class="btn-group">
+                                <button name="generate_customer_account_lines" string='Update Balance'
+                                        type="object"/>
+                                <button name="print_customer_statement" string='Print Statement'
+                                        type="object"/>
+                                <button name="send_customer_statement" string='Send Statement'
+                                        type="object"/>
+                            </div>
+                        </group>
+                    </group>
+                    <field name="customer_account_lines" readonly="1">
+                        <tree>
+                            <field name="invoice_ref"/>
+                            <field name="invoice_date"/>
+<!--                            <field name="due_date"/>-->
+                            <field name="entity_name"/>
+                            <field name="order_name"/>
+                            <field name="amount" widget="monetary"/>
+                            <field name="paid_amount" widget="monetary"/>
+                            <field name="balance" widget="monetary" decoration-danger="is_due"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="is_due" invisible="1"/>
+                        </tree>
+                        <form>
+                            <group>
+                                <group>
+                                    <label for="invoice_id"/>
+                                    <div class="o_row">
+                                        <field name="invoice_id" class="copy_field"/>
+                                        <a onclick="copyToClipboard('invoice_id')" attrs="{'invisible': [('invoice_id', 'in', [False, ''])]}" href="#" title="Copy to Clipboard">
+                                            <i class="fa fa-clipboard"/>
+                                        </a>
+                                    </div>
+                                    <field name="invoice_date"/>
+                                    <field name="due_date"/>
+                                </group>
+                                <group>
+                                    <field name="amount"/>
+                                    <field name="paid_amount"/>
+                                    <field name="balance"/>
+                                </group>
+                            </group>
+                        </form>
+                    </field>
+                    <group name="note_group" col="6">
+                        <group colspan="4">
+                        </group>
+                        <group class="oe_subtotal_footer oe_right" colspan="2" name="invoice_due">
+                            <field name="customer_due_amount"/>
+                            <field name="customer_overdue_amount" class="text-danger"/>
+                        </group>
+                        <div class="oe_clear"/>
+                    </group>
+                    <table style="width:100%;border:1px solid black;text-align:center">
+                        <thead style="background: #F5F5F5; color:black">
+                            <th style="width:12.5%;border:1px solid black;text-align:center">Not Due</th>
+                            <th style="width:12.5%;border:1px solid black;text-align:center">0-30</th>
+                            <th style="width:12.5%;border:1px solid black;text-align:center">31-60</th>
+                            <th style="width:12.5%;border:1px solid black;text-align:center">61-90</th>
+                            <th style="width:12.5%;border:1px solid black;text-align:center">91-120</th>
+                            <th style="width:12.5%;border:1px solid black;text-align:center">121-150</th>
+                            <th style="width:12.5%;border:1px solid black;text-align:center">151-180</th>
+                            <th style="width:12.5%;border:1px solid black;text-align:center">Greater 180</th>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="border:1px solid black;text-align:center"><field name="not_due"
+                                                                                            readonly="1"/></td>
+                                <td style="border:1px solid black;text-align:center"><field name="first_due"
+                                                                                            readonly="1"/></td>
+                                <td style="border:1px solid black;text-align:center"><field name="second_due"
+                                                                                            readonly="1"/></td>
+                                <td style="border:1px solid black;text-align:center"><field name="third_due"
+                                                                                            readonly="1"/></td>
+                                <td style="border:1px solid black;text-align:center"><field name="fourth_due"
+                                                                                            readonly="1"/></td>
+                                <td style="border:1px solid black;text-align:center"><field name="five_due"
+                                                                                            readonly="1"/></td>
+                                <td style="border:1px solid black;text-align:center"><field name="six_due"
+                                                                                            readonly="1"/></td>
+                                <td style="border:1px solid black;text-align:center"><field name="seven_due"
+                                                                                            readonly="1"/></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="cgs_res_config_settings_view_form" model="ir.ui.view">
+            <field name="name">res.config.settings.view.form.inherit.cgs</field>
+            <field name="model">res.config.settings</field>
+            <field name="priority" eval="90"/>
+            <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//div[hasclass('settings')]" position="inside">
+                    <div class="app_settings_block" data-string="CGS" id="cgs" string="CGS" data-key="cgs" groups="base.group_system">
+                        <h2>CGS</h2>
+                        <div class="row mt16 o_settings_container">
+                            <div class="col-12 col-lg-6 o_setting_box">
+                                <div class="o_setting_left_pane"/>
+                                <div class="o_setting_right_pane">
+                                    <div class="row mt16">
+                                        <label class="col-lg-3 o_light_label" for="governance_collector_api_key"/>
+                                        <field name="governance_collector_api_key" password="True"/>
+                                    </div>
+<!--                                    <field name="governance_collector_api_key"/>-->
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mt16 o_settings_container">
+                            <div class="col-12 col-lg-6 o_setting_box">
+                                <div class="o_setting_right_pane">
+                                    <div class="row mt16">
+                                        <label class="col-lg-3 o_light_label" for="ra_export_data_host"/>
+                                        <field name="ra_export_data_host"/>
+                                    </div>
+                                </div>
+                                <div class="o_setting_right_pane">
+                                    <div class="row mt16">
+                                        <label class="col-lg-3 o_light_label" for="ra_export_data_user"/>
+                                        <field name="ra_export_data_user"/>
+                                    </div>
+                                </div>
+                                <div class="o_setting_right_pane">
+                                    <div class="row mt16">
+                                        <label class="col-lg-3 o_light_label" for="ra_export_data_pass"/>
+                                        <field name="ra_export_data_pass" password="True"/>
+                                    </div>
+                                </div>
+                                <div class="o_setting_right_pane">
+                                    <div class="row mt16">
+                                        <label class="col-lg-3 o_light_label" for="ra_export_data_db"/>
+                                        <field name="ra_export_data_db"/>
+                                    </div>
+                                </div>
+                                <div class="o_setting_right_pane" id="cgs_dba_template_settings">
+                                    <div class="row mt16">
+                                        <label class="col-lg-3 o_light_label" for="disabled_order_templates"/>
+                                        <field name="disabled_order_templates"/>
+                                    </div>
+                                </div>
+                                <div class="o_setting_right_pane">
+                                    <div class="row mt16">
+                                        <label class="col-lg-3 o_light_label" for="allow_audit_manual_selection"/>
+                                        <field name="allow_audit_manual_selection"/>
+                                    </div>
+                                </div>
+                                <div class="o_setting_right_pane">
+                                    <div class="row mt16">
+                                        <label class="col-lg-3 o_light_label" for="api_cache_ttl"/>
+                                        <field name="api_cache_ttl"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

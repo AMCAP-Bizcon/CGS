@@ -1,0 +1,56 @@
+<?xml version="1.0"?>
+<odoo>
+    <data>
+        <record id="email_template_final_packet" model="mail.template">
+            <field name="name">Final Packet/Evidence</field>
+            <field name="model_id" ref="cgs.model_sale_order"/>
+            <field name="subject">Congrats! Order for{{ object.entity_id.display_name }} is Ready.</field>
+            <field name="email_from">{{ (object.user_id.email_formatted or user.email_formatted) }}</field>
+            <field name="partner_to">{{ object.partner_id.id }}</field>
+            <field name="body_html" type="html">
+                <div class="emailBodyWrapper">
+                    <table role="presentation" border="0" cellpadding="0" cellspacing="0" class="emailTemplateContent">
+                        <thead>
+                            <tr>
+                                <th>
+                                    <t t-set="formatted_partner_name" t-value="object.order_id.ro_ordered_by_id.parent_id.display_name.lower().replace(' ', '-')"/>
+                                    <img t-attf-src="https://s3.amazonaws.com/images.corporatecreationspartnerships.com/public/partner-{{formatted_partner_name}}.png" t-att-alt="object.order_id.ro_ordered_by_id.parent_id.display_name"/>
+                                </th>
+                            </tr>
+                            <tr>
+                                <th><h1>Congrats! Your order is complete.</h1></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <p>Hi <strong><t t-out="object.partner_id.name"/></strong>,</p>
+                                    <p>It’s time to celebrate! Your order for <strong><t t-out="object.entity_id.display_name"/></strong> is complete.</p>
+                                    <p>Simply click the link below to access your documents.</p>
+                                    <p>Thank you for letting us partner with you.</p>
+                                    <br />
+                                    <p><t t-out="object.partner_id.parent_name"/></p>
+                                    <br />
+                                    <t t-set="ar_collector_url" t-value="object.env['ir.config_parameter'].sudo().get_param('cgs.governance_collector_url')"/>
+                                    <strong><a t-attf-href="{{ar_collector_url}}" class="btn btn-primary">Access My Documents</a></strong>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p class="text-center">
+                        Need help? <t t-if="object.ordered_by_account_support_contact_phone">
+                        Contact: Phone: <a t-attf-href="tel:{{object.ordered_by_account_support_contact_phone}}"><t t-out="object.ordered_by_account_support_contact_phone"/></a> or </t>
+                        Email: <a t-attf-href="mailto:{{object.ordered_by_account_support_contact_email}}"><t t-out="object.ordered_by_account_support_contact_email"/></a>
+                    </p>
+                    <p class="text-center small">
+                        <strong>
+                            Powered by Corporate Creations, a Computershare Company, in Partnership with <t t-out="object.order_id.ro_ordered_by_id.parent_id.display_name"/>
+                        </strong>
+                    </p>
+                </div>
+            </field>
+            <field name="lang">{{ object.partner_id.lang }}</field>
+            <field name="auto_delete" eval="True"/>
+        </record>
+    </data>
+</odoo>

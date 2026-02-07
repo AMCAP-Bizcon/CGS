@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <template id="mail_notification_renewal_single_quote_and_proforma" name="Mail: Subscription renewal proforma mail notification template">
+            <table border="0" cellpadding="0" cellspacing="0" style="padding-top: 16px; background-color: #F1F1F1; font-family:Verdana, Arial,sans-serif; color: #454748; width: 100%; border-collapse:separate;"><tr><td align="center">
+            <table border="0" cellpadding="0" cellspacing="0" width="590" style="padding: 24px; background-color: white; color: #454748; border-collapse:separate;">
+            <tbody>
+                <!-- HEADER -->
+                <tr>
+                    <td align="center" style="min-width: 590px;">
+                        <t t-set="access_action" t-value="record.with_context(force_website=True).get_access_action()"/>
+                        <t t-set="is_online" t-value="access_action and access_action['type'] == 'ir.actions.act_url'"/>
+                        <t t-set="base_url" t-value="record.get_base_url()"/>
+                        <t t-set="share_url" t-value="is_online and record._get_share_url(redirect=True, signup_partner=notification_is_customer, share_token=True)"/>
+                        <t t-set="access_url" t-value="is_online and share_url and base_url + share_url or ''"/>
+                        <table border="0" cellpadding="0" cellspacing="0" width="100%" style="background-color: white; padding: 0; border-collapse:separate;">
+                            <tr><td valign="middle">
+                                <span>
+                                    <div t-attf-style="width: 100%; position: relative; height: 200px; overflow: hidden; background: radial-gradient(ellipse at center, #{record._context.get('header_color', '#8E086B')} 0%, #{record._context.get('header_color', '#875A7B')} 100%)">
+                                        <!-- Header with flexbox -->
+                                        <div style="display: flex; align-items: center; padding: 20px; gap: 20px;">
+                                            <!-- Primary Logo -->
+                                            <t t-if="record._context.get('primary_logo')">
+                                                <img t-att-src="record._context.get('primary_logo')"
+                                                     style="height: 45px;"/>
+                                            </t>
+                                            <t t-else="">
+                                                <img src="https://sop-email-images-test.s3.us-east-1.amazonaws.com/computersharelogo.png"
+                                                 style="height: 45px;"/>
+                                            </t>
+
+                                            <!-- Vertical Line (only if secondary logo exists) -->
+                                            <t t-if="record._context.get('secondary_logo_url')">
+                                                <hr style="border: none; border-right: 2px solid orange; height: 50px; width: 2px; margin: 0;"/>
+                                            </t>
+
+                                            <!-- Secondary Logo -->
+                                            <t t-if="record._context.get('secondary_logo_url')">
+                                                <img t-att-src="record.get_account_logo()"
+                                                     class="partner-logo"
+                                                     style="height: 45px;"
+                                                     t-att-alt="record._context.get('account_name', '')"/>
+                                            </t>
+                                        </div>
+
+                                        <!-- Subject at bottom -->
+                                        <div style="position: absolute; bottom: 10%; left: 5%; z-index: 10; color: white; font-family: 'Aptos', sans-serif; font-size: 13pt; width: 90%; text-align: center;">
+                                            <t t-out="message.subject"/>
+                                        </div>
+                                    </div>
+
+                                </span>
+                            </td></tr>
+
+                        </table>
+                    </td>
+                </tr>
+                <!-- CONTENT -->
+                <tr>
+                    <td style="padding-top: 32px; font-family: 'Aptos', sans-serif; font-size: 11pt;">
+                        <t t-out="message.body"/>
+                        <br/>
+                        <div style="text-align: center;">
+                            <a t-att-href="access_url"
+                                t-attf-style="background: radial-gradient(ellipse at center, #{record._context.get('cta_button_color', '#8E086B')} 0%, #{record._context.get('cta_button_color', '#875A7B')} 100%);
+                                       padding: 8px 16px;
+                                       text-decoration: none;
+                                       color: #fff;
+                                       border-radius: 5px;
+                                       font-family: 'Aptos', sans-serif;
+                                       font-size: 13pt;
+                                       font-weight: bold;
+                                       display: inline-block;">
+                                <t t-out="record._context.get('email_button_text', 'Review Now')"/>
+                            </a>
+                        </div>
+                        <br/>
+                        <p>Thank you for letting us serve as your trusted provider.</p>
+                    </td>
+                </tr>
+                <!-- FOOTER -->
+                <tr>
+                    <td style="padding: 0; font-size:11px;">
+                        <hr width="100%" style="background-color:rgb(204,204,204);border:medium none;clear:both;display:block;font-size:0px;min-height:1px;line-height:0; margin: 32px 0px 4px 0px;"/>
+                        <div style="font-size: 12px; text-align: center;">
+                            <p>Need Help? Contact your Account Manager/Customer Service team<br/>
+                                or reach out to us via 
+                                        <t t-set="help_value" t-value="record._context.get('web_help_url')"/>
+                                        <t t-if="help_value">
+                                            <t t-if="record._context.get('is_invoice_help_email')">
+                                                <a t-att-href="'mailto:%s' % help_value"
+                                                t-out="help_value"/>
+                                            </t>
+                                            <t t-else="">
+                                                <a t-att-href="help_value"
+                                                t-out="help_value"/>
+                                            </t>
+                                        </t>
+                            </p>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+            </table>
+            </td></tr>
+            </table>
+        </template>
+
+        <template id="portal_share_template_inherit" inherit_id="portal.portal_share_template">
+            <xpath expr="//a/following-sibling::br[1]" position="replace"/>
+            <xpath expr="//a" position="replace">
+                <t t-if="not record.env.context.get('hide_share_link', False)">
+                    <a t-attf-href="#{share_link}"
+                       style="background-color: #875A7B; padding: 10px; text-decoration: none; color: #fff; border-radius: 5px; font-size: 12px;">
+                        <strong>Open </strong><strong t-esc="record.display_name"/>
+                    </a>
+                    <br/>
+                </t>
+            </xpath>
+        </template>
+    </data>
+</odoo>

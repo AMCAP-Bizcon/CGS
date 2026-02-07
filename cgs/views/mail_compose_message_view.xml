@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="email_compose_message_wizard_form_inherited" model="ir.ui.view">
+            <field name="name">mail.compose.message.form.inherit</field>
+            <field name="model">mail.compose.message</field>
+            <field name="inherit_id" ref="mail.email_compose_message_wizard_form"/>
+            <field name="arch" type="xml">
+                <field name="partner_ids" position="attributes"><attribute name="domain">[('email', '!=', False),('email', '!=', '')]</attribute></field>
+            </field>
+        </record>
+    </data>
+</odoo>

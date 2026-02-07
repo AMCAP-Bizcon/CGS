@@ -1,0 +1,23 @@
+<odoo>
+    <record id="view_cgs_routing_rule_union_form" model="ir.ui.view">
+        <field name="name">cgs.routing.rule.union.form</field>
+        <field name="model">cgs.routing.rule.union</field>
+        <field name="arch" type="xml">
+            <form string="Add Contact">
+                <sheet>
+                    <group>
+                        <field name="email"/>
+                        <field name="is_company"/>
+                    </group>
+                    <group attrs="{'invisible': [('is_company', '=', True)]}">
+                        <field name="first_name"/>
+                        <field name="last_name"/>
+                    </group>
+                    <group attrs="{'invisible': [('is_company', '=', False)]}">
+                        <field name="company_name"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="account_size_report_wizard_view" model="ir.ui.view">
+        <field name="name">Account Size Report Wizard</field>
+        <field name="model">account.size.report.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Report Options">
+                <group col="4">
+                    <field name="start_date" widget="daterange"
+                           options="{'related_end_date': 'end_date'}"/>
+                    <field name="end_date" widget="daterange"
+                           options="{'related_start_date': 'start_date'}"/>
+                    <field name="product_or_variant" widget="radio" options="{'horizontal': True}"/>
+                    <field name="product_ids" colspan="4" widget="many2many_tags"
+                           attrs="{'invisible': [('product_or_variant','=', 'variant')]}"/>
+                    <field name="variant_ids" colspan="4" widget="many2many_tags"
+                           attrs="{'invisible': [('product_or_variant','=', 'product')]}"/>
+                </group>
+                <group col="4" string="Accounts" invisible="context.get('hide_partners')">
+                    <field name="partner_ids"  colspan="4" widget="many2many_tags"/>
+                </group>
+                <field name="line_ids" invisible="1"/>
+                <footer>
+                    <button name="check_report" class="oe_highlight"
+                            string="Print" type="object"/>
+                    or
+                    <button name="check_report" string="Print Excel"
+                            type="object" class="oe_highlight"
+                            context="{'excel_report':1}"/>
+                    <button string="Cancel" class="btn btn-default" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_account_size_report_wizard_view" model="ir.actions.act_window">
+        <field name="name">Get Account Size</field>
+        <field name="res_model">account.size.report.wizard</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="account_size_report_wizard_view"/>
+        <field name="target">new</field>
+    </record>
+
+    <record id="action_account_size_report_wizard_view2" model="ir.actions.act_window">
+        <field name="name">Get Account Size</field>
+        <field name="res_model">account.size.report.wizard</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="binding_model_id" ref="sale.model_res_partner"/>
+        <field name="binding_view_types">list</field>
+        <field name="binding_type">report</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="account_size_report_wizard_view"/>
+        <field name="context">{'default_partner_ids': active_ids, 'hide_partners': True}</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_account_reporting" name="Analysis" parent="cgs_account.cgs_account_menu_root">
+        <menuitem id="menu_account_size_report"
+                  sequence="20"
+                  action="action_account_size_report_wizard_view"/>
+    </menuitem>
+
+</odoo>

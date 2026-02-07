@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<odoo>
+    <menuitem id="cgs_research_menu_root" name="Research" action="cgs_research_model_action"
+              web_icon="cgs_research,static/description/icon.png" sequence="60">
+    </menuitem>
+</odoo>

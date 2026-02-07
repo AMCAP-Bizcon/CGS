@@ -1,0 +1,63 @@
+<odoo>
+	<record id="view_form_custom_model" model="ir.ui.view">
+		<field name="name">cgs.routing.test.rules.form.view</field>
+		<field name="model">cgs.routing.test.rules</field>
+		<field name="arch" type="xml">
+			 <form string="CGS Condition">
+				<sheet>
+						<button name="action_run_test_router" type="object" string="Run Test" class="btn-primary"/>
+							<group col="2">
+                                <group>
+                                    <field name="jurisdiction_selection" widget="many2one_tags" options="{'no_create': True, 'no_open': True}"/>
+									<field name="entity_selection" widget="many2one_tags" options="{'no_create': True, 'no_open': True}"/>
+									<field name="products_parameter_selection" widget="many2one_tags" options="{'no_create': True, 'no_open': True}"  attrs="{'invisible': [('show_invoice', '=', False)]}"/>
+                                    <field name="bill_group_selection" widget="many2one_tags" options="{'no_create': True, 'no_open': True}"  attrs="{'invisible': [('show_invoice', '=', False)]}"/>
+									<field name="invoice_type_selection" widget="many2one_tags" options="{'no_create': True, 'no_open': True}"  attrs="{'invisible': [('show_invoice', '=', False)]}"/>
+
+                                </group>
+                                <group>
+                                    <field name="document_type_view" attrs="{'invisible': [('show_document_type', '=', True)]}"/>
+                                    <field name="document_type_selection" widget="many2many_tags" options="{'no_create': True,'no_open': True}" invisible="1"/>
+                                    <field name="case_type_selection" widget="many2one_tags" options="{'no_create': True , 'no_open': True}" attrs="{'invisible': [('show_case_type', '=', False)]}"/>
+									<field name="matter_number_parameter_selection" widget="many2one_tags" options="{'no_create': True, 'no_open': True}"  attrs="{'invisible': [('show_invoice', '=', False)]}"/>
+                                    <field name="custom_parameter_selection" widget="many2one_tags" options="{'no_create': True, 'no_open': True}" attrs="{'invisible': [('show_invoice', '=', False)]}"/>
+                                    <field name="custom_parameter_value_selection" options="{'no_create': True}" attrs="{'invisible': [('show_invoice', '=', False)]}"/>
+									<field name="orderer_parameter_selection" widget="many2one_tags" options="{'no_create': True, 'no_open': True}"  attrs="{'invisible': [('show_invoice', '=', False)]}"/>
+                                </group>
+                            </group>
+
+                            <group>
+                                <field name="account_id" invisible="1"/>
+                                <field name="show_invoice" invisible="1"/>
+                                <field name="show_document_type" invisible="1"/>
+                                <field name="show_case_type" invisible="1" />
+                            </group>
+
+
+						<div class="test-rules-section">
+							<div class="test-results">
+								<field name="test_result_ids" widget="one2many_list" mode="tree" readonly="1">
+									<tree string="Test Results">
+										<field name="rule_name" options="{'no_create_edit': True} "/>
+										<field name="no_of_conditions_executed" options="{'no_create_edit': True}"/>
+										<field name="matches_text" widget="boolean_text" options="{'no_create_edit': True}"/>
+									</tree>
+								</field>
+							</div>
+						</div>
+					<div class="matched-recipients">
+                        <group>
+                            <field name="to_recipients" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="cc_recipients" readonly="1"/>
+                        </group>
+                    </div>
+				</sheet>
+				 <footer>
+                	<button invisible="1"/>
+            	</footer>
+			</form>
+		</field>
+	</record>
+</odoo>

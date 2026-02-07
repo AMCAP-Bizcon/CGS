@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+  <template id="report_proforma_invoice">
+    <t t-call="web.html_container">
+      <t t-foreach="docs" t-as="o">
+        <t t-call="cgs_proforma_invoice.proforma_invoice_content" t-lang="o.partner_id.lang"/>
+      </t>
+    </t>
+  </template>
+
+
+  <!--
+    Proforma Invoice content : intro, informations, order lines, remarks, descriptions ....
+    This template should contains all the printable element of the SO. This is the
+    template rendered in PDF with the report engine.
+    -->
+  <template
+          id="proforma_invoice_content"
+          name="Proforma Invoice Content"
+  >
+    <t t-call="web.external_layout">
+      <t t-set="report_right_header">
+        <div class="row">
+            <div class="col-5">
+                <strong>Reference No:</strong>
+            </div>
+            <div class="col-7">
+                <span t-field="o.name"/>
+            </div>
+        </div>
+        <div class="row" t-foreach="o.invoice_ids" t-as="invoice">
+            <div class="col-5">
+                <strong>Invoice No:</strong>
+            </div>
+            <div class="col-7">
+                <t t-set="payment_url" t-value="invoice.get_payment_base_url()"/>
+                <a
+                    t-field="invoice.name"
+                    t-att-href="payment_url + invoice.get_portal_url()"
+                />
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-5">
+                <strong>Response Due By:</strong>
+            </div>
+            <div class="col-7">
+                <span t-field="o.due_date"/>
+            </div>
+        </div>
+      </t>
+      <div t-attf-class="#{'card-body' if report_type == 'html' else 'page'}">
+        <!-- Informations -->
+        <div id="informations" class="mr-2 mb-5">
+          <div
+                class="font-weight-bold"
+                t-if="o.partner_id.name"
+                t-field="o.partner_id.name"
+          />
+          <div
+                t-if="o.account_id and o.account_id.name"
+                t-field="o.account_id.name"
+          />
+          <address
+                t-field="o.partner_id"
+                t-options='{"widget": "contact", "fields": ["address"], "no_marker": True}'
+                class="mb-0"
+          />
+          <div t-if="o.partner_id.vat">
+            <t
+                t-if="o.company_id.account_fiscal_country_id.vat_label"
+                t-esc="o.company_id.account_fiscal_country_id.vat_label"
+                id="inv_tax_id_label"
+            />
+            <t t-else="">Tax ID</t>
+            :
+            <span t-field="o.partner_id.vat"/>
+          </div>
+          <div t-if="o.account_id.number">
+            <t>Client Number:</t>
+            <span t-field="o.account_id.number"/>
+          </div>
+          <div class="mt-5">
+            <div class="text-justify">
+                We’ve put together a quick summary of your upcoming subscription renewals.
+                Feel free to let us know if anything needs adjusting.
+                We’re happy to help!
+                If we don’t hear from you by <strong t-field="o.due_date"/>,
+                the renewals will process as scheduled.
+          </div>
+          </div>
+        </div>
+        <t t-call="cgs_proforma_invoice.proforma_invoice_details"/>
+      </div>
+    </t>
+  </template>
+
+  <template id="proforma_invoice_details">
+    <t t-set="o" t-value="o or object"/>
+    <div class="table table-sm o_main_table">
+      <table
+              t-att-data-proforma-invoice-id="o.id"
+              t-att-data-token="o.access_token"
+              class="table table-sm"
+              id="sales_order_table"
+      >
+        <thead class="bg-100">
+          <tr>
+            <th name="th_order" class="text-left">
+              <span>Order Number</span>
+            </th>
+            <th name="th_entity" class="text-left">
+              <span>Entity</span>
+            </th>
+            <th name="th_jurisdiction" class="text-left">
+              <span>Jurisdiction</span>
+            </th>
+            <th name="th_description" class="text-left">
+              <span>Service</span>
+            </th>
+            <th name="th_matter_no" class="text-left">
+              <span>Matter Number</span>
+            </th>
+          </tr>
+        </thead>
+        <tbody class="sale_tbody">
+          <t t-foreach="o.order_line" t-as="line">
+            <tr
+                    t-att-class="'bg-200 font-weight-bold o_line_section' if line.display_type == 'line_section' else 'font-italic o_line_note' if line.display_type == 'line_note' else ''"
+            >
+              <t
+                      t-if="not line.display_type"
+                      name="account_invoice_line_accountable"
+              >
+                <td name="order_id" class="text-nowrap">
+                  <span t-field="line.order_id"/>
+                </td>
+                <td name="entity_id">
+                  <span t-field="line.entity_id"/>
+                </td>
+                <td name="jurisdiction">
+                  <span t-field="line.jurisdiction_name"/>
+                </td>
+                <td name="service">
+                  <span
+                          t-field="line.product_template_id"
+                  />
+                </td>
+                <td name="matter_no">
+                  <span t-field="line.matter_number"/>
+                </td>
+              </t>
+              <t t-if="line.display_type == 'line_section'">
+                <td colspan="99">
+                  <span t-field="line.name"/>
+                </td>
+              </t>
+              <t t-if="line.display_type == 'line_note'">
+                <td colspan="99">
+                  <span t-field="line.name"/>
+                </td>
+              </t>
+            </tr>
+          </t>
+        </tbody>
+      </table>
+    </div>
+  </template>
+
+  <record id="action_report_proforma_invoice" model="ir.actions.report">
+    <field name="name">Proforma Invoice</field>
+    <field name="model">cgs.proforma.invoice</field>
+    <field name="report_name">cgs_proforma_invoice.report_proforma_invoice</field>
+    <field name="report_file">cgs_proforma_invoice.report_proforma_invoice</field>
+    <field name="print_report_name">object.display_name</field>
+    <field name="binding_model_id" ref="model_cgs_proforma_invoice"/>
+  </record>
+</odoo>

@@ -1,0 +1,568 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="product_template_managed_annual_report_renewal_service_state_fee" model="product.template">
+            <field name="name">Managed Annual Report Renewal (Service + State Fee)</field>
+        </record>
+
+        <record id="product_template_managed_annual_report_one_time" model="product.template">
+            <field name="name">Managed Annual Report - One Time</field>
+        </record>
+
+        <record id="product_template_managed_annual_report_service_state_fee" model="product.template">
+            <field name="name">Annual Report Filing Service</field>
+        </record>
+
+        <record id="product_template_annual_report_one_time" model="product.template">
+            <field name="name">Annual Report Filing Service - One Time</field>
+        </record>
+
+        <record id="product_template_registered_agent_service" model="product.template">
+            <field name="name">Registered Agent Service</field>
+        </record>
+
+        <record id="product_template_registered_agent_service_renewal" model="product.template">
+            <field name="name">Registered Agent Service Renewal</field>
+        </record>
+
+        <record id="product_template_managed_annual_report_renewal_fee_only" model="product.template">
+            <field name="name">Managed Annual Report (Renewal Fee Only)</field>
+        </record>
+
+        <record id="product_template_managed_annual_report_service_fee_only" model="product.template">
+            <field name="name">Annual Report Filing Service - Opt In</field>
+        </record>
+
+        <record id="product_template_managed_annual_report_filing_state_fee_only" model="product.template">
+            <field name="name">Annual Report Filing - from Subscription</field>
+        </record>
+
+        <record id="product_template_formation" model="product.template">
+            <field name="name">Formation</field>
+        </record>
+
+        <record id="product_template_qualification" model="product.template">
+            <field name="name">Qualification</field>
+        </record>
+
+        <record id="product_template_ein" model="product.template">
+            <field name="name">EIN</field>
+        </record>
+
+        <record id="product_template_s_corp" model="product.template">
+            <field name="name">S Corp</field>
+        </record>
+
+        <record id="product_template_dba_registration" model="product.template">
+            <field name="name">DBA Registration</field>
+        </record>
+
+        <record id="product_template_seal" model="product.template">
+            <field name="name">Seal</field>
+        </record>
+
+        <record id="product_template_kit_domestic" model="product.template">
+            <field name="name">Kit Domestic</field>
+        </record>
+
+        <record id="product_template_kit_domestic_express" model="product.template">
+            <field name="name">Kit Domestic Express</field>
+        </record>
+
+        <record id="product_template_kit_electronic" model="product.template">
+            <field name="name">Kit Electronic</field>
+        </record>
+
+        <record id="product_template_kit_international" model="product.template">
+            <field name="name">Kit International</field>
+        </record>
+
+        <record id="product_template_operating_agreement" model="product.template">
+            <field name="name">Operating Agreement</field>
+        </record>
+
+        <record id="product_template_initial_report_service" model="product.template">
+            <field name="name">Initial Report Service</field>
+        </record>
+
+        <record id="product_template_change_of_registered_agent" model="product.template">
+            <field name="name">Change of Registered Agent</field>
+        </record>
+
+        <record id="product_template_written_consent_letter" model="product.template">
+            <field name="name">Written Consent Letter</field>
+        </record>
+
+        <record id="product_template_good_standing_certificate" model="product.template">
+            <field name="name">Good Standing Certificate</field>
+        </record>
+
+        <record id="product_template_good_standing_long_form" model="product.template">
+            <field name="name">Good Standing Long Form</field>
+        </record>
+
+        <record id="product_template_certified_copy" model="product.template">
+            <field name="name">Certified Copy</field>
+        </record>
+
+        <record id="product_template_faa_special_representation" model="product.template">
+            <field name="name">FAA Special Representation</field>
+        </record>
+
+        <record id="product_template_faa_special_representation_renewal" model="product.template">
+            <field name="name">FAA Special Representation Renewal</field>
+        </record>
+
+        <record id="product_template_reinstatement" model="product.template">
+            <field name="name">Reinstatement Domestic</field>
+        </record>
+        
+        <record id="product_template_amended_and_restated_articles" model="product.template">
+            <field name="name">Amended and Restated Articles</field>
+        </record>
+
+        <record id="product_template_amendment_domestic" model="product.template">
+            <field name="name">Amendment Domestic</field>
+        </record>
+
+        <record id="product_template_amendment_foreign" model="product.template">
+            <field name="name">Amendment Foreign</field>
+        </record>
+
+        <record id="product_template_apostillelegalization_service" model="product.template">
+            <field name="name">Apostille/Legalization Service</field>
+        </record>
+
+        <record id="product_template_bankruptcy_search" model="product.template">
+            <field name="name">Bankruptcy Search</field>
+        </record>
+
+        <record id="product_template_bring_down_certificate" model="product.template">
+            <field name="name">Bring Down Certificate</field>
+        </record>
+
+        <record id="product_template_certificate_of_fact" model="product.template">
+            <field name="name">Certificate of Fact</field>
+        </record>
+
+        <record id="product_template_dba_cancellation" model="product.template">
+            <field name="name">DBA Cancellation</field>
+        </record>
+
+        <record id="product_template_dba_renewal" model="product.template">
+            <field name="name">DBA Renewal</field>
+        </record>
+
+        <record id="product_template_dissolution_or_cancellation" model="product.template">
+            <field name="name">Dissolution or Cancellation</field>
+        </record>
+
+        <record id="product_template_domestication" model="product.template">
+            <field name="name">Domestication</field>
+        </record>
+
+        <record id="product_template_local_level_county_countystatefederal_tax_liens_judgments" model="product.template">
+            <field name="name">Local Level (County) - County/State/Federal Tax Liens / Judgments</field>
+        </record>
+
+        <record id="product_template_local_level_county_ucc_search" model="product.template">
+            <field name="name">Local Level (County) - UCC Search</field>
+        </record>
+
+        <record id="product_template_merger" model="product.template">
+            <field name="name">Merger</field>
+        </record>
+
+        <record id="product_template_name_reservation" model="product.template">
+            <field name="name">Name Reservation</field>
+        </record>
+
+        <record id="product_template_nationwide_audit" model="product.template">
+            <field name="name">Nationwide Audit</field>
+        </record>
+
+        <record id="product_template_plain_state_ucc_search" model="product.template">
+            <field name="name">Plain State UCC Search</field>
+        </record>
+
+        <record id="product_template_preclearance_submission" model="product.template">
+            <field name="name">Pre-Clearance Submission</field>
+        </record>
+
+        <record id="product_template_printed_stock_membership_certificates_service" model="product.template">
+            <field name="name">Printed Stock/Membership Certificates Service</field>
+        </record>
+
+        <record id="product_template_publication_service" model="product.template">
+            <field name="name">Publication Service</field>
+        </record>
+
+        <record id="product_template_regular_copy" model="product.template">
+            <field name="name">Regular Copy</field>
+        </record>
+
+        <record id="product_template_resignation_of_registered_agent" model="product.template">
+            <field name="name">Resignation of Registered Agent</field>
+        </record>
+
+        <record id="product_template_title_search_commercial" model="product.template">
+            <field name="name">Title Search - Commercial</field>
+        </record>
+
+        <record id="product_template_ucc_and_tax_lien_search_state" model="product.template">
+            <field name="name">UCC and Tax Lien Search (STATE)</field>
+        </record>
+
+        <record id="product_template_ucc_copy" model="product.template">
+            <field name="name">UCC Copy</field>
+        </record>
+
+        <record id="product_template_ucc_filing_state" model="product.template">
+            <field name="name">UCC Filing (STATE)</field>
+        </record>
+
+        <record id="product_template_withdrawal" model="product.template">
+            <field name="name">Withdrawal</field>
+        </record>
+        
+        <record id="product_template_apostille_for_non_filed_document" model="product.template">
+            <field name="name">Apostille for Non-Filed Document</field>
+        </record>
+
+        <record id="product_template_assignments_of_rents_and_leases" model="product.template">
+            <field name="name">Assignments of Rents and Leases</field>
+        </record>
+
+        <record id="product_template_boat_class_1_1_year" model="product.template">
+            <field name="name">Boat Class 1 - 1 Year</field>
+        </record>
+
+        <record id="product_template_boat_class_1_3_year" model="product.template">
+            <field name="name">Boat Class 1 - 3 Year</field>
+        </record>
+
+        <record id="product_template_boat_class_2_1_year" model="product.template">
+            <field name="name">Boat Class 2 - 1 Year</field>
+        </record>
+
+        <record id="product_template_boat_class_2_3_year" model="product.template">
+            <field name="name">Boat Class 2 - 3 Year</field>
+        </record>
+
+        <record id="product_template_boat_class_3_1_year" model="product.template">
+            <field name="name">Boat Class 3 - 1 Year</field>
+        </record>
+
+        <record id="product_template_boat_class_3_3_year" model="product.template">
+            <field name="name">Boat Class 3 - 3 Year</field>
+        </record>
+
+        <record id="product_template_boat_class_4_1_year" model="product.template">
+            <field name="name">Boat Class 4 - 1 Year</field>
+        </record>
+
+        <record id="product_template_boat_class_4_3_year" model="product.template">
+            <field name="name">Boat Class 4 - 3 Year</field>
+        </record>
+
+        <record id="product_template_boat_class_a_1_year" model="product.template">
+            <field name="name">Boat Class A - 1 Year</field>
+        </record>
+
+        <record id="product_template_boat_class_a_3_year" model="product.template">
+            <field name="name">Boat Class A - 3 Year</field>
+        </record>
+
+        <record id="product_template_courier_fee_domestic" model="product.template">
+            <field name="name">Courier Fee Domestic</field>
+        </record>
+
+        <record id="product_template_courier_fee_international" model="product.template">
+            <field name="name">Courier Fee International</field>
+        </record>
+
+        <record id="product_template_boat_delete_letter" model="product.template">
+            <field name="name">Boat Delete Letter</field>
+        </record>
+
+        <record id="product_template_certificate_of_incumbency" model="product.template">
+            <field name="name">Certificate of Incumbency</field>
+        </record>
+
+        <record id="product_template_conversion" model="product.template">
+            <field name="name">Conversion</field>
+        </record>
+
+        <record id="product_template_corporate_disclosure_statement" model="product.template">
+            <field name="name">Corporate Disclosure Statement</field>
+        </record>
+
+        <record id="product_template_cumulative_report_of_capital_structure_illinois" model="product.template">
+            <field name="name">Cumulative Report of Capital Structure (Illinois)</field>
+        </record>
+
+        <record id="product_template_dcis_research_fee" model="product.template">
+            <field name="name">DCIS Research Fee</field>
+        </record>
+
+        <record id="product_template_ein_international" model="product.template">
+            <field name="name">EIN International</field>
+        </record>
+
+        <record id="product_template_fmcsa_boc_3_blanket_company_agent" model="product.template">
+            <field name="name">FMCSA BOC-3 Blanket Company Agent</field>
+        </record>
+
+        <record id="product_template_late_fee" model="product.template">
+            <field name="name">Late Fee</field>
+        </record>
+
+        <record id="product_template_mail_forwarding" model="product.template">
+            <field name="name">Mail Forwarding</field>
+        </record>
+
+        <record id="product_template_name_availability" model="product.template">
+            <field name="name">Name Availability</field>
+        </record>
+
+        <record id="product_template_notarized_affidavit" model="product.template">
+            <field name="name">Notarized Affidavit</field>
+        </record>
+
+        <record id="product_template_pay_tax_service" model="product.template">
+            <field name="name">Pay Tax Service</field>
+        </record>
+
+        <record id="product_template_registered_agent_service_included_with_filing" model="product.template">
+            <field name="name">Registered Agent Service - Included with Filing</field>
+        </record>
+
+        <record id="product_template_service_of_process_image" model="product.template">
+            <field name="name">Service of process Image</field>
+        </record>
+
+        <record id="product_template_state_adjustment" model="product.template">
+            <field name="name">State Adjustment</field>
+        </record>
+
+        <record id="product_template_designation" model="product.template">
+            <field name="name">Designation</field>
+        </record>
+
+        <record id="product_template_correction" model="product.template">
+            <field name="name">Correction</field>
+        </record>
+
+        <record id="product_template_termination" model="product.template">
+            <field name="name">Termination</field>
+        </record>
+
+        <record id="product_template_validation" model="product.template">
+            <field name="name">Validation</field>
+        </record>
+
+        <record id="product_template_regular_copy_history" model="product.template">
+            <field name="name">Regular Copy History</field>
+        </record>
+
+        <record id="product_template_certified_history" model="product.template">
+            <field name="name">Certified History</field>
+        </record>
+
+        <record id="product_template_restated_forward" model="product.template">
+            <field name="name">Restated Forward</field>
+        </record>
+
+        <record id="product_template_stock_certificates" model="product.template">
+            <field name="name">Stock Certificates</field>
+        </record>
+
+        <record id="product_template_state_copy_page_fee" model="product.template">
+            <field name="name">State Copy / Page Fee</field>
+        </record>
+
+        <record id="product_template_validation_state_adjustment" model="product.template">
+            <field name="name">Validation State Adjustment</field>
+        </record>
+
+        <record id="product_template_certified_copy_included_with_filing" model="product.template">
+            <field name="name">Certified Copy - Included with Filing</field>
+        </record>
+
+        <record id="product_template_llp_filing_report_per_partner_fee" model="product.template">
+            <field name="name">LLP filing/Report per Partner fee</field>
+        </record>
+
+        <record id="product_template_stock_increase" model="product.template">
+            <field name="name">Stock Increase</field>
+        </record>
+
+        <record id="product_template_mail_forwarding_complimentary" model="product.template">
+            <field name="name">Mail Forwarding (Complimentary)</field>
+        </record>
+
+        <record id="product_template_expedited_service_fee" model="product.template">
+            <field name="name">Expedited Service Fee</field>
+        </record>
+
+        <record id="product_template_initial_report_service_fee" model="product.template">
+            <field name="name">Initial Report Service Fee</field>
+        </record>
+
+        <record id="product_template_basic_bundle" model="product.template">
+            <field name="name">Basic Bundle</field>
+        </record>
+
+        <record id="product_template_plus_bundle" model="product.template">
+            <field name="name">Plus Bundle</field>
+        </record>
+
+        <record id="product_template_premier_bundle" model="product.template">
+            <field name="name">Premier Bundle</field>
+        </record>
+
+        <record id="product_template_certified_state_ucc_search" model="product.template">
+            <field name="name">Certified State UCC Search</field>
+        </record>
+
+        <record id="product_template_civil_court_search_plaintiff_defendant" model="product.template">
+            <field name="name">Civil Court Search - Plaintiff & Defendant</field>
+        </record>
+
+        <record id="product_template_civil_court_search_defendant_only" model="product.template">
+            <field name="name">Civil Court Search - Defendant Only</field>
+        </record>
+
+        <record id="product_template_family_court_10_years" model="product.template">
+            <field name="name">Family Court - 10 years</field>
+        </record>
+
+        <record id="product_template_case_retrieval" model="product.template">
+            <field name="name">Case Retrieval</field>
+        </record>
+
+        <record id="product_template_file_ucc_1" model="product.template">
+            <field name="name">File UCC-1</field>
+        </record>
+
+        <record id="product_template_file_ucc_3" model="product.template">
+            <field name="name">File UCC-3</field>
+        </record>
+
+        <record id="product_template_certified_tax_lien_search" model="product.template">
+            <field name="name">Certified Tax Lien Search</field>
+        </record>
+
+        <record id="product_template_certified_judgement_search" model="product.template">
+            <field name="name">Certified Judgement Search</field>
+        </record>
+
+        <record id="product_template_plain_state_tax_lien_search" model="product.template">
+            <field name="name">Plain State Tax Lien Search</field>
+        </record>
+
+        <record id="product_template_plain_state_judgement_search" model="product.template">
+            <field name="name">Plain State Judgement Search</field>
+        </record>
+
+        <record id="product_template_update_search" model="product.template">
+            <field name="name">Update Search</field>
+        </record>
+
+        <record id="product_template_fbn_search" model="product.template">
+            <field name="name">FBN Search</field>
+        </record>
+
+        <record id="product_template_fbn_filing" model="product.template">
+            <field name="name">FBN Filing</field>
+        </record>
+
+        <record id="product_template_certificate_of_good_standing_on_search_term" model="product.template">
+            <field name="name">Certificate of Good Standing - on Search Term</field>
+        </record>
+
+        <record id="product_template_annual_report_pull_latest_report" model="product.template">
+            <field name="name">Annual Report - pull Latest Report</field>
+        </record>
+
+        <record id="product_template_additional_owners" model="product.template">
+            <field name="name">Additional Owners</field>
+        </record>
+
+        <record id="product_template_copy_of_articles_of_formation" model="product.template">
+            <field name="name">Copy of Articles of Formation</field>
+        </record>
+
+        <record id="product_template_ucc_search_results_report" model="product.template">
+            <field name="name">UCC Search Results Report</field>
+        </record>
+
+        <record id="product_template_vendor_invoice_adjustment" model="product.template">
+            <field name="name">Vendor Invoice Adjustment</field>
+        </record>
+
+        <record id="product_template_agency_fee" model="product.template">
+            <field name="name">Agency Fee</field>
+        </record>
+
+        <record id="product_template_correspondent_fee" model="product.template">
+            <field name="name">Correspondent Fee</field>
+        </record>
+
+        <record id="product_template_counter_fee" model="product.template">
+            <field name="name">Counter Fee</field>
+        </record>
+
+        <record id="product_template_legacy_only" model="product.template">
+            <field name="name">Legacy Only</field>
+        </record>
+
+        <record id="product_template_dba_amendment" model="product.template">
+            <field name="name">DBA Amendment</field>
+        </record>
+
+        <record id="product_template_mechanics_liens" model="product.template">
+            <field name="name">Mechanics Liens</field>
+        </record>
+
+        <record id="product_template_federal_district_court_search" model="product.template">
+            <field name="name">Federal District Court Search</field>
+        </record>
+
+        <record id="product_template_status_report" model="product.template">
+            <field name="name">Status Report</field>
+        </record>
+
+        <record id="product_template_overnight_shipping" model="product.template">
+            <field name="name">Overnight Shipping</field>
+        </record>
+
+        <record id="product_template_partner_royalties" model="product.template">
+            <field name="name">Partner Royalties</field>
+        </record>
+
+        <record id="product_template_rush_service_24_hours_basic" model="product.template">
+            <field name="name">Rush Service -  24 hours - Basic</field>
+        </record>
+
+        <record id="product_template_rush_service_24_hours" model="product.template">
+            <field name="name">Rush Service - 24 hours</field>
+        </record>
+
+        <record id="product_template_rush_service_5_days" model="product.template">
+            <field name="name">Rush Service - 5 days</field>
+        </record>
+
+        <record id="product_template_faa_special_representation_service" model="product.template">
+            <field name="name">FAA Special Representation Service</field>
+        </record>
+
+        <record id="product_template_quarterly_tax_payment" model="product.template">
+            <field name="name">Quarterly Tax Payment</field>
+        </record>
+
+        <record id="product_template_337795" model="product.template">
+            <field name="name">337795</field>
+        </record>
+    </data>
+</odoo>

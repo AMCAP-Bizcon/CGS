@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="AR_reason_miss_info" model="cgs.fulfillment.action.required.reason">
+            <field name="name">Missing Info</field>
+        </record>
+        <record id="AR_reason_payment_req" model="cgs.fulfillment.action.required.reason">
+            <field name="name">Payment Req.</field>
+        </record>
+        <record id="AR_reason_miss_info_and_payment_req" model="cgs.fulfillment.action.required.reason">
+            <field name="name">Missing Info and Payment Req.</field>
+        </record>
+        <record id="AR_reason_need_review" model="cgs.fulfillment.action.required.reason">
+            <field name="name">Review Needed</field>
+        </record>
+        <record id="AR_reason_see_notes" model="cgs.fulfillment.action.required.reason">
+            <field name="name">See Notes</field>
+        </record>
+        <record id="AR_reason_kit_generated" model="cgs.fulfillment.action.required.reason">
+            <field name="name">Kit Generated</field>
+        </record>
+        <record id="AR_reason_delinquent" model="cgs.fulfillment.action.required.reason">
+            <field name="name">Delinquent with State</field>
+        </record>
+    </data>
+</odoo>

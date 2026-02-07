@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="cgs_report_ucc_fulfillment" model="ir.actions.report">
+        <field name="name">Generate UCC Results Report</field>
+        <field name="model">cgs.fulfillment.ucc</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">cgs_fulfillment.report_ucc_fulfillment</field>
+        <field name="report_file">cgs_fulfillment.report_ucc_fulfillment</field>
+        <field name="print_report_name">'Report'</field>
+    </record>
+
+    <template id="report_ucc_fulfillment">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+            <div class="page">
+                <body>
+                    <t t-set="ucc_fulfillment" t-value="docs[0]"/>
+                    <address t-field="ucc_fulfillment.order_id.partner_id"
+                             t-options='{"widget": "contact", "fields": ["name", "address"], "no_marker": True}'
+                             style="text-align: right"/>
+                    <div style="position: relative, right: 10px; text-align:right; font-size: 30px;">
+                        <p>Results Report</p>
+                    </div>
+                    <h2>Order # <t t-out="ucc_fulfillment.order_id.name"/></h2>
+                    <table width="70%">
+                        <tr>
+                            <td>Order Date:</td>
+                            <td>
+                                <span t-field="ucc_fulfillment.order_id.date_order" t-options="{'widget': 'date'}"/>
+                            </td>
+                            <td style="padding-left: 70px;">Account Manager:</td>
+                            <td>
+                                <t t-esc="ucc_fulfillment.account_manager_id.name"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Complete Date:</td>
+                            <td>
+                                <t t-set="complete_date"
+                                   t-value="max(docs.filtered('status_updated_timestamp').mapped('status_updated_timestamp'))"
+                                   t-if="all(f.status == 'complete' for f in docs)"/>
+                                <t t-if="complete_date">
+                                    <t t-out="complete_date" t-options="{'widget': 'date'}"/>
+                                </t>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Matter Number:</td>
+                            <td>
+                                <t t-out="ucc_fulfillment.order_id.matter_number"/>
+                            </td>
+                        </tr>
+                    </table>
+                    <t t-set="ucc_excluded_products" t-value="ucc_fulfillment.order_line_id.get_excluded_products()"/>
+                    <t t-set="lines" t-value="docs.filtered(lambda item: item.product_template_id.name not in ucc_excluded_products).order_line_id"/>
+                    <t t-if="lines">
+                        <br></br>
+                        <br></br>
+                        <h2>Searches and Results</h2>
+                        <t t-call="cgs.ucc_data_table"/>
+                    </t>
+                    <br></br>
+                    <strong>Notes</strong>
+                    <t t-foreach="ucc_fulfillment.order_message_ids" t-as="order_message_id">
+                        <t t-if="ucc_fulfillment._get_valid_order_notes(order_message_id)">
+                            <li>
+                                <t t-out="order_message_id.body"/>
+                            </li>
+                        </t>
+                    </t>
+                </body>
+                </div>
+                <t t-set="custom_footer">
+                    <div class="text-left">
+                        <b>Invoice Disclaimer.</b>
+                        SunDoc Filings will accept no liability for errors or omissions beyond the exercise of reasonable care
+    limited to the amount of the service fees charged.
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <template id="external_layout_standard" inherit_id="web.external_layout_standard">
+        <xpath expr="//div[@t-field='company.report_footer']" position="attributes">
+            <attribute name="t-if">not custom_footer</attribute>
+        </xpath>
+        <xpath expr="//div[@t-field='company.report_footer']" position="after">
+            <t t-else="" t-out="custom_footer"/>
+        </xpath>
+    </template>
+
+    <record id="cgs_report_email_attachment_ucc_fulfillment" model="ir.actions.report">
+        <field name="name">Generate UCC Attachment</field>
+        <field name="model">cgs.fulfillment.ucc</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">cgs_fulfillment.report_ucc_fulfillment_attachment</field>
+        <field name="report_file">cgs_fulfillment.report_ucc_fulfillment_attachment</field>
+        <field name="print_report_name">'Report'</field>
+    </record>
+
+    <template id="report_ucc_fulfillment_attachment">
+        <t t-call="web.html_container">
+            <t t-call="web.basic_layout">
+                <div class="page">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Jurisdiction</th>
+                                <th>Search Term</th>
+                                <th>Search Reference</th>
+                                <th>From Date</th>
+                                <th>Through Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="docs" t-as="ucc_fulfillment">
+                                <tr>
+                                    <td>
+                                        <t t-esc="ucc_fulfillment.jurisdiction_ptav_id.name"/>
+                                    </td>
+                                    <td>
+                                        <t t-esc="ucc_fulfillment.search_term"/>
+                                    </td>
+                                    <td>
+                                        <t t-esc="ucc_fulfillment.search_reference"/>
+                                    </td>
+                                    <td>
+                                        <t t-esc="ucc_fulfillment.from_date"/>
+                                    </td>
+                                    <td>
+                                        <t t-esc="ucc_fulfillment.through_date"/>
+                                    </td>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

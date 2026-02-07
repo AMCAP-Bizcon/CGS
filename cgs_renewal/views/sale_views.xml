@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_sale_order_search" model="ir.ui.view">
+            <field name="name">sale.order.search</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="cgs.view_sales_order_filter_cgs"/>
+            <field name="arch" type="xml">
+                <xpath expr="//filter[@name='name']/.." position="before">
+                    <separator/>
+                    <filter string="Active Auto Renewal Error"
+                            name="filter_renewal_error"
+                            domain="[('order_line.active_renewal_error', '=', True)]"/>
+                    <filter string="Active Auto AR Filing Error"
+                            name="filter_ar_filing_error"
+                            domain="[('order_line.active_ar_filing_error', '=', True)]"/>
+                </xpath>
+            </field>
+        </record>
+        <record id="view_sale_order_line_search" model="ir.ui.view">
+            <field name="name">sale.order.line.search</field>
+            <field name="model">sale.order.line</field>
+            <field name="inherit_id" ref="cgs_fulfillment.cgs_fulfillment_order_line_view_search"/>
+            <field name="arch" type="xml">
+                <xpath expr="//filter[@name='filter_create_date']" position="after">
+                    <separator/>
+                    <filter name="renewed"
+                            string="Renewed"
+                            domain="[('next_subscription_id', '!=', False)]"/>
+                    <separator/>
+                    <filter name="manual-renewals"
+                            string="Manual Renewals"
+                            domain="[('next_renewal_date', '=', '9000-01-01')]"/>
+                    <filter string="Next Renewal Date"
+                            name="next-renewal-date"
+                            date="next_renewal_date"/>
+                    <separator/>
+                    <filter name="need-proforma"
+                            string="Need Proforma"
+                            domain="[('order_id.need_proforma', '!=', False)]"/>
+                    <filter name="no-need-proforma"
+                            string="Do no need Proforma"
+                            domain="[('order_id.need_proforma', '=', False)]"/>
+                    <separator/>
+                    <filter string="Auto Renewal Error"
+                            name="filter_renewal_error"
+                            domain="[('renewal_error', '=', True)]"/>
+                    <separator/>
+                    <filter string="Auto AR Filing Error"
+                            name="filter_filing_error"
+                            domain="[('ar_filing_error', '=', True)]"/>
+                </xpath>
+                <xpath expr="//filter[@name='write_date']" position="after">
+                    <filter string="Next Renewal Date"
+                            name="groupby_nrd"
+                            context="{'group_by': 'next_renewal_date'}"/>
+                    <filter string="AR Filing Date"
+                            name="groupby_afd"
+                            context="{'group_by': 'ar_filing_date'}"/>
+                </xpath>
+            </field>
+        </record>
+        <record id="view_sale_report_tree" model="ir.ui.view">
+            <field name="name">sale.report.tree</field>
+            <field name="model">sale.report</field>
+            <field name="inherit_id" ref="cgs_fulfillment.view_sale_report_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='team_id']" position="after">
+                    <field name="next_renewal_date" optional="hide"/>
+                    <field name="ar_filing_date" optional="hide"/>
+                </xpath>
+            </field>
+        </record>
+        <record id="view_sale_report_search" model="ir.ui.view">
+            <field name="name">sale.report.search</field>
+            <field name="model">sale.report</field>
+            <field name="inherit_id" ref="cgs_fulfillment.view_sale_report_search"/>
+            <field name="arch" type="xml">
+                <xpath expr="//filter[@name='filter_order_date']" position="after">
+                    <filter name="need-proforma"
+                            string="Need Proforma"
+                            domain="[('order_id.need_proforma', '!=', False)]"/>
+                    <filter name="no-need-proforma"
+                            string="Do no need Proforma"
+                            domain="[('order_id.need_proforma', '=', False)]"/>
+                    <separator/>
+                    <filter string="Auto Renewal Error"
+                            name="filter_renewal_error"
+                            domain="[('renewal_error', '=', True)]"/>
+                    <filter string="Auto AR Filing Error"
+                            name="filter_ar_filing_error"
+                            domain="[('ar_filing_error', '=', True)]"/>
+                </xpath>
+                <xpath expr="//filter[@name='groupby_search_term_id']" position="after">
+                    <filter string="Next Renewal Date"
+                            name="groupby_nrd"
+                            context="{'group_by': 'next_renewal_date'}"/>
+                    <filter string="AR Filing Date"
+                            name="groupby_afd"
+                            context="{'group_by': 'ar_filing_date'}"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="view_sale_order_form" model="ir.ui.view">
+            <field name="name">sale.order.form</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="cgs_proforma_invoice.view_sale_order_form"/>
+            <field name="arch" type="xml">
+                <field name="date_confirmed" position="after">
+                    <field name="date_to_auto_convert" attrs="{'invisible': ['|', ('date_to_auto_convert','=', False), ('state','not in', ('draft', 'sent'))]}"/>
+                </field>
+            </field>
+        </record>
+    </data>
+</odoo>

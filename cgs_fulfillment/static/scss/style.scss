@@ -1,0 +1,124 @@
+.cgs_hide_text {
+    color: transparent !important;
+    max-width: 60px !important;
+}
+
+.line_height {
+    line-height: 3;
+}
+
+.o_searchview{
+    min-height: 38px;
+    height: auto!important;
+}
+.o_list_view .o_list_table tbody > tr > td.o_list_number,
+.o_list_view > .table-responsive > table.o_list_table > thead > tr > th.o_list_number_th {
+    text-align: right!important;
+}
+
+.o_horizontal_separator {
+    border-top: 1px solid #ddd;
+}
+
+.resubmit_button {
+    min-width: 106px;
+    min-height: 40px;
+    align-content: center;
+    text-align: center;
+}
+
+.fulfillment_screen .o_field_widget {
+    overflow-wrap: anywhere;
+}
+.priorityDot {
+    max-height: 15px !important;
+    max-width: 15px !important;
+}
+
+.priorityDot_fulfillment {
+    max-height: 15px !important;
+    max-width: 15px !important;
+    margin-right: 50% !important;
+}
+
+.priorityDot::after,priorityDot_fulfillment::after {
+    position: absolute;
+    background: #333;
+    color: #fff;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    white-space: wrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease-in-out;
+    pointer-events: none;
+}
+
+.priorityDot.bg-warning-light::after {
+    content: 'Overdue (Due date is in the past)';
+}
+
+.priorityDot.bg-success-light::after {
+    content: 'Due within 0-10 business days';
+}
+
+.priorityDot.bg-info-light::after {
+    content: 'Due in more than 10 business days';
+}
+
+.priorityDot:hover::after, .priorityDot_fulfillment:hover::after {
+    opacity: 1;
+    visibility: visible;
+}
+
+/*
+    bg-danger-light - urgent priority
+    bg-warning-light - high priority
+    bg-success-light - medium priority
+    bg-info-light - low priority
+*/
+
+.priorityDot.bg-danger-light,
+.priorityDot_fulfillment.bg-danger-light {
+    background-color: var(--o-badge-danger-bg, #D7572B) !important;
+}
+
+.priorityDot.bg-warning-light,
+.priorityDot_fulfillment.bg-warning-light {
+    background-color: var(--o-badge-warning-bg, #93176C) !important;
+}
+
+.priorityDot.bg-success-light,
+.priorityDot_fulfillment.bg-success-light {
+    background-color: var(--o-badge-success-bg, #739600) !important;
+}
+
+.priorityDot.bg-info-light,
+.priorityDot_fulfillment.bg-info-light {
+    background-color: var(--o-bg-info-light, #595959) !important;
+}
+
+.priorityDot.bg-danger-light,
+.priorityDot_fulfillment.bg-danger-light,
+.priorityDot.bg-warning-light,
+.priorityDot_fulfillment.bg-warning-light,
+.priorityDot.bg-success-light,
+.priorityDot_fulfillment.bg-success-light,
+.priorityDot.bg-info-light,
+.priorityDot_fulfillment.bg-info-light {
+    color: transparent !important;
+}
+
+.internal-use-font {
+    font-size: 13px !important;
+    color: #495057C2 !important;
+}
+.action_required_reason_box_css{
+    padding-top: 38px;
+}
+
+.project_copy_row {
+  display: flex !important;
+  gap: 0px !important;
+}

@@ -1,0 +1,12 @@
+<odoo>
+    <record id="view_order_form_inherit_cgs_project" model="ir.ui.view">
+        <field name="name">Sale Order Project Custom</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="cgs_entity.view_order_form_inherit"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='ro_ordered_for_id']" position="after">
+                <field name="project_id" widget="many2one" options="{'no_open': True, 'no_create_edit': False, 'no_quick_create' : True}" />
+            </xpath>
+        </field>
+    </record>
+</odoo>

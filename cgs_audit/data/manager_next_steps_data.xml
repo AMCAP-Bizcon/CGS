@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="no_services_selected" model="cgs.audit.manager.next.steps">
+            <field name="name">No Services Selected</field>
+            <field name="description">Please confirm that you meant to not select services</field>
+        </record>
+        <record id="subscription_not_enrolled" model="cgs.audit.manager.next.steps">
+            <field name="name">Not Enrolled in Subscription</field>
+            <field name="description">Please confirm that you meant to not enroll in Registered Agent Subscription</field>
+        </record>
+        <record id="confirm_services" model="cgs.audit.manager.next.steps">
+            <field name="name">Confirm Services</field>
+            <field name="description">Please confirm that you meant to select services</field>
+        </record>
+        <record id="audit_cancelled" model="cgs.audit.manager.next.steps">
+            <field name="name">Audit Cancelled</field>
+            <field name="description">Remove Services and move Status to Cancel</field>
+        </record>
+        <record id="gems_entity_id_assignment" model="cgs.audit.manager.next.steps">
+            <field name="name">GEMS Entity ID assignment</field>
+            <field name="description">GEMS Entity ID Assignment is needed</field>
+        </record>
+        <record id="entity_matched" model="cgs.audit.manager.next.steps">
+            <field name="name">Entity Matched</field>
+            <field name="description">This entity matched to an existing record</field>
+        </record>
+        <record id="entity_matched_cross_account" model="cgs.audit.manager.next.steps">
+            <field name="name">Entity Matched Across Accounts</field>
+            <field name="description">This audit entity matched to Entity on another account</field>
+        </record>
+        <record id="next_step_other" model="cgs.audit.manager.next.steps">
+            <field name="name">Other</field>
+            <field name="description">See Audit Notes</field>
+        </record>
+        <record id="step_action_required" model="cgs.audit.manager.next.steps">
+            <field name="name">Action Required</field>
+            <field name="description">Action Required by Account Manager</field>
+        </record>
+    </data>
+</odoo>

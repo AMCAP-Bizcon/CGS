@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_cgs_order_wizard" model="ir.ui.view">
+        <field name="name">cgs.order.wizard.form</field>
+        <field name="model">cgs.order.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <field name="state" widget="statusbar" options="{'clickable': '1'}"/>
+                </header>
+                <sheet>
+                    <group colspan="2">
+                        <group col="1">
+                            <field name="ordered_by_account_id"
+                                   context="{'form_view_ref': 'cgs_account.cgs_account_view_form',
+                                                'default_cgs_type': 'account'}"/>
+
+                            <field name="ordered_by_contact_id"
+                                   context="{'form_view_ref': 'cgs_account.cgs_account_view_contact_form',
+                                                'default_cgs_type': 'contact'}"/>
+
+                            <field name="ordered_for_id"
+                                   context="{'form_view_ref': 'cgs_account.cgs_account_view_form',
+                                                'default_cgs_type': 'account'}"/>
+                        </group>
+                        <group col="2">
+                            <field name="delivery_contact_ids"
+                                   options="{'no_quick_create': True}"
+                                   context="{
+                                            'form_view_ref': 'cgs_account.cgs_account_view_contact_form',
+                                            'default_cgs_type': 'contact',
+                                            'filtered_account_ids': [ordered_by_account_id, ordered_for_id] }"
+                                   widget="many2many_tags"
+                                   string="Delivery Contact(s) - To"
+                            />
+                            <field name="delivery_contact_cc_ids"
+                                   options="{'no_quick_create': True}"
+                                   context="{
+                                            'form_view_ref': 'cgs_account.cgs_account_view_contact_form',
+                                            'default_cgs_type': 'contact',
+                                            'filtered_account_ids': [ordered_by_account_id, ordered_for_id] }"
+                                   widget="many2many_tags"
+                                   string="Delivery Contact(s) - Cc"
+                            />
+                            <field name="invoice_contact_ids"
+                                   options="{'no_quick_create': True}"
+                                   context="{
+                                            'from_cgs_order_wizard_invoice_contacts': True,
+                                            'form_view_ref': 'cgs_account.cgs_account_view_contact_form',
+                                            'default_cgs_type': 'contact',
+                                            'filtered_account_ids': [ordered_by_account_id, ordered_for_id] }"
+                                   widget="many2many_tags"
+                                   string="Invoice Contact(s)"
+                            />
+                            <field name="pricelist_id" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="payment_term_id" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="paid_referrer_ids" widget="many2many_tags"/>
+
+                        </group>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_next" string="Next" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_order_wizard" model="ir.actions.act_window">
+        <field name="name">Quote Builder</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">cgs.order.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_cgs_order_wizard"/>
+        <field name="target">new</field>
+    </record>
+
+</odoo>

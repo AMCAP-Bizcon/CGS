@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_sale_report_tree" model="ir.ui.view">
+            <field name="name">sale.report.tree</field>
+            <field name="model">sale.report</field>
+            <field name="inherit_id" ref="sale.sale_report_view_tree"/>
+            <field name="arch" type="xml">
+                <field name="order_id" position="before">
+                    <field name="project_id" optional="show"/>
+                </field>
+            </field>
+        </record>
+
+        <record id="view_sale_report_search" model="ir.ui.view">
+            <field name="name">sale.report.search</field>
+            <field name="model">sale.report</field>
+            <field name="inherit_id" ref="sale.view_order_product_search"/>
+            <field name="arch" type="xml">
+                <field name="date" position="before">
+                    <field name="project_id"/>
+                </field>
+                <filter name="User" position="before">
+                    <filter string="Project" name="groupby_project_id" context="{'group_by':'project_id'}"/>
+                </filter>
+            </field>
+        </record>
+
+        <record id="action_project_breakdown" model="ir.actions.act_window">
+            <field name="name">Project Profit Analysis</field>
+            <field name="res_model">sale.report</field>
+            <field name="view_mode">pivot,tree,form</field>
+            <field name="domain">[('state','not in',('draft', 'cancel', 'sent'))]</field>
+            <field name="context">{
+                'group_by': ['project_id'],
+                'search_default_sale': 1,
+                'pivot_measures': ['price_total', 'base_cost', 'profit', 'product_uom_qty']}</field>
+            <field name="view_id" ref="sale.view_order_product_pivot"/>
+        </record>
+
+        <menuitem id="project_breakdown_menu"
+                 parent="sale.menu_sale_report"
+                 sequence="2"
+                 action="action_project_breakdown"/>
+    </data>
+</odoo>

@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<odoo>
+    <data noupdate="1">
+            <!-- Invoice Help Email Settings -->
+        <record id="branding_invoice_help_invoices" model="cgs.branding.setting">
+            <field name="name">invoices@corpcreations.com</field>
+            <field name="value">invoices@corpcreations.com</field>
+            <field name="type">invoice_help_email</field>
+        </record>
+
+        <record id="branding_invoice_help_partnerships" model="cgs.branding.setting">
+            <field name="name">partnerships@corpcreations.com</field>
+            <field name="value">partnerships@corpcreations.com</field>
+            <field name="type">invoice_help_email</field>
+        </record>
+    </data>
+</odoo>

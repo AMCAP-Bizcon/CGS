@@ -1,0 +1,75 @@
+<odoo>
+    <data>
+        <record id="product_product_view_tree" model="ir.ui.view">
+            <field name="name">Research Tree</field>
+            <field name="model">product.product</field>
+            <field name="arch" type="xml">
+                <tree string="Research" create="false">
+                    <field name="jurisdiction_name"/>
+                    <field name="entity_type_name"/>
+                    <field name="product_tmpl_id" string="Service"/>
+                    <field name="filing_speed_name"/>
+                    <field name="standard_price" string="State Cost" widget="monetary"/>
+                    <field name="tat"/>
+                    <field name="write_date" string="Last Modified"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="action_recompute" model="ir.actions.server">
+            <field name="name">Recompute</field>
+            <field name="model_id" ref="product.model_product_product"/>
+            <field name="binding_model_id" ref="product.model_product_product"/>
+            <field name="state">code</field>
+            <field name="groups_id" eval="[Command.set([ref('sales_team.group_sale_manager'), ref('base.group_system')])]"/>
+            <field name="code">
+                action = records.do_recompute()
+            </field>
+        </record>
+
+        <record id="cgs_research_model_action" model="ir.actions.act_window">
+            <field name="name">Research</field>
+            <field name="res_model">product.product</field>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="product_product_view_tree"/>
+        </record>
+
+        <record id="product_product_search" model="ir.ui.view">
+            <field name="name">Research Search</field>
+            <field name="model">product.product</field>
+            <field name="mode">primary</field>
+            <field name="priority">1</field>
+            <field name="arch" type="xml">
+                <search string="Research">
+                    <field name="jurisdiction_name"/>
+                    <field name="entity_type_name"/>
+                    <field name="filing_speed_name"/>
+                    <field name="product_tmpl_id" string="Service"/>
+                    <field name="standard_price" string="State Cost"/>
+                    <field name="tat"/>
+                    <field name="write_date" string="Last Modified"/>
+                    <filter string="Last Modified Date" name="filter_write_date" date="write_date"/>
+                    <filter string="Corp" name="filter_corp_product" domain="[('entity_type_name', '=', 'Corp')]"/>
+                    <filter string="Cross Entity" name="filter_cross_entity_product" domain="[('entity_type_name', '=', 'Cross Entity')]"/>
+                    <filter string="Exempt Co." name="filter_exempt_product" domain="[('entity_type_name', '=', 'Exempt Co.')]"/>
+                    <filter string="GP" name="filter_gp_product" domain="[('entity_type_name', '=', 'GP')]"/>
+                    <filter string="IBC" name="filter_ibc_product" domain="[('entity_type_name', '=', 'IBC')]"/>
+                    <filter string="LLC" name="filter_llc_product" domain="[('entity_type_name', '=', 'LLC')]"/>
+                    <filter string="LLC- Series" name="filter_llc_series_product" domain="[('entity_type_name', '=', 'LLC- Series')]"/>
+                    <filter string="LLLP" name="filter_lllp_product" domain="[('entity_type_name', '=', 'LLLP')]"/>
+                    <filter string="LLP" name="filter_llp_product" domain="[('entity_type_name', '=', 'LLP')]"/>
+                    <filter string="LP" name="filter_lp_product" domain="[('entity_type_name', '=', 'LP')]"/>
+                    <filter string="Nonprofit" name="filter_nonprofit_product" domain="[('entity_type_name', '=', 'Nonprofit')]"/>
+                    <filter string="Nonstock" name="filter_nonstock_product" domain="[('entity_type_name', '=', 'Nonstock')]"/>
+                    <filter string="Trust" name="filter_trust_product" domain="[('entity_type_name', '=', 'Trust')]"/>
+                    <filter string="Expedited" name="filter_expedited_product" domain="[('filing_speed_name', '=', 'Expedited')]"/>
+                    <filter string="Routine" name="filter_routine_product" domain="[('filing_speed_name', '=', 'Routine')]"/>
+                    <filter string="Jurisdiction" name="groupby_jurisdiction" context="{'group_by': 'jurisdiction_name'}"/>
+                    <filter string="Type" name="groupby_entity_type" context="{'group_by': 'entity_type_name'}"/>
+                    <filter string="Speed" name="groupby_filing_speed" context="{'group_by': 'filing_speed_name'}"/>
+                    <filter string="Service" name="groupby_service" context="{'group_by': 'product_tmpl_id'}"/>
+                </search>
+            </field>
+        </record>
+    </data>
+</odoo>

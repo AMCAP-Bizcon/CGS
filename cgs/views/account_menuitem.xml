@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<odoo>
+    <record model="ir.ui.menu" id="account.menu_finance_payables">
+        <field name="active">False</field>
+    </record>
+
+    <!-- This will move the payment transactions menu to the reporting tab.  Per Jeff, this view is required for
+            all accounting roles-->
+    <menuitem name="Payment Transactions"
+              id="payment.payment_transaction_menu"
+              parent="account.account_reports_management_menu"
+              groups="account.group_account_readonly,account.group_account_invoice"
+              sequence="40"/>
+
+
+</odoo>

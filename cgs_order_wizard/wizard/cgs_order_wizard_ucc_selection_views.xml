@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_cgs_order_wizard_ucc_selection" model="ir.ui.view">
+        <field name="name">cgs.order.wizard.ucc.selection.form</field>
+        <field name="model">cgs.order.wizard.ucc.selection</field>
+        <field name="arch" type="xml">
+            <form string="Quote Builder">
+                <header>
+                    <field name="wizard_id" invisible="1"/>
+                    <field name="state" widget="statusbar" options="{'clickable': '1'}"/>
+                </header>
+
+                <group colspan="2">
+                    <field name="selection_type" widget="radio"/>
+                </group>
+
+                <div attrs="{'invisible': [('selection_type', '=', 'manual')]}">
+                    <group>
+                        <div class="row">
+                            <div class="col-4">
+                                <a href="/cgs_order_wizard/static/src/downloads/ucc_data_import_template_galaxy.xlsx" download="ucc_data_import_template_galaxy.xlsx">
+                                    DOWNLOAD TEMPLATE
+                                </a>
+                            </div>
+                            <div class="col-8">
+                                <group>
+                                    <div class="d-flex align-items-center">
+                                        <field name="file_upload" string=""
+                                               options="{'accept': '.xlsx,.xls'}"
+                                               filename="file_name"
+                                               attrs="{'required': [('selection_type', '!=', 'manual')]}"
+                                               class="flex-grow-1 me-2"/>
+                                        <field name="file_name" invisible="1"/>
+                                        <button type="object" name="delete_uploaded_file"
+                                                class="btn btn-danger btn-sm"
+                                                icon="fa-trash"
+                                                attrs="{'invisible': [('file_upload', '=', False)]}"
+                                                />
+                                    </div>
+                                </group>
+                            </div>
+                        </div>
+                    </group>
+                    <field name="success_count" invisible="1" />
+                    <field name="failed_count" invisible="1" />
+                    <group string="Summary" attrs="{'invisible': [('success_count', '=', 0)]}">
+                        <field name="success" nolabel="1">
+                            <tree editable="false" create="false" delete="false">
+                                <field name="jurisdiction"/>
+                                <field name="unit_count"/>
+                            </tree>
+                        </field>
+                    </group>
+
+                    <group string="Rejection" attrs="{'invisible': [('failed_count', '=', 0)]}">
+                        <field name="failed" nolabel="1">
+                            <tree editable="false" create="false" delete="false">
+                                <field name="jurisdiction"/>
+                                <field name="unit_count"/>
+                            </tree>
+                        </field>
+                    </group>
+                </div>
+                <field name="is_ucc_order_wizard" invisible="1"/>
+                <footer>
+                    <button name="action_previous" string="Previous" type="object" invisible="context.get('is_ucc_order_wizard')"/>
+                    <button name="action_next" string="Next" type="object"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>

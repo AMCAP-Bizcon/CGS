@@ -1,0 +1,88 @@
+<?xml version="1.0"?>
+<odoo>
+    <record id="cgs_entity_ownership_view_form" model="ir.ui.view">
+        <field name="name">cgs.entity.ownership.form</field>
+        <field name="model">cgs.entity.ownership</field>
+        <field name="arch" type="xml">
+            <form string="Ownership Contact" duplicate="false">
+                <sheet>
+                    <group>
+                        <field name="account_id" invisible="1"/>
+                        <group colspan="2">
+                            <group col="1">
+                                <field name="entity_id" invisible="1" />
+                                <field name="classification_id"
+                                       options="{'always_reload': True, 'no_quick_create' : True}"
+                                       invisible="1"/>
+                                <field name="status"/>
+                                <field name="owner_id"
+                                       context="{'form_view_ref': 'cgs_account.cgs_account_view_appointee_form',
+                                            'default_cgs_type': 'owner',
+                                            'default_account_id': account_id,
+                                            'default_is_company': False,
+                                            'filtered_account_ids': [account_id],
+                                            }"
+
+                                       options="{'no_quick_create' : True}"
+                                       domain="[('cgs_type', '!=', False), ('cgs_type', '=', 'owner'), ('parent_id', '=', account_id)]"/>
+                                <field name="owner_type"/>
+                                <field name="percentage"/>
+                                <field name="units_shares_issued"/>
+                            </group>
+                            <group col="2">
+                                <field name="date_issued"/>
+                                <field name="date_canceled"/>
+                                <field name="nationality"/>
+                                <field name="tax_id"/>
+                                <field name="notes"/>
+                            </group>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="cgs_entity_ownership_view_form_with_class" model="ir.ui.view">
+        <field name="name">cgs.entity.ownership.form.class</field>
+        <field name="model">cgs.entity.ownership</field>
+        <field name="arch" type="xml">
+            <form string="Ownership Contact" duplicate="false">
+                <sheet>
+                    <group>
+                        <field name="account_id" invisible="1"/>
+                        <group colspan="2">
+                            <group col="1">
+                                <field name="entity_id" invisible="1"/>
+                                <field name="classification_id" options="{'no_quick_create' : True}"
+                                       context="{'default_entity_id': entity_id, 'form_view_ref': 'cgs_entity.cgs_entity_ownership_classification_view_form_min'}"
+                                       domain="[('entity_id', '=', entity_id)]"/>
+                                <field name="series"/>
+                                <field name="status"/>
+                                <field name="owner_id"
+                                       context="{'form_view_ref': 'cgs_account.cgs_account_view_appointee_form',
+                                            'default_cgs_type': 'owner',
+                                            'default_account_id': account_id,
+                                            'default_is_company': False,
+                                            'filtered_account_ids': [account_id],
+                                            }"
+
+                                       options="{'no_quick_create' : True}"
+                                       domain="[('cgs_type', '!=', False), ('cgs_type', '=', 'owner'), ('parent_id', '=', account_id)]"/>
+                                <field name="owner_type"/>
+                                <field name="percentage"/>
+                                <field name="units_shares_issued"/>
+                            </group>
+                            <group col="2">
+                                <field name="date_issued"/>
+                                <field name="date_canceled"/>
+                                <field name="nationality"/>
+                                <field name="tax_id"/>
+                                <field name="notes"/>
+                            </group>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

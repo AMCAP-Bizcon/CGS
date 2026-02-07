@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<odoo>
+    <data noupdate="0">
+        <record model="ir.rule" id="cgs_entity_rule">
+            <field name="name">cgs.entity company</field>
+            <field name="model_id" ref="cgs_entity.model_cgs_entity"/>
+            <field name="domain_force">['|', ('company_id', 'in', company_ids), ('company_id', '=', False)]</field>
+        </record>
+        <record model="ir.rule" id="cgs_entity_evidence_rule">
+            <field name="name">cgs.entity.evidence company</field>
+            <field name="model_id" ref="cgs_entity.model_cgs_entity_evidence"/>
+            <field name="domain_force">['|', ('company_id', 'in', company_ids), ('company_id', '=', False)]</field>
+        </record>
+        <record model="ir.rule" id="cgs_automation_result_rule">
+            <field name="name">cgs.automation.result company</field>
+            <field name="model_id" ref="cgs_entity.model_cgs_automation_result"/>
+            <field name="domain_force">['|', ('company_id', 'in', company_ids), ('company_id', '=', False)]</field>
+        </record>
+        <record model="ir.rule" id="cgs_entity_unit_rule">
+            <field name="name">cgs.entity.unit company</field>
+            <field name="model_id" ref="cgs_entity.model_cgs_entity_unit"/>
+            <field name="domain_force">['|', ('company_id', 'in', company_ids), ('company_id', '=', False)]</field>
+        </record>
+        <record model="ir.rule" id="cgs_entity_governance_rule">
+            <field name="name">cgs.entity.governance company</field>
+            <field name="model_id" ref="cgs_entity.model_cgs_entity_governance"/>
+            <field name="domain_force">['|', ('company_id', 'in', company_ids), ('company_id', '=', False)]</field>
+        </record>
+        <record model="ir.rule" id="cgs_filing_info_rule">
+            <field name="name">cgs.filing.info company</field>
+            <field name="model_id" ref="cgs.model_cgs_filing_info"/>
+            <field name="domain_force">['|', ('company_id', 'in', company_ids), ('company_id', '=', False)]</field>
+        </record>
+    </data>
+</odoo>

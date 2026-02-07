@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="cgs_config_governance_collector_url" model="ir.config_parameter">
+            <field name="key">cgs.governance_collector_url</field>
+            <field name="value">
+                https://dev-governance-collector-frontend.s3.amazonaws.com/index.html#/magic-link</field>
+        </record>
+        <record id="cgs_config_governance_collector_api_private_base_url" model="ir.config_parameter">
+            <field name="key">cgs.governance_collector_api_private_base_url</field>
+            <field name="value">
+                https://dev-governance-collector-private-api.corporatecreations.cloud/governance-collector/api</field>
+        </record>
+        <record id="cgs_config_de_notice_sub_dirs" model="ir.config_parameter">
+            <field name="key">cgs.de_notice_sub_dirs</field>
+            <field name="value">odoo-data-dir/2022-de-notice</field>
+        </record>
+        <record id="cgs_config_de_renewal_open" model="ir.config_parameter">
+            <!-- This parameter is intended to store the mm-yy so that cgs modules can determine if DE renewals
+                 are currently being process in order to determine which subscription products to include in orders-->
+            <field name="key">cgs.de_renewal_open</field>
+            <field name="value">11-01</field>
+        </record>
+        <record id="cgs_config_draft_invoice_company_ids" model="ir.config_parameter">
+            <!-- This parameter contain a comma separated list of company ids, for example '1' or '1, 30, 9'.-->
+            <!-- Invoices for companies in this list will go to Draft status, not auto-post. -->
+            <field name="key">cgs.draft_invoice_company_ids</field>
+            <!-- TODO: confirm how to handle inconsistent company ids for CC in all envs -->
+            <field name="value">2,13,30</field>
+        </record>
+        <record id="ra_export_data_host" model="ir.config_parameter">
+            <field name="key">cgs.ra_export_data_host</field>
+            <field name="value"></field>
+        </record>
+        <record id="ra_export_data_user" model="ir.config_parameter">
+            <field name="key">cgs.ra_export_data_user</field>
+            <field name="value"></field>
+        </record>
+        <record id="ra_export_data_pass" model="ir.config_parameter">
+            <field name="key">cgs.ra_export_data_pass</field>
+            <field name="value"></field>
+        </record>
+        <record id="ra_export_data_db" model="ir.config_parameter">
+            <field name="key">cgs.ra_export_data_db</field>
+            <field name="value"></field>
+        </record>
+        <record id="cgs_config_subscription_cancel_email_to" model="ir.config_parameter">
+            <field name="key">cgs.cgs_config_subscription_cancel_email_to</field>
+            <field name="value">partners@corpcreations.com</field>
+        </record>
+        <record id="payment_base_url" model="ir.config_parameter">
+            <field name="key">cgs.payment_base_url</field>
+            <!-- url's per environment will be configured manually
+                    ces-payments.com == PROD
+                    qa.ces-payments.cc == QA
+                    dev.ces-payments.cc == DEV
+                    uat.ces-payments.cc == UAT
+            -->
+            <field name="value">https://dev.ces-payments.cc</field>
+        </record>
+        <record id="cgs_config_evidence_email_max_size_mb" model="ir.config_parameter">
+            <field name="key">cgs.evidence_email_max_size_mb</field>
+            <field name="value">10</field>
+        </record>
+    </data>
+</odoo>
+
+

@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<odoo noupdate="1">
+    <record id="cgs_WCL_creation_action" model="base.automation">
+        <field name="name">Add Written Consent Letter line</field>
+        <field name="model_id" ref="model_sale_order_line"/>
+        <field name="trigger">on_create</field>
+        <field name="filter_domain">
+            [
+                ["product_id.name","=","Formation"],
+                ["entity_id.entity_type","=","LLC"],
+                ["display_type","=",False],
+                ["order_id.order_line.product_id.name","!=","Written Consent Letter"]
+            ]
+        </field>
+        <field name="state">code</field>
+        <field name="code">
+for record in records:
+  record.order_id._create_order_line("Written Consent Letter", record.entity_id)
+        </field>
+    </record>
+</odoo>

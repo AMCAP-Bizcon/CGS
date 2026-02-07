@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record model="cgs.fulfillment.webhook.option" id="ORDER_UPDATED">
+            <field name="name">ORDER-UPDATED</field>
+            <field name="status">default</field>
+        </record>
+        <record model="cgs.fulfillment.webhook.option" id="ORDER_CONFIRMED">
+            <field name="name">ORDER-CONFIRMED</field>
+            <field name="status">ready</field>
+        </record>
+        <record model="cgs.fulfillment.webhook.option" id="WAITING-FOR-STATE">
+            <field name="name">WAITING-FOR-STATE</field>
+            <field name="status">waiting_for_state</field>
+        </record>
+        <record model="cgs.fulfillment.webhook.option" id="EXCEPTION">
+            <field name="name">EXCEPTION</field>
+            <field name="status">waiting_for_client</field>
+        </record>
+        <record model="cgs.fulfillment.webhook.option" id="ORDER-COMPLETE">
+            <field name="name">ORDER-COMPLETE</field>
+            <field name="status">complete</field>
+        </record>
+    </data>
+</odoo>

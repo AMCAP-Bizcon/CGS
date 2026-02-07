@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+<odoo>
+    <menuitem id="audit_menu_root" name="Audit" action="cgs_project_audit_action"
+              web_icon="cgs_fulfillment,static/description/icon.png" sequence="12" active="True">
+        <menuitem id="audit_fulfillment" name="Fulfillment" action="cgs_fulfillment_audit_action"/>
+        <menuitem id="audit_orders" name="Orders" action="cgs_audit_order_list_action"/>
+    </menuitem>
+</odoo>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <template id="report_invoice_document_inherit" inherit_id="cgs.report_invoice_document_inherit">
+            <div name="vendor_po" position="before">
+                <div class="row" t-if="o.partner_id.parent_id.number">
+                    <div class="col-5">
+                        <strong style="text-wrap-mode: nowrap;">Client Number:</strong>
+                    </div>
+                    <div class="col-7">
+                        <span t-field="o.partner_id.parent_id.number"/>
+                    </div>
+                </div>
+            </div>
+        </template>
+
+    </data>
+</odoo>

@@ -1,0 +1,235 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<odoo noupdate="1">
+    <record id="cgs_renewal_create_renewal_quotes_schedule_action" model="ir.cron">
+        <field name="name">Create Renewal Quotes Scheduled Action</field>
+        <field name="model_id" ref="model_sale_order_line"/>
+        <field name="state">code</field>
+        <field name="code">#:param domain: Additional domain to search for subscriptions for renewal.
+#:param int offset: number of results to ignore (default: none)
+#:param int limit: maximum number of records to return (default: all)
+#:param str order: sort string (default: renewal_error, account_id, entity_id)
+#:param bool commit_on_each_item: if True, commit on each new quote creation (default: True)
+#:param int time_limit: lime limit in seconds, if the time limit is reached,
+#                       processing is gracefully stopped. (default 13 minutes)
+#:param dict order_default: default values for renewal quote values.
+#:param dict line_default: default values for renewal line values.
+#:param date max_next_renewal_date: maximal next renewal date to pick up.
+#                                   (Default today)
+#:param date min_next_renewal_date: minimal next renewal date to pick up.
+#                                   (Default 1st of the month from max_next_renewal_date)
+#:param bool skip_errors: if True, subscriptions with errors will be skipped
+#                         if False, subscriptions with errors will be reprocessed
+#                         passed 24h their last modification (default: False)
+#:param bool no_send: if True, no emails are sent. (default: True)
+model.create_renewal_quotes_schedule_action()</field>
+        <field name="numbercall">-1</field>
+        <field name="active" eval="False"/>
+        <field name="interval_type">months</field>
+        <field name="interval_number">1</field>
+        <!--   Execute after 9/10PM PT the night of the every 1st.   -->
+        <field name="nextcall"  eval="(DateTime.now() + timedelta(days=30)).strftime('%Y-%m-02 04:00:00')"/>
+    </record>
+    <record id="cgs_renewal_compute_renewal_date_schedule_action" model="ir.cron">
+        <field name="name">Compute Renewal Date Scheduled Action</field>
+        <field name="model_id" ref="model_sale_order_line"/>
+        <field name="state">code</field>
+        <field name="code">#:param domain: Additional domain to search for subscriptions for renewal.
+#:param int offset: number of results to ignore (default: none)
+#:param int limit: maximum number of records to return (default: all)
+#:param str order: sort string (default: renewal_error, account_id, entity_id)
+#:param bool commit_on_each_item: if True, commit on each date calculation (default: True)
+#:param int time_limit: lime limit in seconds, if the time limit is reached,
+#                       processing is gracefully stopped. (default 13 minutes)
+#:param bool handle_stragglers: if True, next renewal date will be postponed if the quote was
+#                               created after the expected date (default: True)
+model.compute_renewal_date_schedule_action()</field>
+        <field name="numbercall">-1</field>
+        <field name="active" eval="False"/>
+        <field name="interval_type">days</field>
+        <field name="interval_number">1</field>
+        <field name="nextcall"  eval="(DateTime.now() + timedelta(days=30)).strftime('%Y-%m-02 04:00:00')"/>
+    </record>
+    <record id="cgs_renewal_create_ar_filing_quotes_schedule_action" model="ir.cron">
+        <field name="name">Create AR Filing Quotes Scheduled Action</field>
+        <field name="model_id" ref="model_sale_order_line"/>
+        <field name="state">code</field>
+        <field name="code">#:param domain: Additional domain to search for subscriptions for ar filing.
+#:param int offset: number of results to ignore (default: none)
+#:param int limit: maximum number of records to return (default: all)
+#:param str order: sort string (default: renewal_error, account_id, entity_id)
+#:param bool commit_on_each_item: if True, commit on each new quote creation (default: True)
+#:param int time_limit: lime limit in seconds, if the time limit is reached,
+#                       processing is gracefully stopped. (default 13 minutes)
+#:param dict order_default: default values for renewal quote values.
+#:param dict line_default: default values for renewal line values.
+#:param date max_next_ar_filing_date: maximal next renewal date to pick up.
+#                                   (Default today)
+#:param date min_next_ar_filing_date: minimal next renewal date to pick up.
+#                                   (Default 1st of the month from max_next_renewal_date)
+#:param bool skip_errors: if True, subscriptions with errors will be skipped
+#                         if False, subscriptions with errors will be reprocessed
+#                         passed 24h their last modification (default: False)
+#:param bool no_send: if True, no emails are sent. (default: True)
+model.create_ar_filing_quotes_schedule_action()</field>
+        <field name="numbercall">-1</field>
+        <field name="active" eval="False"/>
+        <field name="interval_type">months</field>
+        <field name="interval_number">1</field>
+        <!--   Execute after 9/10PM PT the night of the every 1st.   -->
+        <field name="nextcall"  eval="(DateTime.now() + timedelta(days=30)).strftime('%Y-%m-02 04:00:00')"/>
+    </record>
+    <record id="cgs_renewal_compute_ar_filing_date_schedule_action" model="ir.cron">
+        <field name="name">Compute AR Filing Date Scheduled Action</field>
+        <field name="model_id" ref="model_sale_order_line"/>
+        <field name="state">code</field>
+        <field name="code">#:param domain: Additional domain to search for subscriptions for ar filing.
+#:param int offset: number of results to ignore (default: none)
+#:param int limit: maximum number of records to return (default: all)
+#:param str order: sort string (default: renewal_error, account_id, entity_id)
+#:param bool commit_on_each_item: if True, commit on each date calculation (default: True)
+#:param int time_limit: lime limit in seconds, if the time limit is reached,
+#                       processing is gracefully stopped. (default 13 minutes)
+model.compute_ar_filing_date_schedule_action()</field>
+        <field name="numbercall">-1</field>
+        <field name="active" eval="False"/>
+        <field name="interval_type">days</field>
+        <field name="interval_number">1</field>
+        <field name="nextcall"  eval="(DateTime.now() + timedelta(days=30)).strftime('%Y-%m-02 04:00:00')"/>
+    </record>
+    <record id="cgs_renewal_create_renewal_proforma_schedule_action" model="ir.cron">
+        <field name="name">Create Renewal Proforma Scheduled Action</field>
+        <field name="model_id" ref="model_cgs_proforma_invoice"/>
+        <field name="state">code</field>
+        <field name="code">#:param domain: Additional domain to search for subscriptions for renewal.
+#:param int limit: maximum number of Proforma Invoices to create (default: all)
+#:param str order: sort string (default: renewal_error, account_id, entity_id)
+#:param bool commit_on_each_item: if True, commit on each new proforma invoice creation (default: True)
+#:param int time_limit: lime limit in seconds, if the time limit is reached,
+#                       processing is gracefully stopped. (default 13 minutes)
+#:param bool send_proformas: if True, proforma invoices will be sent
+#                            to the customer. (default: True)
+#:param int waiting_limit: how many days to wait on errors. (default 15 days)
+model.create_renewal_proforma_schedule_action()</field>
+        <field name="numbercall">-1</field>
+        <field name="active" eval="False"/>
+        <field name="interval_type">months</field>
+        <field name="interval_number">1</field>
+        <!--   Execute after 3/4AM PT the night of the every 1st.   -->
+        <field name="nextcall"  eval="(DateTime.now() + timedelta(days=30)).strftime('%Y-%m-02 10:00:00')"/>
+    </record>
+    <record id="cgs_renewal_drip_campaign_renewal_quote_schedule_action" model="ir.cron">
+        <field name="name">Renewal Quotes Drip Campaign Scheduled Action</field>
+        <field name="model_id" ref="model_sale_order"/>
+        <field name="state">code</field>
+        <field name="code">#:param domain: Additional domain to search for subscriptions for renewal.
+#:param int offset: number of results to ignore (default: none)
+#:param int limit: maximum number of records to return (default: all)
+#:param str order: sort string (default: renewal_error, account_id, entity_id)
+#:param bool commit_on_each_item: if True, commit on each new quote creation (default: True)
+#:param int time_limit: lime limit in seconds, if the time limit is reached,
+#                       processing is gracefully stopped. (default 13 minutes)
+#:param date date_to_process: date to process. (default: today)
+model.drip_campaign_renewal_quote_schedule_action()</field>
+        <field name="numbercall">-1</field>
+        <field name="active" eval="False"/>
+        <field name="interval_type">months</field>
+        <field name="interval_number">1</field>
+        <!--   Execute after 8/9PM AM every 1st.   -->
+        <field name="nextcall"  eval="(DateTime.now() + timedelta(days=30)).strftime('%Y-%m-02 12:00:00')"/>
+    </record>
+    <record id="cgs_renewal_convert_renewal_quotes_schedule_action" model="ir.cron">
+        <field name="name">Convert Renewal Quotes Scheduled Action</field>
+        <field name="model_id" ref="model_sale_order"/>
+        <field name="state">code</field>
+        <field name="code">#:param domain: A search domain to add to search for renewal quotes.
+#:param int limit: maximum number of records to return (default: all)
+#:param str order: sort string (default: partner_invoice_id)
+#:param bool commit_after_each_renewal: if True, commit on each
+#                                       quote conversion (default: True)
+#:param int time_limit: lime limit in seconds, if the time limit is reached,
+#                       processing is gracefully stopped. (default 13 minutes)
+#:param bool no_invoice: if True, no invoices are created. (default: False)
+#:param bool no_send: if True, no emails are sent. (default: False)
+model.auto_convert_renewal_quotes_schedule_action()
+        </field>
+        <field name="numbercall">0</field>
+        <field name="active" eval="False"/>
+        <field name="interval_type">months</field>
+        <field name="interval_number">1</field>
+        <!--   Execute after 9/10PM PT the night of the every 1st.   -->
+        <field
+          name="nextcall"
+          eval="(DateTime.now() + timedelta(days=30)).strftime('%Y-%m-02 04:00:00')"
+        />
+      </record>
+    <record id="cgs_renewal_drip_campaign_renewal_proforma_schedule_action" model="ir.cron">
+        <field name="name">Renewal Proformas Drip Campaign Scheduled Action</field>
+        <field name="model_id" ref="model_cgs_proforma_invoice"/>
+        <field name="state">code</field>
+        <field name="code">#:param domain: Additional domain to search for subscriptions for renewal.
+#:param int offset: number of results to ignore (default: none)
+#:param int limit: maximum number of records to return (default: all)
+#:param str order: sort string (default: renewal_error, account_id, entity_id)
+#:param bool commit_on_each_item: if True, commit on each new quote creation (default: True)
+#:param int time_limit: lime limit in seconds, if the time limit is reached,
+#                       processing is gracefully stopped. (default 13 minutes)
+#:param date date_to_process: date to process. (default: today)
+model.drip_campaign_renewal_proforma_schedule_action()</field>
+        <field name="numbercall">-1</field>
+        <field name="active" eval="False"/>
+        <field name="interval_type">months</field>
+        <field name="interval_number">1</field>
+        <!--   Execute after 8/9PM AM every 1st.   -->
+        <field name="nextcall"  eval="(DateTime.now() + timedelta(days=30)).strftime('%Y-%m-02 12:00:00')"/>
+    </record>
+    <record id="cgs_renewal_convert_renewal_proforma_schedule_action" model="ir.cron">
+        <field name="name">Convert Renewal Proforma Invoices Scheduled Action</field>
+        <field name="model_id" ref="model_cgs_proforma_invoice"/>
+        <field name="state">code</field>
+        <field name="code">#:param domain: A search domain to add to search for renewal quotes.
+#:param int limit: maximum number of records to return (default: all)
+#:param str order: sort string (default: partner_invoice_id)
+#:param bool commit_after_each_renewal: if True, commit on each
+#                                       proforma convertion (default: True)
+#:param int time_limit: lime limit in seconds, if the time limit is reached,
+#                       processing is gracefully stopped. (default 13 minutes)
+#:param bool no_invoice: if True, no invoices are created. (default: False)
+#:param bool no_send: if True, no emails are sent. (default: False)
+model.auto_convert_renewal_proforma_schedule_action()
+        </field>
+        <field name="numbercall">0</field>
+        <field name="active" eval="False"/>
+        <field name="interval_type">months</field>
+        <field name="interval_number">1</field>
+        <!--   Execute after 9/10PM PT the night of the every 1st.   -->
+        <field
+          name="nextcall"
+          eval="(DateTime.now() + timedelta(days=30)).strftime('%Y-%m-02 04:00:00')"
+        />
+      </record>
+    <record id="cgs_renewal_billing_in_arrears_schedule_action" model="ir.cron">
+        <field name="name">Billing in Arrears Scheduled Action</field>
+        <field name="model_id" ref="model_sale_order"/>
+        <field name="state">code</field>
+        <field name="code">#:param domain: Additional domain to search for orders to invoice.
+#:param int limit: maximum number of records to return (default: all)
+#:param str order: sort string (default: partner_invoice_id,auto_convert,auto_created)
+#:param bool commit_on_each_item: if True, commit on each
+#                                 new invoice creation (default: True)
+#:param int time_limit: lime limit in seconds, if the time limit is reached,
+#                       processing is gracefully stopped. (default 13 minutes)
+#:param date max_completion_date: maximal completion date to pick up.
+#                                 (Default first day of the current month)
+#:param date min_completion_date: minimal completion date to pick up.
+#                                 (Default 2 months prior max_completion_date)
+#:param bool no_send: if False, invoices will be sent
+#                     to the customer. (default: True)
+model.billing_in_arrears_schedule_action()</field>
+        <field name="numbercall">-1</field>
+        <field name="active" eval="False"/>
+        <field name="interval_type">months</field>
+        <field name="interval_number">1</field>
+        <!--   Execute after 2/3AM PT the night of the every 1st.   -->
+        <field name="nextcall"  eval="(DateTime.now() + timedelta(days=30)).strftime('%Y-%m-02 05:00:00')"/>
+    </record>
+</odoo>

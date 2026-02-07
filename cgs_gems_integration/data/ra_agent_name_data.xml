@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="agent_uag" model="ir.config_parameter">
+            <field name="key">United Agent Group</field>
+            <field name="value">UAG</field>
+        </record>
+        <record id="agent_ccni" model="ir.config_parameter">
+            <field name="key">Corporate Creations Network Inc.</field>
+            <field name="value">CCNI</field>
+        </record>
+    </data>
+</odoo>

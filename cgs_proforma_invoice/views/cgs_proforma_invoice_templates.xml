@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <!-- Complete page of the proforma_invoice -->
+  <template
+          id="proforma_invoice_portal_template"
+          name="Proforma Invoice Portal Template"
+          inherit_id="portal.portal_sidebar"
+          primary="True"
+  >
+    <xpath expr="//div[hasclass('o_portal_sidebar')]" position="inside">
+      <t
+              t-set="o_portal_fullwidth_alert"
+              groups="sales_team.group_sale_salesman,cgs_account.cgs_account_manager"
+      >
+        <t t-call="portal.portal_back_in_edit_mode">
+          <t
+                  t-set="backend_url"
+                  t-value="'/web#model=%s&amp;id=%s&amp;action=%s&amp;view_type=form' % (proforma_invoice._name, proforma_invoice.id, action.id)"
+          />
+        </t>
+      </t>
+
+      <div class="row mt16 o_portal_sale_sidebar">
+        <!-- Sidebar -->
+        <t t-call="portal.portal_record_sidebar">
+          <t t-set="classes" t-value="'col-lg-auto d-print-none'"/>
+
+          <t t-set="title">
+            <h2 class="mb-0">
+              <b
+                      t-field="proforma_invoice.amount_total"
+                      data-id="total_amount"
+              />
+            </h2>
+          </t>
+          <t t-set="entries">
+            <ul
+                    class="list-group list-group-flush flex-wrap flex-row flex-lg-column"
+            >
+              <li class="list-group-item flex-grow-1">
+                <a
+                        t-if="proforma_invoice.has_to_be_accepted()"
+                        role="button"
+                        class="btn btn-primary btn-block mb8"
+                        t-att-href="proforma_invoice.get_portal_url(suffix='/accept')"
+                >
+                    <i class="fa fa-check"/>Confirm orders
+                </a>
+                <div class="o_download_pdf btn-toolbar flex-sm-nowrap">
+                  <div class="btn-group flex-grow-1 mr-1 mb-1">
+                    <a
+                            class="btn btn-secondary btn-block o_download_btn"
+                            t-att-href="proforma_invoice.get_portal_url(report_type='pdf', download=True)"
+                            title="Download"
+                    >
+                      <i class="fa fa-download"/>
+                      Download
+                    </a>
+                  </div>
+                  <div class="btn-group flex-grow-1 mb-1">
+                    <a
+                            class="btn btn-secondary btn-block o_print_btn o_portal_invoice_print"
+                            t-att-href="proforma_invoice.get_portal_url(report_type='pdf')"
+                            id="print_invoice_report"
+                            title="Print"
+                            target="_blank"
+                    >
+                      <i class="fa fa-print"/>
+                      Print
+                    </a>
+                  </div>
+                </div>
+              </li>
+
+              <li
+                      class="navspy list-group-item pl-0 flex-grow-1"
+                      t-ignore="true"
+                      role="complementary"
+              >
+                <ul class="nav flex-column bs-sidenav"/>
+              </li>
+
+              <t t-if="proforma_invoice.state in ['posted', 'sent']">
+                <!--                                <li t-if="proforma_invoice.validity_date" class="list-group-item">-->
+                <!--                                    <small><b class="text-muted">This offer expires on</b></small>-->
+                <!--                                    <div t-field="proforma_invoice.validity_date"></div>-->
+                <!--                                </li>-->
+                <li
+                        t-if="proforma_invoice.amount_undiscounted - proforma_invoice.amount_untaxed &gt; 0.01"
+                        class="list-group-item flex-grow-1"
+                >
+                  <small>
+                    <b class="text-muted">Your advantage</b>
+                  </small>
+                  <small>
+                    <b
+                            t-field="proforma_invoice.amount_undiscounted"
+                            t-options='{"widget": "monetary", "display_currency": proforma_invoice.pricelist_id.currency_id}'
+                            style="text-decoration: line-through"
+                            class="d-block mt-1"
+                            data-id="amount_undiscounted"
+                    />
+                  </small>
+                  <t
+                          t-if="proforma_invoice.amount_untaxed == proforma_invoice.amount_total"
+                  >
+                    <h4
+                            t-field="proforma_invoice.amount_total"
+                            class="text-success"
+                            data-id="total_amount"
+                    />
+                  </t>
+                  <t t-else="">
+                    <h4
+                            t-field="proforma_invoice.amount_untaxed"
+                            class="text-success mb-0"
+                            data-id="total_untaxed"
+                    />
+                    <small>
+                      (
+                      <span
+                              t-field="proforma_invoice.amount_total"
+                              data-id="total_amount"
+                      />
+                      Incl. tax)
+                    </small>
+                  </t>
+                </li>
+              </t>
+
+              <li
+                      t-if="proforma_invoice.user_id"
+                      class="list-group-item flex-grow-1"
+              >
+                <div class="small mb-1">
+                  <strong class="text-muted">Salesperson</strong>
+                </div>
+                <div class="row flex-nowrap">
+                  <div class="col flex-grow-0 pr-2">
+                    <img
+                            class="rounded-circle mr4 float-left o_portal_contact_img"
+                            t-att-src="image_data_uri(proforma_invoice.user_id.avatar_1024)"
+                            alt="Contact"
+                    />
+                  </div>
+                  <div class="col pl-0" style="min-width: 150px">
+                    <span
+                            t-field="proforma_invoice.user_id"
+                            t-options='{"widget": "contact", "fields": ["name", "phone"], "no_marker": True}'
+                    />
+                    <a href="#discussion" class="small">
+                      <i class="fa fa-comment"/>
+                      Send message
+                    </a>
+                  </div>
+                </div>
+              </li>
+            </ul>
+          </t>
+        </t>
+
+        <!-- Page content -->
+        <div id="quote_content" class="col-12 col-lg justify-content-end">
+          <div
+                  t-if="proforma_invoice.state == 'cancel'"
+                  class="alert alert-danger alert-dismissable d-print-none"
+                  role="alert"
+          >
+            <button
+                    type="button"
+                    class="close"
+                    data-dismiss="alert"
+                    aria-label="close"
+            >
+              ×
+            </button>
+            <strong>This proforma invoice has been canceled.</strong>
+            <a role="button" href="#discussion">
+              <i class="fa fa-comment"/>
+              Contact us to get a new proforma invoice.
+            </a>
+          </div>
+          <div t-if="proforma_invoice.state == 'confirmed'"
+               class="alert alert-success alert-dismissable d-print-none"
+               role="status">
+              <button type="button" class="close" data-dismiss="alert" aria-label="Close">×</button>
+              <strong>Thank You!</strong><br/>
+              Your Proforma Invoice has been confirmed.
+          </div>
+          <!-- main content -->
+          <div
+                  t-attf-class="card #{'pb-5' if report_type == 'html' else ''}"
+                  id="portal_sale_content"
+          >
+            <t t-set="report_header_style">padding-left:8.2mm; padding-right:8.2mm;</t>
+            <div t-call="cgs_proforma_invoice.proforma_invoice_content">
+              <t t-set="o" t-value="proforma_invoice"/>
+            </div>
+          </div>
+
+          <!-- bottom actions -->
+          <div
+                  t-if="proforma_invoice.has_to_be_accepted()"
+                  class="row justify-content-center text-center d-print-none pt-1 pb-4"
+          >
+            <div class="col-sm-auto mt8">
+              <a
+                      role="button"
+                      class="btn btn-primary"
+                      t-att-href="proforma_invoice.get_portal_url(suffix='/accept')"
+              >
+                    <i class="fa fa-check"/>Confirm orders
+                </a>
+            </div>
+          </div>
+
+          <!-- chatter -->
+          <div id="proforma_invoice_communication" class="mt-4">
+            <h2>History</h2>
+            <t t-call="portal.message_thread">
+              <t t-set="object" t-value="proforma_invoice"/>
+            </t>
+          </div>
+        </div>
+        <!-- // #quote_content -->
+      </div>
+    </xpath>
+  </template>
+
+  <template id="portal_invoice_success" name="Invoice success display: payment success"
+            inherit_id="account.portal_invoice_success">
+    <xpath expr="//a[hasclass('close')]" position="after">
+      <t t-if="success == 'proforma_sign_ok' and invoice.payment_state not in ('paid', 'in_payment', 'partial')">
+        Your Proforma Invoice has been confirmed and converted in a regular Invoice that needs to be paid.
+      </t>
+    </xpath>
+  </template>
+</odoo>

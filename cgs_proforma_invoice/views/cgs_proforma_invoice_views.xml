@@ -1,0 +1,430 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <data>
+    <record id="view_cgs_proforma_invoice_tree" model="ir.ui.view">
+      <field name="name">cgs.proforma.invoice.tree</field>
+      <field name="model">cgs.proforma.invoice</field>
+      <field name="arch" type="xml">
+        <tree
+                string="Proforma Invoices"
+                sample="1"
+                decoration-info="state in ['posted', 'sent']"
+                decoration-muted="state == 'cancel'"
+                decoration-success="state == 'confirmed'"
+                create="false"
+        >
+          <field name="name" decoration-bf="1"/>
+          <field name="account_id"/>
+          <field name="partner_id" optional="hide"/>
+          <field name="entity_names" optional="show"/>
+          <field name="service_name" optional="show"/>
+          <field
+                  name="create_date"
+                  widget="date"
+                  optional="show"
+          />
+          <field name="last_sent_date" optional="show"/>
+          <field name="due_date" optional="show"/>
+          <field name="total_service_fee" optional="show"/>
+          <field name="total_base_cost" optional="show"/>
+          <field name="total_expedite_cost" optional="show"/>
+          <field
+                  name="amount_total"
+                  sum="Total"
+                  decoration-bf="1"
+                  optional="show"
+          />
+          <field
+                  name="state"
+                  decoration-success="state == 'confirmed'"
+                  decoration-info="state in ['posted', 'sent']"
+                  decoration-muted="state == 'cancel'"
+                  decoration-warning="state == 'unconfirmed'"
+                  widget="badge"
+                  optional="show"
+          />
+          <field name="user_id" widget="many2one_avatar_user" optional="hide"/>
+          <field
+                  name="company_id"
+                  groups="base.group_multi_company"
+                  optional="hide"
+          />
+          <field name="currency_id" invisible="1"/>
+        </tree>
+      </field>
+    </record>
+
+    <record id="view_cgs_proforma_invoice_form" model="ir.ui.view">
+      <field name="name">cgs.proforma.invoice.form</field>
+      <field name="model">cgs.proforma.invoice</field>
+      <field name="arch" type="xml">
+        <form create="false">
+          <header>
+
+            <button
+                    name="action_create_invoice"
+                    type="object"
+                    string="Convert to Invoice"
+                    attrs="{'invisible':[('state', '!=', 'posted')]}"
+                    data-hotkey="x"
+                    context="{'do_batches': True}"
+                    confirm="This will convert the Proforma Invoice into a full Invoice.  You’ll be redirected to the Invoice page after conversion.  Are you sure you wish to proceed?"
+            />
+            <button
+                    name="action_create_invoice"
+                    type="object"
+                    string="Convert to Invoice"
+                    class="btn btn-primary"
+                    context="{'do_batches': True}"
+                    attrs="{'invisible':[('state', '!=', 'sent')]}"
+                    data-hotkey="x"
+                    confirm="This will convert the Proforma Invoice into a full Invoice.  You’ll be redirected to the Invoice page after conversion.  Are you sure you wish to proceed?"
+            />
+            <button
+                    name="action_cancel"
+                    type="object"
+                    string="Cancel"
+                    attrs="{'invisible':[('state', 'in', ('cancel', 'confirmed', 'unconfirmed'))]}"
+                    data-hotkey="C"
+                    confirm="Cancelling a proforma is permanent. Are you sure you want to cancel this proforma?"
+            />
+            <field name="invoice_ids" invisible="1"/>
+            <field
+                    name="state"
+                    widget="statusbar"
+                    statusbar_visible="posted,sent,confirmed"
+                    decoration-success="state == 'confirmed'"
+                    decoration-info="state in ['posted', 'sent']"
+                    decoration-muted="state == 'cancel'"
+                    decoration-warning="state == 'unconfirmed'"
+            />
+          </header>
+          <sheet>
+            <div class="oe_button_box" name="button_box">
+              <button
+                      name="preview_proforma_invoice"
+                      type="object"
+                      class="oe_stat_button"
+                      icon="fa-globe icon"
+                      attrs="{'invisible': [('state','=', 'cancel')]}"
+              >
+                <div class="o_field_widget o_stat_info">
+                  <span class="o_stat_text">Customer</span>
+                  <span class="o_stat_text">Preview</span>
+                </div>
+              </button>
+            </div>
+            <div class="oe_title">
+              <h1>
+                <field name="name" readonly="1"/>
+              </h1>
+            </div>
+            <group name="sale_header">
+              <group name="partner_details">
+                <field
+                        name="account_id"
+                        widget="res_partner_many2one"
+                        context="{'form_view_ref': 'cgs_account.cgs_account_view_form',
+                                  'default_cgs_type': 'account', 'show_address': 0}"
+                       options='{"always_reload": True, "highlight_first_line": True}'
+                        force_save="1"
+                />
+                <field
+                        name="partner_id"
+                        widget="res_partner_many2one"
+                        context="{'form_view_ref': 'cgs_account.cgs_account_view_contact_form',
+                                  'default_cgs_type': 'contact', 'show_address': 1}"
+                        options='{"always_reload": True}'
+                        force_save="1"
+                />
+              </group>
+              <group name="order_details">
+                <field name="create_date"/>
+                <field name="last_sent_date"/>
+                <field name="due_date"/>
+                <field name="user_id" widget="many2one_avatar_user"/>
+                <field
+                        name="company_id"
+                        options="{'no_create': True}"
+                        groups="base.group_multi_company"
+                        force_save="1"
+                />
+                <field
+                        name="pricelist_id"
+                        groups="product.group_product_pricelist"
+                        force_save="1"
+                />
+                <field name="currency_id" groups="base.group_multi_currency"
+                       force_save="1"/>
+              </group>
+            </group>
+            <notebook attrs="{'invisible': [('state','=', 'cancel')]}">
+              <page string="Proforma Lines" name="order_lines">
+                <div>
+                  <label for="order_ids" string="Quotes"/>
+                  <field
+                          name="order_ids"
+                          string="Quotes"
+                          colspan="4"
+                          widget="many2many_tags"
+                  />
+                  <button string="View Quotes" icon="fa-eye" class="btn btn-link" type="object" name="view_quotes"
+                          attrs="{'invisible': [('order_ids','=', [])]}"/>
+                </div>
+                <field name="order_line" readonly="1" widget="section_and_note_one2many">
+                  <tree string="Sales Order Lines">
+                    <field name="name"
+                           widget="section_and_note_text"
+                           string=" "
+                           attrs="{'invisible': [('display_type', '!=', 'line_section')]}"/>
+                    <field name="display_type" invisible="1"/>
+                    <field name="order_id" string="Order #" optional="show"/>
+                    <field name="entity_id" optional="show"/>
+                    <field name="product_template_id" string="Service"/>
+                    <field name="jurisdiction_name" string="Juris" optional="show"/>
+                    <field name="filing_speed_id" optional="hide"/>
+                    <field name="jurisdiction_type_id" optional="hide"/>
+                    <field name="sub_jurisdiction_id" optional="hide"/>
+                    <field name="matter_number" optional="show"/>
+                    <field
+                            name="qty_invoiced"
+                            decoration-info="(not display_type and invoice_status == 'to invoice')"
+                            decoration-bf="(not display_type and invoice_status == 'to invoice')"
+                            string="Invoiced"
+                            optional="hide"
+                    />
+                    <field name="service_fee" optional="show"/>
+                    <field name="base_cost" optional="show"/>
+                    <field name="expedite_cost" optional="show"/>
+                    <field name="price_unit" optional="hide" string="Price"/>
+                    <field
+                            name="tax_id"
+                            widget="many2many_tags"
+                            context="{'active_test': True}"
+                            optional="hide"
+                    />
+                    <field name="discount_type"
+                           groups="product.group_discount_per_so_line"
+                           attrs="{'required': [('discount', '>', 0.0)]}"
+                           optional="hide"/>
+                    <field name="discount" groups="product.group_discount_per_so_line" optional="show"/>
+                    <field
+                            name="price_subtotal"
+                            groups="account.group_show_line_subtotals_tax_excluded"
+                    />
+                     <field
+                            string="Qty"
+                            name="product_uom_qty"
+                            decoration-info="(not display_type and invoice_status == 'to invoice')"
+                            decoration-bf="(not display_type and invoice_status == 'to invoice')"
+                    />
+                    <field
+                            name="price_total"
+                            groups="account.group_show_line_subtotals_tax_included"
+                    />
+                    <field name="state" invisible="1"/>
+                    <field name="invoice_status" invisible="1"/>
+                    <field name="currency_id" invisible="1"/>
+                    <field name="price_tax" invisible="1"/>
+                    <field name="company_id" invisible="1"/>
+                  </tree>
+                </field>
+                <group name="note_group" col="6" class="mt-2 mt-md-0">
+                  <group
+                          class="oe_subtotal_footer oe_right"
+                          colspan="2"
+                          name="sale_total"
+                  >
+                    <field
+                            name="tax_totals_json"
+                            widget="account-tax-totals-field"
+                            nolabel="1"
+                            colspan="2"
+                    />
+                  </group>
+                  <div class="oe_clear"/>
+                </group>
+              </page>
+            </notebook>
+            <field name="proforma_html" attrs="{'invisible': [('state','!=', 'cancel')]}"/>
+          </sheet>
+          <div class="oe_chatter">
+            <field name="message_follower_ids"/>
+            <field name="activity_ids"/>
+            <field name="message_ids"/>
+          </div>
+        </form>
+      </field>
+    </record>
+
+    <record id="view_cgs_proforma_invoice_search" model="ir.ui.view">
+      <field name="name">cgs.proforma.invoice.search</field>
+      <field name="model">cgs.proforma.invoice</field>
+      <field name="arch" type="xml">
+        <search>
+          <field name="name" select="True"/>
+          <field name="account_id" select="True" operator="child_of"/>
+          <field name="partner_id" select="True" operator="child_of"/>
+          <field name="order_ids" select="True"/>
+          <field
+                  name="entity_names"
+                  filter_domain="[('order_ids.entity_id','ilike',self)]"
+                  select="True"
+          />
+          <field
+                  name="service_name"
+                  filter_domain="[('order_ids.order_line.product_id.name','ilike',self)]"
+                  select="True"
+          />
+          <field name="user_id" select="True"/>
+
+          <filter
+                  domain="[('user_id', '=', uid)]"
+                  name="my_proformas"
+                  help="My Proformas"
+          />
+          <separator/>
+          <filter
+                  string="Posted"
+                  name="posted"
+                  domain="[('state','=','posted')]"
+          />
+          <filter string="Sent" name="sent" domain="[('state','=','sent')]"/>
+          <filter
+                  string="Closed-Confirmed"
+                  name="closed"
+                  domain="[('state','=','confirmed')]"
+          />
+          <filter
+                  string="Closed-Unconfirmed"
+                  name="closed"
+                  domain="[('state','=','unconfirmed')]"
+          />
+          <separator/>
+          <filter
+                  string="Proforma Date"
+                  name="filter_create_date"
+                  date="create_date"
+          />
+          <filter
+                  string="Due Date"
+                  name="filter_due_date"
+                  date="due_date"
+          />
+          <filter
+                  string="Last Sent Date"
+                  name="filter_sent_date"
+                  date="last_sent_date"
+          />
+          <group expand="0" string="Group By">
+            <filter
+                    string="Account"
+                    name="account"
+                    domain="[]"
+                    context="{'group_by': 'account_id'}"
+            />
+            <filter
+                    string="Account Manager"
+                    name="account_manager"
+                    domain="[]"
+                    context="{'group_by': 'user_id'}"
+            />
+            <filter
+                    name="customer"
+                    string="Customer"
+                    domain="[]"
+                    context="{'group_by': 'partner_id'}"
+            />
+            <filter
+                    string="Proforma Date"
+                    name="order_month"
+                    domain="[]"
+                    context="{'group_by': 'create_date'}"
+            />
+            <filter
+                    string="Due Date"
+                    name="due_month"
+                    domain="[]"
+                    context="{'group_by': 'due_date'}"
+            />
+            <filter
+                    string="Last Sent Date"
+                    name="sent_month"
+                    domain="[]"
+                    context="{'group_by': 'last_sent_date'}"
+            />
+            <filter
+                    string="Business Unit"
+                    name="company"
+                    domain="[]"
+                    context="{'group_by': 'company_id'}"
+            />
+            <filter
+                    string="Status"
+                    name="state"
+                    domain="[]"
+                    context="{'group_by': 'state'}"
+            />
+          </group>
+        </search>
+      </field>
+    </record>
+
+    <record
+            model="ir.actions.act_window"
+            id="act_open_cgs_proforma_invoice_view"
+    >
+      <field name="name">Proforma Invoices</field>
+      <field name="type">ir.actions.act_window</field>
+      <field name="res_model">cgs.proforma.invoice</field>
+      <field name="view_mode">tree,form</field>
+      <field name="search_view_id" ref="view_cgs_proforma_invoice_search"/>
+      <field name="domain">[]</field>
+      <field name="context">{}</field>
+    </record>
+
+    <record id="cgs_bulk_update_order_line_view_form_readonly_inherit" model="ir.ui.view">
+      <field name="name">cgs.bulk.update.order.line.form.readonly.inherit</field>
+      <field name="model">sale.order.line</field>
+      <field name="inherit_id" ref="cgs_order_bulk_update_wizard.cgs_bulk_update_order_line_view_form_readonly"/>
+      <field name="arch" type="xml">
+        <xpath expr="//form/sheet" position="after">
+          <field name="show_remove_quote_button" invisible="1"/>
+          <footer>
+             <button data-dismiss="modal" class="btn btn-secondary" string="Close"/>
+            <button name="action_remove_quote_button"
+                  type="object"
+                  attrs="{'invisible': [('show_remove_quote_button', '=', False)]}"
+                  string="Remove from Proforma"
+                  confirm="This will remove the entire quote (not just this line item) from the Proforma, do you wish to proceed?"
+                  class="btn red-outline"/>
+          </footer>
+        </xpath>
+      </field>
+    </record>
+
+    <menuitem
+            id="proforma_invoice_menu_root"
+            name="Proforma"
+            sequence="31"
+            web_icon="cgs_proforma_invoice,static/description/icon.png"
+    >
+      <menuitem
+              id="menu_cgs_proforma_invoice"
+              sequence="4"
+              action="act_open_cgs_proforma_invoice_view"
+              groups="sales_team.group_sale_manager,cgs_account.cgs_account_manager"
+      />
+    </menuitem>
+
+    <!-- Share Button in action menu -->
+    <record id="model_aproforma_invoice_action_share" model="ir.actions.server">
+      <field name="name">Share</field>
+      <field name="model_id" ref="model_cgs_proforma_invoice"/>
+      <field name="binding_model_id" ref="model_cgs_proforma_invoice"/>
+      <field name="binding_view_types">form</field>
+      <field name="state">code</field>
+      <field name="code">action = records.action_share()</field>
+    </record>
+  </data>
+</odoo>

@@ -1,0 +1,68 @@
+<?xml version="1.0"?>
+<odoo>
+
+    <record id="cgs_entity_evidence_view_form" model="ir.ui.view">
+        <field name="name">cgs.entity.evidence.form</field>
+        <field name="model">cgs.entity.evidence</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="entity_id" invisible="1"/>
+                        <field name="write_date" string="Posted Date"/>
+                        <field name="jurisdiction_id" attrs="{'readonly': [('jurisdiction_id','=',True)]}"/>
+                        <field name="type" required="1"/>
+                        <field name="attachment_ids" widget="many2many_binary" filename="filename"/>
+                    </group>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="cgs_entity_evidence_action" model="ir.actions.act_window">
+        <field name="name">Evidence</field>
+        <field name="res_model">cgs.entity.evidence</field>
+        <field name="view_mode">tree</field>
+    </record>
+
+    <record id="cgs_entity_evidence_view_tree" model="ir.ui.view">
+        <field name="name">cgs.entity.evidence.tree</field>
+        <field name="model">cgs.entity.evidence</field>
+        <field name="arch" type="xml">
+            <tree default_order="entity_id, jurisdiction_id" create="true" delete="false">
+
+                <field name="account_id"></field>
+                <field name="entity_id"/>
+                <field name="jurisdiction_id"/>
+                <field name="type"></field>
+                <field name="write_date" string="Posted Date" widget="date"/>
+                <field name="create_uid" string="Uploaded By"></field>
+                <field name="attachment_ids" widget="many2many_binary"></field>
+
+            </tree>
+        </field>
+    </record>
+
+    <record id="cgs_entity_evidence_view_search" model="ir.ui.view">
+        <field name="name">cgs.entity.evidence.view.search</field>
+        <field name="model">cgs.entity.evidence</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="account_id"></field>
+                <field name="entity_id"/>
+                <field name="jurisdiction_id"/>
+                <field name="type"></field>
+                <field name="write_date" string="Posted Date"/>
+                <field name="create_uid" string="Uploaded By"></field>
+                <group expand="0" string="Group By">
+                    <filter name="account_id" domain="[]" context="{'group_by': 'account_id'}"/>
+                    <filter name="entity_id" domain="[]" context="{'group_by': 'entity_id'}"/>
+                    <filter name="jurisdiction_id" domain="[]" context="{'group_by': 'jurisdiction_id'}"/>
+                    <filter name="type" domain="[]" context="{'group_by': 'type'}"/>
+                    <filter name="create_uid" domain="[]" context="{'group_by': 'create_uid'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+</odoo>

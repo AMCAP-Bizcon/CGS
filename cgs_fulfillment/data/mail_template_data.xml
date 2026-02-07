@@ -1,0 +1,813 @@
+<odoo>
+    <data>
+        <!-- Removes the default Odoo footer in the email -->
+        <!-- https://stackoverflow.com/questions/65222462/how-do-i-remove-powered-by-sent-by-odoo-odoo-14 -->
+        <template id="message_notification_email_without_branding" inherit_id="mail.message_notification_email">
+            <xpath expr="//p[@style='color: #555555; margin-top:32px;']" position="replace">
+                <p/>
+            </xpath>
+        </template>
+        <record id="mail_template_fulfillment_exception_boat" model="mail.template">
+            <field name="name">Fulfillment Boat: Exception Email</field>
+            <field name="model_id" ref="cgs_fulfillment.model_cgs_fulfillment_boat"/>
+            <field name="subject">[{{ object.order_id_right_index }}] Action Required for {{ object.order_id.ro_ordered_for_id.name }}</field>
+            <field name="email_from">{{ object.ordered_by_account_from_email_address }}</field>
+            <field name="reply_to">{{ object.ordered_by_account_from_email_address }}</field>
+            <field name="email_to">{{ object.ordered_for_account_primary_contact_email }}</field>
+            <field name="email_cc">{{ object.ordered_by_account_support_contact_email }},partnerships@corpcreations.com</field>
+            <field name="body_html" type="html">
+                <div class="emailBodyWrapper">
+                    <table role="presentation" border="0" cellpadding="0" cellspacing="0" class="emailTemplateContent">
+                        <thead>
+                            <tr>
+                                <th>
+                                    <t t-set="formatted_partner_name" t-value="object.order_id.ro_ordered_by_id.parent_id.display_name.lower().replace(' ', '-')"/>
+                                    <img t-attf-src="https://s3.amazonaws.com/images.corporatecreationspartnerships.com/public/partner-{{formatted_partner_name}}.png" t-att-alt="object.order_id.ro_ordered_by_id.parent_id.display_name"/>
+                                </th>
+                            </tr>
+                            <tr>
+                                <th><h1>Info Needed to Complete Your Order</h1></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <p>Hi <strong><t t-out="object.ordered_for_account_primary_contact_name"/></strong>,</p>
+                                    <p>Your order for <strong><t t-out="object.entity_id.name"/></strong> in <strong><t t-out="object.entity_unit_jurisdiction_id.display_name"/></strong>, requires additional action.</p>
+                                    <p>In order to complete this order as quickly as possible, <strong><span id="EXCEPTION_REASON"><t t-out="exception_reason"/></span></strong>.</p>
+                                    <p>Thank you for letting us serve you.</p>
+                                    <br />
+                                    <p><t t-out="object.order_id.ro_ordered_by_id.parent_name"/></p>
+                                    <br />
+                                    <p>We know things get busy, especially as you launch the business of your dreams. We are here to help. In order to avoid cancellations or additional fees, please respond to this email ASAP.</p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p class="text-center">
+                        Need help? <t t-if="object.ordered_by_account_support_contact_phone">
+                        Contact: Phone: <a t-attf-href="tel:{{object.ordered_by_account_support_contact_phone}}"><t t-out="object.ordered_by_account_support_contact_phone"/></a> or </t>
+                        Email: <a t-attf-href="mailto:{{object.ordered_by_account_support_contact_email}}"><t t-out="object.ordered_by_account_support_contact_email"/></a>
+                    </p>
+                    <p class="text-center small">
+                        <strong>
+                            Powered by Corporate Creations, a Computershare Company, in Partnership with <t t-out="object.order_id.ro_ordered_by_id.parent_id.display_name"/>
+                        </strong>
+                    </p>
+                    <hr/>
+                    <p>
+                        For internal use: <br/>
+                        Customer Email: <t t-out="object.ordered_for_account_primary_contact_email"/><br/>
+                        Reference Number: <t t-out="object.order_id_right_index"/>
+                    </p>
+                    <hr/>
+                </div>
+            </field>
+            <field name="lang">en_US</field>
+            <field name="auto_delete" eval="True"/>
+        </record>
+        <record id="mail_template_fulfillment_exception_dba" model="mail.template">
+            <field name="name">Fulfillment DBA: Exception Email</field>
+            <field name="model_id" ref="cgs_fulfillment.model_cgs_fulfillment_dba"/>
+            <field name="subject">[{{ object.order_id_right_index }}] Action Required for {{ object.order_id.ro_ordered_for_id.name }}</field>
+            <field name="email_from">{{ object.ordered_by_account_from_email_address }}</field>
+            <field name="reply_to">{{ object.ordered_by_account_from_email_address }}</field>
+            <field name="email_to">{{ object.ordered_for_account_primary_contact_email }}</field>
+            <field name="email_cc">{{ object.ordered_by_account_support_contact_email }},partnerships@corpcreations.com</field>
+            <field name="body_html" type="html">
+                <div class="emailBodyWrapper">
+                    <table role="presentation" border="0" cellpadding="0" cellspacing="0" class="emailTemplateContent">
+                        <thead>
+                            <tr>
+                                <th>
+                                    <t t-set="formatted_partner_name" t-value="object.order_id.ro_ordered_by_id.parent_id.display_name.lower().replace(' ', '-')"/>
+                                    <img t-attf-src="https://s3.amazonaws.com/images.corporatecreationspartnerships.com/public/partner-{{formatted_partner_name}}.png" t-att-alt="object.order_id.ro_ordered_by_id.parent_id.display_name"/>
+                                </th>
+                            </tr>
+                            <tr>
+                                <th><h1>Info Needed to Complete Your Order</h1></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <p>Hi <strong><t t-out="object.ordered_for_account_primary_contact_name"/></strong>,</p>
+                                    <p>Your order for <strong><t t-out="object.entity_id.name"/></strong> in <strong><t t-out="object.entity_unit_jurisdiction_id.display_name"/></strong>, requires additional action.</p>
+                                    <p>In order to complete this order as quickly as possible, <strong><span id="EXCEPTION_REASON"><t t-out="exception_reason"/></span></strong>.</p>
+                                    <p>Thank you for letting us serve you.</p>
+                                    <br />
+                                    <p><t t-out="object.order_id.ro_ordered_by_id.parent_name"/></p>
+                                    <br />
+                                    <p>We know things get busy, especially as you launch the business of your dreams. We are here to help. In order to avoid cancellations or additional fees, please respond to this email ASAP.</p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p class="text-center">
+                        Need help? <t t-if="object.ordered_by_account_support_contact_phone">
+                        Contact: Phone: <a t-attf-href="tel:{{object.ordered_by_account_support_contact_phone}}"><t t-out="object.ordered_by_account_support_contact_phone"/></a> or </t>
+                        Email: <a t-attf-href="mailto:{{object.ordered_by_account_support_contact_email}}"><t t-out="object.ordered_by_account_support_contact_email"/></a>
+                    </p>
+                    <p class="text-center small">
+                        <strong>
+                            Powered by Corporate Creations, a Computershare Company, in Partnership with <t t-out="object.order_id.ro_ordered_by_id.parent_id.display_name"/>
+                        </strong>
+                    </p>
+                    <hr/>
+                    <p>
+                        For internal use: <br/>
+                        Customer Email: <t t-out="object.ordered_for_account_primary_contact_email"/><br/>
+                        Reference Number: <t t-out="object.order_id_right_index"/>
+                    </p>
+                    <hr/>
+                </div>
+            </field>
+            <field name="lang">en_US</field>
+            <field name="auto_delete" eval="True"/>
+        </record>
+        <record id="mail_template_fulfillment_exception_unit" model="mail.template">
+            <field name="name">Fulfillment Unit: Exception Email</field>
+            <field name="model_id" ref="cgs_fulfillment.model_cgs_fulfillment_unit"/>
+            <field name="subject">[{{ object.order_id_right_index }}] Action Required for {{ object.order_id.ro_ordered_for_id.name }}</field>
+            <field name="email_from">{{ object.ordered_by_account_from_email_address }}</field>
+            <field name="reply_to">{{ object.ordered_by_account_from_email_address }}</field>
+            <field name="email_to">{{ object.ordered_for_account_primary_contact_email }}</field>
+            <field name="email_cc">{{ object.ordered_by_account_support_contact_email }},partnerships@corpcreations.com</field>
+            <field name="body_html" type="html">
+                <div class="emailBodyWrapper">
+                    <table role="presentation" border="0" cellpadding="0" cellspacing="0" class="emailTemplateContent">
+                        <thead>
+                            <tr>
+                                <th>
+                                    <t t-set="formatted_partner_name" t-value="object.order_id.ro_ordered_by_id.parent_id.display_name.lower().replace(' ', '-')"/>
+                                    <img t-attf-src="https://s3.amazonaws.com/images.corporatecreationspartnerships.com/public/partner-{{formatted_partner_name}}.png" t-att-alt="object.order_id.ro_ordered_by_id.parent_id.display_name"/>
+                                </th>
+                            </tr>
+                            <tr>
+                                <th><h1>Info Needed to Complete Your Order</h1></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <p>Hi <strong><t t-out="object.ordered_for_account_primary_contact_name"/></strong>,</p>
+                                    <p>Your order for <strong><t t-out="object.entity_id.name"/></strong> in <strong><t t-out="object.entity_unit_jurisdiction_id.display_name"/></strong>, requires additional action.</p>
+                                    <p>In order to complete this order as quickly as possible, <strong><span id="EXCEPTION_REASON"><t t-out="exception_reason"/></span></strong>.</p>
+                                    <p>Thank you for letting us serve you.</p>
+                                    <br />
+                                    <p><t t-out="object.order_id.ro_ordered_by_id.parent_name"/></p>
+                                    <br />
+                                    <p>We know things get busy, especially as you launch the business of your dreams. We are here to help. In order to avoid cancellations or additional fees, please respond to this email ASAP.</p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p class="text-center">
+                        Need help? <t t-if="object.ordered_by_account_support_contact_phone">
+                        Contact: Phone: <a t-attf-href="tel:{{object.ordered_by_account_support_contact_phone}}"><t t-out="object.ordered_by_account_support_contact_phone"/></a> or </t>
+                        Email: <a t-attf-href="mailto:{{object.ordered_by_account_support_contact_email}}"><t t-out="object.ordered_by_account_support_contact_email"/></a>
+                    </p>
+                    <p class="text-center small">
+                        <strong>
+                            Powered by Corporate Creations, a Computershare Company, in Partnership with <t t-out="object.order_id.ro_ordered_by_id.parent_id.display_name"/>
+                        </strong>
+                    </p>
+                    <hr/>
+                    <p>
+                        For internal use: <br/>
+                        Customer Email: <t t-out="object.ordered_for_account_primary_contact_email"/><br/>
+                        Reference Number: <t t-out="object.order_id_right_index"/>
+                    </p>
+                    <hr/>
+                </div>
+            </field>
+            <field name="lang">en_US</field>
+            <field name="auto_delete" eval="True"/>
+        </record>
+        <record id="mail_template_fulfillment_exception_reminder_unit" model="mail.template">
+            <field name="name">Fulfillment Unit: Exception Reminder Email</field>
+            <field name="model_id" ref="cgs_fulfillment.model_cgs_fulfillment_unit"/>
+            <field name="subject">{{ 'FINAL ' if object.env.context['is_final_reminder'] else '' }}REMINDER {{ object.env.context['fulfillment_exception'].message_id.subject }}</field>
+            <field name="email_from">{{ object.ordered_by_account_from_email_address }}</field>
+            <field name="reply_to">{{ object.ordered_by_account_from_email_address }}</field>
+            <field name="email_to">{{ object.ordered_for_account_primary_contact_email }}</field>
+            <field name="email_cc">{{ object.ordered_by_account_support_contact_email }}</field>
+            <field name="body_html" type="html">
+                <t t-esc="object.env.context['fulfillment_exception'].message_id.body"/>
+            </field>
+        </record>
+        <record id="mail_template_fulfillment_exception_reminder_dba" model="mail.template">
+            <field name="name">Fulfillment DBA: Exception Reminder Email</field>
+            <field name="model_id" ref="cgs_fulfillment.model_cgs_fulfillment_dba"/>
+            <field name="subject">{{ 'FINAL ' if object.env.context['is_final_reminder'] else '' }}REMINDER {{ object.env.context['fulfillment_exception'].message_id.subject }}</field>
+            <field name="email_from">{{ object.ordered_by_account_from_email_address }}</field>
+            <field name="reply_to">{{ object.ordered_by_account_from_email_address }}</field>
+            <field name="email_to">{{ object.ordered_for_account_primary_contact_email }}</field>
+            <field name="email_cc">{{ object.ordered_by_account_support_contact_email }}</field>
+            <field name="body_html" type="html">
+                <t t-esc="object.env.context['fulfillment_exception'].message_id.body"/>
+            </field>
+        </record>
+        <record id="mail_template_fulfillment_exception_reminder_boat" model="mail.template">
+            <field name="name">Fulfillment Boat: Exception Reminder Email</field>
+            <field name="model_id" ref="cgs_fulfillment.model_cgs_fulfillment_boat"/>
+            <field name="subject">{{ 'FINAL ' if object.env.context['is_final_reminder'] else '' }}REMINDER {{ object.env.context['fulfillment_exception'].message_id.subject }}</field>
+            <field name="email_from">{{ object.ordered_by_account_from_email_address }}</field>
+            <field name="reply_to">{{ object.ordered_by_account_from_email_address }}</field>
+            <field name="email_to">{{ object.ordered_for_account_primary_contact_email }}</field>
+            <field name="email_cc">{{ object.ordered_by_account_support_contact_email }}</field>
+            <field name="body_html" type="html">
+                <t t-esc="object.env.context['fulfillment_exception'].message_id.body"/>
+            </field>
+        </record>
+        <record id="mail_template_fulfillment_unit_required_action" model="mail.template">
+            <field name="name">Fulfillment Unit: Required Action</field>
+            <field name="model_id" ref="cgs_fulfillment.model_cgs_fulfillment_unit"/>
+            <field name="subject">{{ object.order_id.ro_ordered_for_id.name }} - Attention Needed</field>
+            <field name="email_from">{{ object.ordered_by_account_from_email_address }}</field>
+            <field name="reply_to">{{ object.ordered_by_account_from_email_address }}</field>
+            <field name="email_to">{{ object.ordered_for_account_primary_contact_email }}</field>
+            <field name="email_cc">{{ object.ordered_by_account_support_contact_email }},partnerships@corpcreations.com</field>
+            <field name="body_html" type="html">
+                <div class="emailBodyWrapper">
+                    <table role="presentation" border="0" cellpadding="0" cellspacing="0" class="emailTemplateContent">
+                        <thead>
+                            <tr>
+                                <th>
+                                    <t t-set="formatted_partner_name" t-value="object.order_id.ro_ordered_by_id.parent_id.display_name.lower().replace(' ', '-')"/>
+                                    <img t-attf-src="https://s3.amazonaws.com/images.corporatecreationspartnerships.com/public/partner-{{formatted_partner_name}}.png" t-att-alt="object.order_id.ro_ordered_by_id.parent_id.display_name"/>
+                                </th>
+                            </tr>
+                            <tr>
+                                <th><h1>Your Annual Report Is Due</h1></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <p>Hi <strong><t t-out="object.ordered_for_account_primary_contact_name"/></strong>,</p>
+                                    <p>We hope your business is thriving! While you were busy doing your magic with your business, we have been hard at work looking out for your LLC’s good standing.</p>
+                                    <p>
+                                        We wanted to let you know that the annual report for COMPANY_NAME_PLACEHOLDER is due with the Secretary of State.
+                                        The service fee of $40 <span id="EXCEPTION_REASON"><t t-out="exception_reason"/></span>is currently due. In order to process your annual report and prevent your business from state penalties please complete the payment using the link below.
+                                    </p>
+                                    <p class="text-center"><a class="btn btn-primary cta" href="#">Pay Now</a></p>
+                                    <p>Keep in mind, if the state fee is not paid, we won’t be able to file your report and the state could charge additional fees and penalties.</p>
+                                    <p>Thanks for letting us help you. We hope to hear from you soon.</p>
+                                    <br />
+                                    <p><t t-out="object.order_id.ro_ordered_by_id.parent_name"/></p>
+                                    <br />
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p class="text-center">
+                        Need help? <t t-if="object.ordered_by_account_support_contact_phone">
+                        Contact: Phone: <a t-attf-href="tel:{{object.ordered_by_account_support_contact_phone}}"><t t-out="object.ordered_by_account_support_contact_phone"/></a> or </t>
+                        Email: <a t-attf-href="mailto:{{object.ordered_by_account_support_contact_email}}"><t t-out="object.ordered_by_account_support_contact_email"/></a>
+                    </p>
+                    <p class="text-center small">
+                        <strong>
+                            Powered by Corporate Creations, a Computershare Company, in Partnership with <t t-out="object.order_id.ro_ordered_by_id.parent_id.display_name"/>
+                        </strong>
+                    </p>
+                    <hr/>
+                    <p>
+                        For internal use: <br/>
+                        Customer Email: <t t-out="object.ordered_for_account_primary_contact_email"/><br/>
+                        Reference Number: <t t-out="object.order_id_right_index"/>
+                    </p>
+                    <hr/>
+                </div>
+            </field>
+            <field name="lang">en_US</field>
+            <field name="auto_delete" eval="True"/>
+        </record>
+        <record id="mail_template_fulfillment_unit_state_fines" model="mail.template">
+            <field name="name">Fulfillment Unit: Avoid State Fines</field>
+            <field name="model_id" ref="cgs_fulfillment.model_cgs_fulfillment_unit"/>
+            <field name="subject">{{ object.order_id.ro_ordered_for_id.name }} - Avoid potential state fines</field>
+            <field name="email_from">{{ object.ordered_by_account_from_email_address }}</field>
+            <field name="reply_to">{{ object.ordered_by_account_from_email_address }}</field>
+            <field name="email_to">{{ object.ordered_for_account_primary_contact_email }}</field>
+            <field name="email_cc">{{ object.ordered_by_account_support_contact_email }},partnerships@corpcreations.com</field>
+            <field name="body_html" type="html">
+                <div class="emailBodyWrapper">
+                    <table role="presentation" border="0" cellpadding="0" cellspacing="0" class="emailTemplateContent">
+                        <thead>
+                            <tr>
+                                <th>
+                                    <t t-set="formatted_partner_name" t-value="object.order_id.ro_ordered_by_id.parent_id.display_name.lower().replace(' ', '-')"/>
+                                    <img t-attf-src="https://s3.amazonaws.com/images.corporatecreationspartnerships.com/public/partner-{{formatted_partner_name}}.png" t-att-alt="object.order_id.ro_ordered_by_id.parent_id.display_name"/>
+                                </th>
+                            </tr>
+                            <tr>
+                                <th><h1>Avoid potential state fines</h1></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <p>Dear <strong><t t-out="object.ordered_for_account_primary_contact_name"/></strong>,</p>
+                                    <p>Your current registered agent service is being upgraded to an industry leader <strong>Corporate Creations Network Inc</strong>. at $0 additional cost. On us. 🎉</p>
+                                    <p>However, the latest audit of COMPANY_NAME_PLACEHOLDER shows that your business <strong>is no longer in Good Standing</strong> in the state of FORMATION_STATE_PLACEHOLDER, due to missing Annual Compliance report filing.</p>
+                                    <p>We’ve sent you an email with the state fee payment requirement, however, we didn't receive your response.</p>
+                                    <p>Please note, when the state fee is not paid, <strong>your state compliance is at risk</strong>, and the Secretary of State could impose <strong>penalties and fees</strong>.</p>
+                                    <p>To fix this, we’ve prepared a FORMATION_STATE_PLACEHOLDER <strong>Annual Compliance report</strong>. All you need is to pay the state fee and we will take care of the rest in no time. 🚀</p>
+                                    <p class="text-center"><a class="btn btn-primary cta" href="#">Pay Now</a></p>
+                                    <p>Feel free to reach us at <a t-attf-href="mailto:contact@tailorbrands.com">contact@tailorbrands.com</a> for any questions.</p>
+                                    <br />
+                                    <p><t t-out="object.order_id.ro_ordered_by_id.parent_name"/> Team</p>
+                                    <br />
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p class="text-center">
+                        Need help? <t t-if="object.ordered_by_account_support_contact_phone">
+                        Contact: Phone: <a t-attf-href="tel:{{object.ordered_by_account_support_contact_phone}}"><t t-out="object.ordered_by_account_support_contact_phone"/></a> or </t>
+                        Email: <a t-attf-href="mailto:{{object.ordered_by_account_support_contact_email}}"><t t-out="object.ordered_by_account_support_contact_email"/></a>
+                    </p>
+                    <p class="text-center small">
+                        <strong>
+                            Powered by Corporate Creations, a Computershare Company, in Partnership with <t t-out="object.order_id.ro_ordered_by_id.parent_id.display_name"/>
+                        </strong>
+                    </p>
+                    <hr/>
+                    <p>
+                        For internal use: <br/>
+                        Customer Email: <t t-out="object.ordered_for_account_primary_contact_email"/><br/>
+                        Reference Number: <t t-out="object.order_id_right_index"/>
+                    </p>
+                    <hr/>
+                </div>
+            </field>
+            <field name="lang">en_US</field>
+            <field name="auto_delete" eval="True"/>
+        </record>
+        <record id="mail_template_fulfillment_expected_by_date_change" model="mail.template">
+            <field name="name">Expected By Date Update</field>
+            <field name="model_id" ref="cgs_fulfillment.model_cgs_fulfillment_unit"/>
+            <field name="subject">[{{ object.order_id_right_index }}] A change to the Expected By Date for {{ object.entity_id.name }}</field>
+            <field name="email_from">{{ object.ordered_by_account_from_email_address }}</field>
+            <field name="reply_to">{{ object.ordered_by_account_from_email_address }}</field>
+            <field name="email_to">{{ object.ordered_for_account_primary_contact_email }}</field>
+            <field name="body_html" type="html">
+                <div class="emailBodyWrapper">
+                    <table role="presentation" border="0" cellpadding="0" cellspacing="0" class="emailTemplateContent">
+                        <thead>
+                            <tr>
+                                <th>
+                                    <t t-set="formatted_partner_name" t-value="object.order_id.ro_ordered_by_id.parent_id.display_name.lower().replace(' ', '-')"/>
+                                    <img t-attf-src="https://s3.amazonaws.com/images.corporatecreationspartnerships.com/public/partner-{{formatted_partner_name}}.png" t-att-alt="object.order_id.ro_ordered_by_id.parent_id.display_name"/>
+                                </th>
+                            </tr>
+                            <tr>
+                                <th><h1>New date your order will be expected</h1></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <p>Hi <strong><t t-out="object.ordered_for_account_primary_contact_name"/></strong>,</p>
+                                    <p>Your order for <strong><t t-out="object.entity_id.name"/></strong> in <strong><t t-out="object.entity_unit_jurisdiction_id.display_name"/></strong> has a new date it will be expected.</p>
+                                    <p>Expected by: <t t-out="object.date_expected"/></p>
+                                    <p>If you have any questions, please let us know.</p>
+                                    <p>Thank you for letting us serve you.</p>
+                                    <br />
+                                    <p><t t-out="object.order_id.ro_ordered_by_id.parent_name"/></p>
+                                    <br />
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p>
+                        <center>
+                            Need help?
+                            <t t-if="object.ordered_by_account_support_contact_phone">
+                                Contact: Phone:
+                                <a t-attf-href="tel:{{object.ordered_by_account_support_contact_phone}}">
+                                    <t t-out="object.ordered_by_account_support_contact_phone"/>
+                                </a>
+                                or
+                            </t>
+                            Email:
+                            <a t-attf-href="mailto:{{object.ordered_by_account_support_contact_email}}">
+                                <t t-out="object.ordered_by_account_support_contact_email"/>
+                            </a>
+                            <br/>
+                            <b>
+                                Powered by Corporate Creations, a Computershare Company, in Partnership with
+                                <t t-out="object.order_id.ro_ordered_by_id.parent_name"/>
+                            </b>
+                        </center>
+                    </p>
+                    <p>
+                        <hr/>
+                        For internal use: <br/>
+                        Customer Email: <t t-out="object.ordered_for_account_primary_contact_email"/><br/>
+                        Reference Number: <t t-out="object.order_id_right_index"/>
+                        <hr/>
+                    </p>
+                </div>
+            </field>
+            <field name="lang">en_US</field>
+            <field name="auto_delete" eval="True"/>
+        </record>
+        <record id="mail_template_fulfillment_expected_by_date_change" model="mail.template">
+            <field name="name">Compliance is at risk</field>
+            <field name="model_id" ref="cgs_fulfillment.model_cgs_fulfillment_unit"/>
+            <field name="subject">[{{ object.order_id_right_index }}] Action Required for {{ object.entity_id.name }}</field>
+            <field name="email_from">{{ object.ordered_by_account_from_email_address }}</field>
+            <field name="reply_to">{{ object.ordered_by_account_from_email_address }}</field>
+            <field name="email_to">{{ object.ordered_for_account_primary_contact_email }}</field>
+            <field name="body_html" type="html">
+                <div class="emailBodyWrapper">
+                    <table role="presentation" border="0" cellpadding="0" cellspacing="0" class="emailTemplateContent">
+                        <thead>
+                            <tr>
+                                <th>
+                                    <t t-set="formatted_partner_name" t-value="object.order_id.ro_ordered_by_id.parent_id.display_name.lower().replace(' ', '-')"/>
+                                    <img t-attf-src="https://s3.amazonaws.com/images.corporatecreationspartnerships.com/public/partner-{{formatted_partner_name}}.png" t-att-alt="object.order_id.ro_ordered_by_id.parent_id.display_name"/>
+                                </th>
+                            </tr>
+                            <tr>
+                                <th><h1>Action Required: Avoid Potential State Fines</h1></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <p>Hi <strong><t t-out="object.ordered_for_account_primary_contact_name"/></strong>,</p>
+                                    <p>Your current registered agent service is being upgraded to an industry leader <strong>Corporate Creations Network Inc</strong>. at $0 additional cost. On us. 🎉</p>
+                                    <p>However, when we attempted to file the change for <strong><t t-out="object.entity_id.display_name"/></strong>, the state shows that your business is no longer in good standing in the state of <strong><t t-out="object.domestic_jurisdiction.display_name"/></strong>.</p>
+                                    <p>Please note, when the state fee is not paid, <strong>your state compliance is at risk</strong>, and the Secretary of State could impose <strong>penalties and fees</strong>.</p>
+                                    <p>To fix this, we can help get your entity back into good standing with a complimentary audit. <strong>If you're interested, please simply respond to this email.</strong> Once you pay the state fee, we will take care of the rest in no time.</p>
+                                    <p>If you have any questions, please let us know.</p>
+                                    <p>Thank you for letting us serve you.</p>
+                                    <br />
+                                    <p><t t-out="object.order_id.ro_ordered_by_id.parent_name"/></p>
+                                    <br />
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p>
+                        <center>
+                            Need help?
+                            <t t-if="object.ordered_by_account_support_contact_phone">
+                                Contact: Phone:
+                                <a t-attf-href="tel:{{object.ordered_by_account_support_contact_phone}}">
+                                    <t t-out="object.ordered_by_account_support_contact_phone"/>
+                                </a>
+                                or
+                            </t>
+                            Email:
+                            <a t-attf-href="mailto:{{object.ordered_by_account_support_contact_email}}">
+                                <t t-out="object.ordered_by_account_support_contact_email"/>
+                            </a>
+                            <br/>
+                            <b>
+                                Powered by Corporate Creations, a Computershare Company, in Partnership with
+                                <t t-out="object.order_id.ro_ordered_by_id.parent_name"/>
+                            </b>
+                        </center>
+                    </p>
+                    <p>
+                        <hr/>
+                        For internal use: <br/>
+                        Customer Email: <t t-out="object.ordered_for_account_primary_contact_email"/><br/>
+                        Reference Number: <t t-out="object.order_id_right_index"/>
+                        <hr/>
+                    </p>
+                </div>
+            </field>
+            <field name="lang">en_US</field>
+            <field name="auto_delete" eval="True"/>
+        </record>
+        <record id="email_template_fulfillment_email_vendor" model="mail.template">
+        <field name="name">Vendor: Send by email</field>
+        <field name="model_id" ref="cgs_fulfillment.model_cgs_fulfillment_workflow"/>
+        <field name="subject">Correspondent Request From {{ object.order_id.company_id.name }} Order#{{ object.order_id.name }}</field>
+        <field name="email_from">{{ object.order_id.company_id.email }}</field>
+        <field name="email_to">{{ object.vendor.email }}</field>
+        <field name="body_html" type="html">
+            <head>
+                <style type="text/css">
+                    body {
+                    font-family: Arial, Helvetica, sans-serif;
+                    }
+                    body,td,th {
+                    font-size: 12px;
+                    height: auto;
+                    top: 3pt;
+                    padding-top: 0px;
+                    }
+                    .Detail {
+                    font-family: Arial, Helvetica, sans-serif;
+                    font-size: 12px;
+                    font-style: normal;
+                    list-style-type: disc;
+                    top: 3px;
+                    padding-left: 12px;
+                    }
+                    .Service {
+                    font-style: normal;
+                    font-weight: normal;
+                    }
+                    .notes {
+                    border: none;
+                    border-top: 1px dotted black;
+                    width: 40%;
+                    text-align:left;
+                    margin-left:0
+                    }
+                    .SearchTerm {
+                    font-family: Arial, Helvetica, sans-serif;
+                    font-size: 12px;
+                    font-style: normal;
+                    list-style-type: disc;
+                    top: 3px;
+                    padding-left: 12px;
+                    }
+                </style>
+            </head>
+            <body>
+                <p>Please perform the services indicated below. Fax or email results along with your invoice. Please
+                    include complete name of jurisdictions search along with through dates.
+                    <br/>
+                </p>
+                <p>This notification details our request for your services. Please contact us immediately should the
+                    order results require more than 48 hours.
+                </p>
+                <p>Thank you,</p>
+                <t t-out="ctx.get('active_user')"/>
+                <br/>
+                <t t-out="object.order_id.company_id.name"/>
+                <br/>
+                <a t-attf-href="mailto:{{object.order_id.company_id.email}}"><t t-out="object.order_id.company_id.email"/></a>
+                <br/>
+                <img t-attf-src="/logo.png?company={{ object.order_id.company_id.id }}" width="100"/>
+                <hr/>
+                <table class="info" width="35%">
+                    <tr>
+                        <td width="106">Order Number:</td>
+                        <td width="217">
+                            <t t-out="object.order_id.name"/>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Order Date:</td>
+                        <td>
+                            <t t-out="object.order_id.date_order.strftime('%Y-%m-%d')"/>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Due Date:</td>
+                        <td>
+                            <span id="DUE_DATE"></span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <strong>Client Reference:</strong>
+                        </td>
+                        <td>
+                            <t t-out="object.order_id.matter_number"/>
+                        </td>
+                    </tr>
+                </table>
+                <h2>
+                    <br/>
+                    <strong>Order Details</strong>
+                </h2>
+                <t t-set="search_term_mapping" t-value="ctx.get('search_term_mapping')"/>
+                <t t-foreach="search_term_mapping" t-as="search_term">
+                    <t t-foreach="search_term_mapping[search_term]" t-as="data">
+                        <table width="110%" id="Detail">
+                            <tr>
+                                <td>
+                                    <hr noshade="noshade"/>
+                                    <p>
+                                        <strong>
+                                            <t t-out="search_term"/>
+                                        </strong>
+                                        <br/>
+                                        <t t-if="data[0]">
+                                            <strong>
+                                                <t t-if="data[1]">
+                                                    <t t-out="data[0]"/>
+                                                    -
+                                                    <t t-out="data[1]"/>
+                                                </t>
+                                                <t t-else="">
+                                                    <t t-out="data[0]"/>
+                                                </t>
+                                            </strong>
+                                        </t>
+                                        <t t-else="">
+                                            <t t-if="data[1]">
+                                                <strong>
+                                                    <t t-out="data[1]"/>
+                                                </strong>
+                                            </t>
+                                        </t>
+
+                                    </p>
+                                    <table width="70%">
+                                        <tr>
+                                            <th width="60%">
+                                                <div align="left">Regarding</div>
+                                            </th>
+                                            <th width="10%">Period</th>
+                                            <th width="10%">From Date</th>
+                                            <th width="10%">Through Date</th>
+                                        </tr>
+                                        <t t-foreach="data[2]" t-as="search_regarding_info">
+                                            <tr>
+                                                <td>
+                                                    <ul class="SearchTerm">
+                                                        <t t-if="search_regarding_info[4]">
+                                                            <li>
+                                                                <t t-if="search_regarding_info[0]">
+                                                                    <p>
+                                                                        <t t-out="search_regarding_info[4]"/>
+                                                                        -
+                                                                        <t t-out="search_regarding_info[0]"/>
+                                                                    </p>
+                                                                </t>
+                                                                <t t-else="">
+                                                                    <t t-out="search_regarding_info[4]"/>
+                                                                </t>
+                                                            </li>
+                                                        </t>
+                                                        <t t-else="">
+                                                            <t t-if="search_regarding_info[0]">
+                                                                <li>
+                                                                    <t t-out="search_regarding_info[0]"/>
+                                                                </li>
+                                                            </t>
+                                                        </t>
+                                                    </ul>
+                                                    <td>
+                                                        <div>
+                                                            <t t-if="search_regarding_info[1]">
+                                                                <t t-out="search_regarding_info[1]"/>
+                                                                YEAR
+                                                            </t>
+                                                        </div>
+                                                    </td>
+                                                    <td>
+                                                        <div>
+                                                            <t t-if="search_regarding_info[2]">
+                                                                <t t-out="search_regarding_info[2]"/>
+                                                            </t>
+                                                        </div>
+                                                    </td>
+                                                    <td>
+                                                        <div>
+                                                            <t t-if="search_regarding_info[3]">
+                                                                <t t-out="search_regarding_info[3]"/>
+                                                            </t>
+                                                        </div>
+                                                    </td>
+                                                </td>
+                                            </tr>
+                                        </t>
+                                    </table>
+                                </td>
+                            </tr>
+                        </table>
+                    </t>
+                </t>
+                <table width="100%">
+                    <tr>
+                        <th class="Detail" width="10%">
+                            Quantity
+                        </th>
+                        <th width="90%">
+                            <div align="left">Description</div>
+                        </th>
+                    </tr>
+                    <t t-set="quantity_service_mapping" t-value="ctx.get('quantity_service_mapping')"/>
+                    <t t-foreach="quantity_service_mapping" t-as="quantity_service">
+                        <tr>
+                            <td>
+                                <div align="center">
+                                    <t t-out="quantity_service_mapping[quantity_service]"/>
+                                </div>
+                            </td>
+                            <td>
+                                <t t-out="quantity_service"/>
+                            </td>
+                        </tr>
+                    </t>
+                </table>
+                <p>
+                    <br/>
+                    <span class="Service">NOTES:</span>
+                    <br/>
+                    <br/>
+                    <hr class="notes"/>
+                    <p>Please use the following website to read the Computershare legal notice:
+                        <a href="http://www.computershare.com/disclaimer/americas/en">
+                            http://www.computershare.com/disclaimer/americas/en
+                        </a>
+                    </p>
+                    <p>
+                        Veuillez visiter le site Web suivant afin de prendre connaissance de l'avis juridique de
+                        Computershare:
+                        <a href="http://www.computershare.com/disclaimer/americas/fr">
+                            http://www.computershare.com/disclaimer/americas/fr
+                        </a>
+                    </p>
+                    <hr class="notes"/>
+                </p>
+            </body>
+        </field>
+    </record>
+        <function name="write" model="ir.model.data">
+            <function name="search" model="ir.model.data">
+                <value eval=" [('name', '=', 'mail_template_fulfillment_vendor_kit_unit'), ('module', '=', 'cgs_fulfillment')] "/>
+            </function>
+            <value eval="{'noupdate': False}"/>
+        </function>
+        <record id="mail_template_fulfillment_vendor_kit_unit" model="mail.template">
+            <field name="name">Fulfillment Unit: Vendor Kit</field>
+            <field name="model_id" ref="cgs_fulfillment.model_cgs_fulfillment_unit"/>
+            <field name="subject">Computershare {{object.entity_type}} kit for {{object.entity_id.name}} #{{object.order_id.name}}</field>
+            <field name="email_to">{{ object.vendor.email }}</field>
+            <field name="email_from">{{ ctx.get('email_from') }}</field>
+            <field name="partner_to" />
+            <field name="email_cc" />
+            <field name="reply_to" />
+            <field name="body_html" type="html">
+                <div class="emailBodyWrapper">
+                    <table role="presentation" border="0" cellpadding="0" cellspacing="0" class="emailTemplateContent">
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <p><strong>Order #: <t t-out="object.order_id.name"/></strong></p>
+                                    <br />
+                                    <p><strong>Entity name: <t t-out="object.entity_id.name"/></strong></p>
+                                    <p><strong>Entity type: <t t-out="object.entity_type"/></strong></p>
+                                    <p><strong>Jurisdiction: <t t-out="object.entity_id.domestic_jurisdiction_id.name"/></strong></p>
+                                    <p><strong>Year Formed: <t t-out="ctx.get('registration_year')"/></strong></p>
+                                    <br />
+                                    <p>Seal: <strong><t t-out="(object.order_id.is_seal_present and 'Yes') or 'No'"/></strong></p>
+                                    <br />
+                                    <p>Ship to:</p>
+                                    <p>Company name:</p>
+                                    <p>Attention: <strong><t t-out="object.order_id.partner_shipping_ids[0].first_name"/> <t t-out="object.order_id.partner_shipping_ids[0].last_name"/></strong></p>
+                                    <p>Address: <strong><t t-out="object.order_id.partner_shipping_ids[0].street"/>, <t t-out="object.order_id.partner_shipping_ids[0].street2"/></strong></p>
+                                    <p>City State Zip: <strong><t t-out="object.order_id.partner_shipping_ids[0].city"/>, <t t-out="object.order_id.partner_shipping_ids[0].state_id.name"/> <t t-out="object.order_id.partner_shipping_ids[0].zip"/></strong></p>
+                                    <p>Country: <strong><t t-out="object.order_id.partner_shipping_ids[0].country_id.name"/></strong></p>
+                                    <p>Phone #: <strong><t t-out="object.order_id.partner_shipping_ids[0].phone"/></strong></p>
+                                    <br />
+                                    <p>Sender: <strong>ComputerShare</strong></p>
+                                    <p><t t-out="ctx.get('company_name')"/></p>
+                                    <p><t t-out="ctx.get('street')"/></p>
+                                    <p><t t-out="ctx.get('street2')"/></p>
+                                    <p><t t-out="ctx.get('city')"/> <t t-out="ctx.get('state')"/> <t t-out="ctx.get('zip')"/></p>
+                                    <p>Phone: <t t-out="ctx.get('phone')"/></p>
+                                    <p>Account: <t t-out="ctx.get('account_number')"/></p>
+                                    <br />
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </field>
+            <field name="lang">en_US</field>
+            <field name="auto_delete" eval="True"/>
+        </record>
+        <function name="write" model="ir.model.data">
+            <function name="search" model="ir.model.data">
+                <value eval="[('name', '=', 'mail_template_fulfillment_vendor_kit_unit'), ('module','=','cgs_fulfillment')] "/>
+            </function>
+            <value eval=" {'noupdate': True} "/>
+        </function>
+
+        <record id="email_template_cosmos_report" model="mail.template">
+            <field name="name">Sales Order Line: Send Cosmos Report</field>
+            <field name="model_id" ref="sale.model_sale_order_line"/>
+            <field name="subject">{{'Manual Cosmos Report' if ctx['is_manual'] else f'Cosmos Report {datetime.date.today().strftime("%Y%m%d")}'}}</field>
+            <field name="email_from">{{ (object.order_id.user_id.email_formatted or user.email_formatted) }}</field>
+            <field name="email_to">{{ ctx['email_to'] }}</field>
+            <field name="body_html" type="html">
+                <div class="emailBodyWrapper">
+                    <p style="margin: 0px; padding: 0px; font-size: 13px;">
+                        <t t-if="not ctx.get('is_manual')">
+                            This is the  email for the cosmos files generated automatically for date range <t t-out="ctx.get('start_date')" /> to <t t-out="ctx.get('end_date')" />
+                        </t>
+                        <t t-else="">
+                            This is the email for the cosmos files generated manually
+                        </t>
+                    </p>
+                </div>
+            </field>
+            <field name="auto_delete" eval="True"/>
+        </record>
+
+    </data>
+</odoo>

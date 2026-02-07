@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="company_ids_for_receipts_reports" model="ir.config_parameter">
+        <field name="key">cgs.company_ids_for_receipts_reports</field>
+        <field name="value">1,3,35</field>
+    </record>
+</odoo>

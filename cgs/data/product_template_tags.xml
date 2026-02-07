@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="audit" model="cgs.product.template.tag">
+            <field name="name">Audit Related</field>
+        </record>
+        <record id="audit_quantity" model="cgs.product.template.tag">
+           <field name="name">Has Quantity</field>
+        </record>
+        <record id="ar_product" model="cgs.product.template.tag">
+           <field name="name">AR</field>
+        </record>
+        <record id="additional_services" model="cgs.product.template.tag">
+           <field name="name">Additional Services</field>
+        </record>
+        <record id="special_representation" model="cgs.product.template.tag">
+            <field name="name">Special Representation</field>
+        </record>
+        <record id="enrollment" model="cgs.product.template.tag">
+           <field name="name">Enrollment</field>
+        </record>
+        <record id="contract_agents" model="cgs.product.template.tag">
+           <field name="name">Contract Agents</field>
+        </record>
+        <record id="one_time" model="cgs.product.template.tag">
+           <field name="name">One Time</field>
+        </record>
+        <record id="audit_recommendations" model="cgs.product.template.tag">
+           <field name="name">Audit Recommendations</field>
+        </record>
+        <record id="no_unit" model="cgs.product.template.tag">
+           <field name="name">No Create Unit</field>
+        </record>
+    </data>
+</odoo>

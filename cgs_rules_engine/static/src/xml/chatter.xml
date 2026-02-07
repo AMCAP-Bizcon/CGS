@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+  <t t-inherit="mail.Message" t-inherit-mode="extension">
+    <xpath expr="//div[contains(@class, 'o_Message_headerDate')]" position="after">
+        <div class="o_Message_email_to_cc o_Message_sidebarItem mt-1 small text-muted" t-att-class="{ 'o-message-selected': isSelected }">
+            <span t-if="messageView.message.email_to">TO: <t t-esc="messageView.message.email_to"/></span>
+            <span class="ml-2" t-if="messageView.message.email_cc">CC: <t t-esc="messageView.message.email_cc"/></span>
+        </div>
+    </xpath>
+  </t>
+</templates>

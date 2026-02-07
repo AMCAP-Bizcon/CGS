@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<odoo>
+    <data>
+
+        <template id="custom_document_tax_totals" name="Custom Document Tax Totals" inherit_id="account.document_tax_totals">
+            <xpath expr="//t[@t-foreach]" position="replace">
+            </xpath>
+        </template>
+
+    </data>
+</odoo>

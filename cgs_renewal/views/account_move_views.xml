@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_account_move_search" model="ir.ui.view">
+            <field name="name">account.move.search</field>
+            <field name="model">account.move</field>
+            <field name="inherit_id" ref="cgs.view_account_invoice_filter_cgs"/>
+            <field name="arch" type="xml">
+                <filter name="last_sent_date" position="before">
+                    <filter name="renewals"
+                            string="Show only Subscription Invoices"
+                            domain="['|', ('line_ids.sale_line_id.order_id.auto_created', '=', True), ('line_ids.sale_line_id.order_id.auto_convert', '=', True)]"/>
+                    <separator/>
+                    <filter name="no_last_sent_date"
+                            string="Last Sent Date is empty"
+                            domain="[('last_sent_date', '=', False)]"/>
+                </filter>
+            </field>
+        </record>
+    </data>
+</odoo>

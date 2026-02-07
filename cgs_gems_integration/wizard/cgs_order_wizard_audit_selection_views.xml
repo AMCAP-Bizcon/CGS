@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="cgs_order_wizard_audit_selection_inherit_form" model="ir.ui.view">
+            <field name="name">cgs.order.wizard.audit.selection.inherit.form</field>
+            <field name="model">cgs.order.wizard.audit.selection</field>
+            <field name="inherit_id" ref="cgs_audit.view_cgs_order_wizard_audit_selection"/>
+            <field name="arch" type="xml">
+                <xpath expr="//div[contains(@class, 'row') and contains(@class, 'mt-3')]" position="inside">
+                    <div class="col-4">
+                        <field name="entity_gems_entity_id" invisible="1" />
+                        <label for="gems_entity_id" class="d-block">GEMS Entity ID</label>
+                        <field name="gems_entity_id" class="w-100" attrs="{'readonly': [('entity_gems_entity_id', '!=', False)]}"/>
+                    </div>
+                </xpath>
+
+                <xpath expr="//field[@name='line_item_ids']//tree//field[@name='entity_id']" position="after">
+                    <field name="gems_entity_id"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

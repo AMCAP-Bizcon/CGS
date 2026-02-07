@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+cgs_le_stripe_moto_payments.access_cgs_auto_charge,access_cgs_auto_charge,cgs_le_stripe_moto_payments.model_cgs_auto_charge,base.group_user,1,1,1,1

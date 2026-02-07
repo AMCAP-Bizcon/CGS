@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_cgs_order_bulk_update_search_term" model="ir.ui.view">
+        <field name="name">cgs.order.bulk.update.wizard.search_term.form</field>
+        <field name="model">cgs.order.bulk.update.wizard.search_term</field>
+        <field name="arch" type="xml">
+            <form string="Bulk update: Search Term/Reference">
+                <sheet>
+                    <group>
+                        <field name="search_term" />
+                        <field name="search_reference" />
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_previous" string="Previous" type="object"/>
+                    <button name="action_done" string="Update" type="object" class="btn-primary" />
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

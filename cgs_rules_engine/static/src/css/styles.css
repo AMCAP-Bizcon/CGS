@@ -1,0 +1,29 @@
+.rule-sheet-container {
+    background-color: #F3F3F7;
+    border-radius: 8px;
+    padding: 16px;
+}
+
+.rule-section {
+    margin-bottom: 20px;
+    background-color: #ffffff;
+    padding: 16px;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.rule-section group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.rule-field-readonly-background {
+    background-color: #f5f5f5;
+    border: 1px solid #ddd;
+    color: #333;
+    cursor: not-allowed;
+    height: 36px;
+    padding: 6px 10px;
+}

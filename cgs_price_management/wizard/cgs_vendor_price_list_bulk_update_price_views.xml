@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_cgs_vendor_price_list_bulk_update_price" model="ir.ui.view">
+        <field name="name">Bulk update vendor pricelists</field>
+        <field name="model">cgs.vendor.price.list.bulk.update.price</field>
+        <field name="arch" type="xml">
+            <form string="Update Pricelist Price">
+                <p>
+                    The price of the selected items will be updated with the amount entered below.
+                </p>
+                <group>
+                    <field name="price"/>
+                </group>
+                <footer>
+                    <button name="update_price" string="Update" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_view_cgs_vendor_price_list_bulk_update_price" model="ir.actions.act_window">
+        <field name="name">Update Pricelist Price</field>
+        <field name="res_model">cgs.vendor.price.list.bulk.update.price</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="product.model_product_supplierinfo"/>
+        <field name="binding_view_types">list</field>
+    </record>
+
+</odoo>

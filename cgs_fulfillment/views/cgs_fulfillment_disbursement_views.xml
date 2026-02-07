@@ -1,0 +1,66 @@
+<?xml version="1.0"?>
+<odoo>
+<!--    <record id="cgs_fulfilment_disbursement_view_form" model="ir.ui.view">-->
+<!--        <field name="name">cgs.fulfillment.disbursement.form</field>-->
+<!--        <field name="model">cgs.fulfillment.disbursement</field>-->
+<!--        <field name="arch" type="xml">-->
+<!--            <form string="Disbursement" duplicate="false">-->
+<!--                <sheet>-->
+<!--                    <group>-->
+<!--                        <field name="fulfillment_workflow_id" invisible="1"/>-->
+<!--                        <field name="payment_method_id"/>-->
+<!--&lt;!&ndash;                               options="{'no_quick_create' : True}"&ndash;&gt;-->
+
+<!--                    </group>-->
+<!--                </sheet>-->
+<!--                <div class="oe_chatter">-->
+<!--                    <field name="message_follower_ids"/>-->
+<!--                    <field name="activity_ids"/>-->
+<!--                    <field name="message_ids"/>-->
+<!--                </div>-->
+<!--            </form>-->
+<!--        </field>-->
+<!--    </record>-->
+
+    <record id="cgs_fulfilment_payee_view_form" model="ir.ui.view">
+        <field name="name">cgs.fulfillment.payee.form</field>
+        <field name="model">cgs.fulfillment.payee</field>
+        <field name="arch" type="xml">
+            <form string="Payee" duplicate="false">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="cgs_fulfilment_payment_method_view_form" model="ir.ui.view">
+        <field name="name">cgs.fulfillment.payment.method.form</field>
+        <field name="model">cgs.fulfillment.payment.method</field>
+        <field name="arch" type="xml">
+            <form string="Payee" duplicate="false">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="active"/>
+                        <field name="company_id" invisible="1"/>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+
+</odoo>

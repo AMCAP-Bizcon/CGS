@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<odoo>
+    <data noupdate="0">
+        <record model="ir.module.category" id="module_category_cgs_pricing">
+            <field name="name">CGS Pricing</field>
+            <field name="sequence">17</field>
+        </record>
+        <record id="cgs_pricing_manager" model="res.groups">
+            <field name="name">Pricing Manager</field>
+            <field name="category_id" ref="module_category_cgs_pricing"/>
+        </record>
+        <record id="cgs_pricing_admin" model="res.groups">
+            <field name="name">Pricing Administrator</field>
+            <field name="category_id" ref="module_category_cgs_pricing"/>
+            <field name="implied_ids" eval="[(4, ref('cgs.cgs_pricing_manager')), (4, ref('sales_team.group_sale_manager'))]"/>
+        </record>
+    </data>
+</odoo>

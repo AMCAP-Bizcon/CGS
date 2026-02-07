@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <data noupdate="1">
+    <!-- Sequences for proforma.invoice -->
+    <record id="seq_cgs_proforma_invoice_ww" model="ir.sequence">
+      <field name="name">Proforma Invoice</field>
+      <field name="code">cgs.proforma.invoice</field>
+      <field name="prefix">WWF-%(y)s-</field>
+      <field name="padding">5</field>
+      <field name="company_id">1</field>
+    </record>
+    <record id="seq_cgs_proforma_invoice_cp" model="ir.sequence">
+      <field name="name">Proforma Invoice</field>
+      <field name="code">cgs.proforma.invoice</field>
+      <field name="prefix">CPF-%(y)s-</field>
+      <field name="padding">5</field>
+      <field name="company_id">2</field>
+    </record>
+    <record id="seq_cgs_proforma_invoice_cc" model="ir.sequence">
+      <field name="name">Proforma Invoice</field>
+      <field name="code">cgs.proforma.invoice</field>
+      <field name="prefix">CCF-%(y)s-</field>
+      <field name="padding">5</field>
+      <field name="company_id">3</field>
+    </record>
+    <record id="seq_cgs_proforma_invoice_sd" model="ir.sequence">
+      <field name="name">Proforma Invoice</field>
+      <field name="code">cgs.proforma.invoice</field>
+      <field name="prefix">SDF-%(y)s-</field>
+      <field name="padding">5</field>
+      <field name="company_id">35</field>
+    </record>
+  </data>
+</odoo>

@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!--    audit tree view    -->
+        <record id="cgs_project_audit_view_tree" model="ir.ui.view">
+            <field name="name">cgs.project.audit.tree</field>
+            <field name="model">cgs.project</field>
+            <field name="priority">10</field>
+            <field name="arch" type="xml">
+                <tree create="true" default_order="create_date desc" decoration-muted="status == 'Complete'">
+                    <field name="priority" optional="show"/>
+                    <field name="number" optional="show"/>
+                    <field name="display_name" optional="show"/>
+                    <field name="status" optional="show" />
+                    <field name="start_date" optional="hide"/>
+                    <field name="deadline" optional="hide"/>
+                    <field name="account_type" optional="hide"/>
+                    <field name="total_order_count"/>
+                    <button name="action_project_orders"
+                        type="object"
+                        icon="fa-external-link"
+                        string=""
+                        attrs="{'invisible': [('total_order_count', '=', 0)]}"
+                    />
+                    <field name="total_audit_line_item_count" string="Units"/>
+                    <button name="action_project_audit_fulfillment"
+                        type="object"
+                        icon="fa-external-link"
+                        string=""
+                        attrs="{'invisible': [('total_audit_line_item_count', '=', 0)]}"
+                    />
+
+                </tree>
+            </field>
+        </record>
+
+        <!--    audit action    -->
+        <record id="cgs_project_audit_action" model="ir.actions.act_window">
+            <field name="name">Audit Projects</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">cgs.project</field>
+            <field name="view_mode">tree,form</field>
+            <field name="view_id" ref="cgs_project_audit_view_tree"/>
+            <field name="domain">[('type_id','ilike','Audit')]</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    No audit projects found
+                </p><p>
+                    Create a new audit project to manage orders
+                </p>
+            </field>
+        </record>
+
+
+        <record id="cgs_project_audit_view_form" model="ir.ui.view">
+            <field name="name">cgs.project.audit.form</field>
+            <field name="model">cgs.project</field>
+            <field name="inherit_id" ref="cgs_project.cgs_project_view_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//sheet" position="before">
+                    <header>
+                        <button name="action_generate_quote" action="action_generate_quote" class="btn-secondary" type="object" string="Generate Quote" attrs="{'invisible':[('project_locked', '=', False )]}"/>
+                    </header>
+                </xpath>
+                <div name="button_box" position="after">
+                    <widget name="web_ribbon" title="Locked" attrs="{'invisible': [('project_locked', '=', False)]}"/>
+                </div>
+              <xpath expr="//sheet" position="after">
+                  <field name="project_locked" invisible="1"/>
+                  <field name="type_name" invisible="1"/>
+                  <field name="is_audit_enabled" invisible="1"/>
+                  <field name="fulfillment_status_total_count" invisible="1"/>
+                    <div id="audit_container" attrs="{'invisible': ['|', ('type_id', '!=', %(cgs_project.project_type_13)d), ('is_audit_enabled', '=', False)]}">
+                        <div class="audit_section">
+                            <label for="audit_workflow_status_in_progress_count" string="Pre Audit" class="audit-label" />
+                            <div id="pre_audit_section" class="oe_button_box d-flex flex-wrap gap-3">
+                                <button type="object" class="oe_stat_button p-3 ready" icon="fa-bar-chart"
+                                        context="{'audit_workflow_status': '10_ready'}" name="action_project_audit_fulfillment">
+                                    <div class="o_form_field o_stat_info text-center">
+                                        <span class="o_stat_text">Ready</span>
+                                        <span class="o_stat_value audit-status-count"><field name="audit_workflow_status_ready_count"/></span>
+                                    </div>
+                                </button>
+                                <button type="object" class="oe_stat_button p-3 in_progress" icon="fa-bar-chart"
+                                        context="{'audit_workflow_status': '20_in_progress'}" name="action_project_audit_fulfillment">
+                                    <div class="o_form_field o_stat_info text-center">
+                                        <span class="o_stat_text">In Progress</span>
+                                        <span class="o_stat_value audit-status-count"><field name="audit_workflow_status_in_progress_count"/></span>
+                                    </div>
+                                </button>
+                                <button type="object" class="oe_stat_button p-3 research" icon="fa-bar-chart"
+                                        context="{'audit_workflow_status': '30_research'}" name="action_project_audit_fulfillment">
+                                    <div class="o_form_field o_stat_info text-center">
+                                        <span class="o_stat_text">Research</span>
+                                        <span class="o_stat_text audit-status-count"><field name="audit_workflow_status_research_count"/></span>
+                                    </div>
+                                </button>
+                                <button type="object" class="oe_stat_button p-3 cancelled" icon="fa-bar-chart"
+                                        context="{'audit_workflow_status': '50_cancelled'}" name="action_project_audit_fulfillment">
+                                    <div class="o_form_field o_stat_info text-center">
+                                        <span class="o_stat_text">Cancelled</span>
+                                        <span class="o_stat_value audit-status-count"><field name="audit_workflow_status_cancelled_count"/></span>
+                                    </div>
+                                </button>
+                                <button type="object" class="oe_stat_button p-3 complete" icon="fa-bar-chart"
+                                        context="{'audit_workflow_status': '40_complete'}" name="action_project_audit_fulfillment">
+                                    <div class="o_form_field o_stat_info text-center">
+                                        <span class="o_stat_text">Complete</span>
+                                        <span class="o_stat_value audit-status-count"><field name="audit_workflow_status_complete_count"/></span>
+                                    </div>
+                                </button>
+                                <button type="object" class="oe_stat_button p-3 to_review" icon="fa-bar-chart" title="Review by Account Manager"
+                                        context="{'audit_workflow_status': '40_complete', 'filter_am_reviewed': True}" name="action_project_audit_fulfillment">
+                                    <div class="o_form_field o_stat_info text-center">
+                                        <span class="o_stat_text">Review by A.M.</span>
+                                        <span class="o_stat_value audit-status-count"><field name="audit_fulfillment_to_review_count"/></span>
+                                    </div>
+                                </button>
+                            </div>
+                        </div>
+                            <div class="audit_section" attrs="{'invisible': [('fulfillment_status_total_count', 'in', [0, False])]}">
+                                <label for="fulfillment_status_in_progress_count" string="Post Audit" class="audit-label" />
+                                <div  id="post_audit_section" class="oe_button_box d-flex flex-wrap gap-3">
+                                    <button type="object" class="oe_stat_button p-3 ready" icon="fa-bar-chart"
+                                            context="{'status': 'ready'}" name="action_project_fulfillment_workflow">
+                                        <div class="o_form_field o_stat_info text-center">
+                                            <span class="o_stat_text">Ready</span>
+                                            <span class="o_stat_value audit-status-count"><field name="fulfillment_status_ready_count"/></span>
+                                        </div>
+                                    </button>
+                                    <button type="object" class="oe_stat_button p-3 action_required" icon="fa-bar-chart"
+                                            context="{'status': 'action_required'}" name="action_project_fulfillment_workflow">
+                                        <div class="o_form_field o_stat_info text-center">
+                                            <span class="o_stat_text">Action Required</span>
+                                            <span class="o_stat_value audit-status-count"><field name="fulfillment_status_action_required_count"/></span>
+                                        </div>
+                                    </button>
+                                    <button type="object" class="oe_stat_button p-3 in_progress" icon="fa-bar-chart"
+                                            context="{'status': 'in_progress'}" name="action_project_fulfillment_workflow">
+                                        <div class="o_form_field o_stat_info text-center">
+                                            <span class="o_stat_text">In Progress</span>
+                                            <span class="o_stat_text audit-status-count"><field name="fulfillment_status_in_progress_count"/></span>
+                                        </div>
+                                    </button>
+                                    <button type="object" class="oe_stat_button p-3 cancelled" icon="fa-bar-chart"
+                                            context="{'status': 'cancelled'}" name="action_project_fulfillment_workflow">
+                                        <div class="o_form_field o_stat_info text-center">
+                                            <span class="o_stat_text">Cancelled</span>
+                                            <span class="o_stat_value audit-status-count"><field name="fulfillment_status_cancelled_count"/></span>
+                                        </div>
+                                    </button>
+                                    <button type="object" class="oe_stat_button p-3 complete" icon="fa-bar-chart"
+                                            context="{'status': 'complete'}" name="action_project_fulfillment_workflow">
+                                        <div class="o_form_field o_stat_info text-center">
+                                            <span class="o_stat_text">Complete</span>
+                                            <span class="o_stat_value audit-status-count"><field name="fulfillment_status_complete_count"/></span>
+                                        </div>
+                                    </button>
+                                </div>
+                            </div>
+                    </div>
+            </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

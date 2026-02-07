@@ -1,0 +1,27 @@
+<odoo>
+    <data>
+        <!-- AR fulfillment workflow listing -->
+        <record id="cgs_annual_report_fulfillment_workflow_tree_automated_fields" model="ir.ui.view">
+            <field name="name">cgs.fulfillment.annual.report.workflow.tree.automated.fields</field>
+            <field name="model">cgs.fulfillment.workflow</field>
+            <field name="inherit_id" ref="cgs_fulfillment.cgs_fulfillment_annual_report_workflow_view_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='implied_ar_pre_payment_required']" position="after">
+                    <field name="ar_sub_payment_status" optional="hide"/>
+                </xpath>
+            </field>
+        </record>
+
+        <!-- Fulfillment unit form view -->
+        <record id="cgs_fulfillment_unit_form_automated_fields" model="ir.ui.view">
+            <field name="name">cgs.fulfillment.unit.form.automated.fields</field>
+            <field name="model">cgs.fulfillment.unit</field>
+            <field name="inherit_id" ref="cgs_fulfillment.cgs_fulfillment_unit_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='payment_status']" position="before">
+                    <field name="ar_sub_payment_status" attrs="{'invisible': [('is_ar_filing', '=', False)]}"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

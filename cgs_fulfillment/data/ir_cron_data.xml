@@ -1,0 +1,55 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<odoo noupdate="1">
+
+    <record id="cgs_fulfillment_exception_reminder" model="ir.cron">
+        <field name="name">Scheduled process to send reminders for exceptions</field>
+        <field name="model_id" ref="model_cgs_fulfillment_exception_reminder"/>
+        <field name="state">code</field>
+        <field name="code">model._send_exception_reminders([2, 4], batch_size=None, starting_exception_date='2023-08-14')</field>
+        <field name="numbercall">-1</field>
+        <field name="doall" eval="False"/>
+        <field name="active" eval="False"/>
+        <field name="priority">5</field>
+
+        <!-- Run every 2 hours -->
+        <field name="interval_number">2</field>
+        <field name="nextcall" eval="(DateTime.now() + timedelta(hours=2)).strftime('%Y-%m-%d 17:00:00')"/>
+        <field name="interval_type">hours</field>
+
+    </record>
+
+    <record id="cgs_ssn_cleaup_cron" model="ir.cron">
+        <field name="name">SSN cleanup</field>
+        <field name="model_id" ref="model_cgs_entity"/>
+        <field name="code">model._cleanup_ssn()</field>
+        <field name="numbercall">-1</field>
+        <field name="nextcall" eval="(DateTime.now() + timedelta(hours=2)).strftime('%Y-%m-%d 02:00:00')"/>
+        <field name="interval_type">days</field>
+    </record>
+
+    <record id="recalculate_fulfillment_priority_score" model="ir.cron">
+      <field name="name">Recalculate Fulfillment Priority Scores</field>
+      <field name="model_id" ref="cgs_fulfillment.model_cgs_fulfillment_workflow"/>
+      <field name="state">code</field>
+      <field name="code">model._recompute_fulfillment_priority_scores()</field>
+      <field name="interval_type">days</field>
+      <field name="interval_number">1</field>
+      <field name="numbercall">-1</field>
+      <field name="doall" eval="False"/>
+      <field name="active" eval="True"/>
+    </record>
+
+    <record id="cgs_send_cosmos_report" model="ir.cron">
+        <field name="name">Scheduled process to send cosmos report</field>
+        <field name="model_id" ref="model_sale_order_line"/>
+        <field name="state">code</field>
+        <field name="code">model._send_cosmos_file(batch_size=5)</field>
+        <field name="numbercall">-1</field>
+        <field name="doall" eval="False"/>
+        <field name="active" eval="False"/>
+        <field name="priority">1</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+    </record>
+
+</odoo>

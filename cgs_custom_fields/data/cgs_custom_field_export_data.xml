@@ -1,0 +1,5 @@
+<odoo noupdate="1">
+  <record id="cgs_custom_field_export_mas_report" model="cgs.custom.field.export">
+    <field name="name">MAS Report</field>
+  </record>
+</odoo>

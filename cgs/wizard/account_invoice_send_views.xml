@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_account_invoice_send_form" model="ir.ui.view">
+        <field name="name">account.invoice.send.form</field>
+        <field name="model">account.invoice.send</field>
+        <field name="inherit_id" ref="account.account_invoice_send_wizard_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='move_types']/.." position="after">
+                <div class="alert alert-danger" role="alert"
+                     attrs="{'invisible': ['|', ('is_print', '=', False), ('queued', '=', False)]}">
+                    <div class="row">
+                        <div class="col-0 pl-4">
+                            <i class="fa fa-warning fa-2x pr-2 text-danger"
+                               role="img"
+                               aria-label="Error"
+                               title="Error"/>
+                        </div>
+                        <div class="col">
+                            Send &amp; Print is not supported by background jobs.
+                            <br/>
+                            To send and print multiple invoices efficiently, do it in two steps: send first, then print.
+                            <br/>
+                            This lets the system process in the background, reducing time outs or failures.
+                        </div>
+                    </div>
+                </div>
+                <div class="alert alert-warning" role="alert"
+                     attrs="{'invisible': [('sending_invoices','=', False),'|','|', ('invalid', '=', True), ('sent_invoice_count', '=', 0), ('is_email', '=', False)]}">
+                    <div class="row">
+                        <div class="col-0 pl-4">
+                            <i class="fa fa-warning fa-2x pr-2 text-warning"
+                               role="img"
+                               aria-label="Warning"
+                               title="Warning"/>
+                        </div>
+                        <div class="col">
+                            <div
+                                attrs="{'invisible': ['|','|', ('invalid', '=', True), ('sent_invoice_count', '=', 0), ('is_email', '=', False)]}">
+                                The following Invoices have been sent already, do you want to resend them?
+                                <br/>
+                                <field name="sent_invoice_names"/>
+                            </div>
+                            <div attrs="{'invisible': [('sending_invoices','=', False)]}">
+                                The system is still sending invoices based on your previous request.
+                                <br/>
+                                Please verify to avoid duplicate requests.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <field name="sending_invoices" invisible="1"/>
+                <field name="queued" invisible="1"/>
+                <field name="invalid" invisible="1"/>
+                <field name="invoice_count" invisible="1"/>
+                <field name="sent_invoice_count" invisible="1"/>
+            </xpath>
+            <div name="mail_form" position="inside">
+                <div class="alert alert-info"
+                     role="alert"
+                     attrs="{'invisible': ['|', '|', ('invalid','=', True), ('is_email','=', False), ('invoice_count', '=', 1)]}">
+                    <div class="row">
+                        <div class="col-0 pl-4">
+                            <i class="fa fa-info fa-2x pr-2 text-info" role="img" aria-label="Info" title="Info"/>
+                        </div>
+                        <div class="col">
+                            <div>
+                                Invoices to be sent: <field name="invoice_count" class="oe_inline" readonly="1"/>
+                            </div>
+                            <div attrs="{'invisible': [('queued','=', False)]}" class="font-weight-bold">
+                                The system will send the invoices in the background and notify you once they are sent.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <xpath expr="//button[hasclass('send_and_print')]" position="attributes">
+                <attribute name="attrs">{'invisible': ['|', '|', ('is_email', '=', False), ('is_print', '=', False), ('queued', '=', True)]}</attribute>
+            </xpath>
+        </field>
+    </record>
+    
+    <record id="view_send_invoice_background_job_tree" model="ir.ui.view">
+        <field name="name">send.invoice.background.job.form</field>
+        <field name="model">send.invoice.background.job</field>
+        <field name="inherit_id" ref="cgs.view_queue_job_tracker_mixin_tree"/>
+        <field name="mode">primary</field>
+        <field name="arch" type="xml">
+            <tree position="attributes">
+                <attribute name="string">Invoice Sending Tracking</attribute>
+            </tree>
+        </field>
+    </record>
+    
+    <record id="view_send_invoice_background_job_form" model="ir.ui.view">
+        <field name="name">send.invoice.background.job.form</field>
+        <field name="model">send.invoice.background.job</field>
+        <field name="inherit_id" ref="cgs.view_queue_job_tracker_mixin_form"/>
+        <field name="mode">primary</field>
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <button type="object" class="oe_stat_button" icon="fa-hashtag"
+                        name="action_open_account_moves">
+                    <div class="o_form_field o_stat_info">
+                        <span class="o_stat_value">
+                            <field name="account_move_count"/>
+                        </span>
+                        <span class="o_stat_text">Invoices</span>
+                    </div>
+                </button>
+                <button type="object" class="oe_stat_button" icon="fa-hashtag"
+                        name="action_open_sent_account_moves">
+                    <div class="o_form_field o_stat_info">
+                        <span class="o_stat_value">
+                            <field name="sent_account_move_count"/>
+                        </span>
+                        <span class="o_stat_text">Sent Invoices</span>
+                    </div>
+                </button>
+                <button type="object" class="oe_stat_button" icon="fa-hashtag"
+                        name="action_open_unsent_account_moves">
+                    <div class="o_form_field o_stat_info">
+                        <span class="o_stat_value">
+                            <field name="unsent_account_move_count"/>
+                        </span>
+                        <span class="o_stat_text">Not sent Invoices</span>
+                    </div>
+                </button>
+            </div>
+        </field>
+    </record>
+    
+    <record id="view_send_invoice_background_job_search" model="ir.ui.view">
+        <field name="name">send.invoice.background.job.search</field>
+        <field name="model">send.invoice.background.job</field>
+        <field name="inherit_id" ref="cgs.view_queue_job_tracker_mixin_search"/>
+        <field name="mode">primary</field>
+        <field name="arch" type="xml">
+        <search>
+            <field name="create_date" position="after">
+                <field name="account_move_ids" select="True"/>
+                <field name="sent_account_move_ids" select="True"/>
+            </field>
+        </search>
+        </field>
+    </record>
+    
+    <record model="ir.actions.act_window" id="act_open_send_invoice_background_job_view">
+        <field name="name">Invoice Sending Tracking</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">send.invoice.background.job</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_send_invoice_background_job_search"/>
+        <field name="domain">[]</field>
+        <field name="context">{'search_default_my_jobs_filter': 1}</field>
+    </record>
+    
+    <menuitem id="menu_send_invoice_background_job"
+              parent="account.menu_finance_reports"
+              sequence="800"
+              action="act_open_send_invoice_background_job_view"/>
+</odoo>

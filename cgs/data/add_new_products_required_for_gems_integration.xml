@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data noupdate="True">
+        <record id="product_template_authentication_by_department_of_consulate" model="product.template">
+            <field name="name">Authentication by Department of Consulate</field>
+            <field name="type">service</field>
+            <field name="categ_id" ref="product.product_category_all"/>
+        </record>
+        <record id="product_template_authentication_by_department_of_state" model="product.template">
+            <field name="name">Authentication by Department of State</field>
+            <field name="type">service</field>
+            <field name="categ_id" ref="product.product_category_all"/>
+        </record>
+        <record id="product_template_binder" model="product.template">
+            <field name="name">Binder</field>
+            <field name="type">service</field>
+            <field name="categ_id" ref="product.product_category_all"/>
+        </record>
+        <record id="product_template_certificate_of_correction" model="product.template">
+            <field name="name">Certificate of Correction</field>
+            <field name="type">service</field>
+            <field name="categ_id" ref="product.product_category_all"/>
+        </record>
+        <record id="product_template_contract_agent_services" model="product.template">
+            <field name="name">Contract Agent Services</field>
+            <field name="type">service</field>
+            <field name="categ_id" ref="product.product_category_all"/>
+        </record>
+    </data>
+</odoo>

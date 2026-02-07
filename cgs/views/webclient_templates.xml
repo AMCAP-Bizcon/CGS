@@ -1,0 +1,45 @@
+<?xml version="1.0"?>
+<odoo>
+    <data>
+        <template id="custom_login_layout" name="Custom Login Layout" inherit_id="web.login_layout">
+            <xpath expr="//img" position="replace">
+                <img src="/cgs/static/src/img/corpcreations_logo.png" style="max-height:120px; max-width: 100%; width:auto" alt="Logo"/>
+            </xpath>
+            <xpath expr="//a[@href='https://www.odoo.com?utm_source=db&amp;utm_medium=auth']" position="replace">
+<!--                <t t-set="disable_footer" t-value="True"></t>-->
+            </xpath>
+            <xpath expr="//div[@class='container py-5']" position="before">
+                <style>
+                    img.galaxybg {
+                    /* Set rules to fill background */
+                    min-height: 100%;
+                    min-width: 1024px;
+
+                    /* Set up proportionate scaling */
+                    width: 100%;
+                    height: auto;
+
+                    /* Set up positioning */
+                    position: fixed;
+                    top: 0;
+                    left: 0;
+                    }
+
+                    @media screen and (max-width: 1024px) { /* Specific to this particular image */
+                    img.galaxybg {
+                    left: 50%;
+                    margin-left: -512px;   /* 50% */
+                    }
+                    }
+                </style>
+                <img class="galaxybg" src="/cgs/static/src/img/galaxy-bg.png"></img>
+            </xpath>
+        </template>
+
+        <template id="login" inherit_id="web.login" name="Custom Login">
+            <xpath expr="//t[@t-if='debug']/button[@name='redirect']/.." position="attributes">
+                <attribute name="t-if">False</attribute>
+            </xpath>
+        </template>
+    </data>
+</odoo>

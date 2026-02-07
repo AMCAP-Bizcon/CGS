@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<odoo>
+    <record id="cgs_account_view_form_inherited" model="ir.ui.view">
+        <field name="name">cgs.account.form.short</field>
+        <field name="model">res.partner</field>
+        <field name="priority" eval="1"/>
+        <field name="mode">primary</field>
+        <field name="inherit_id" ref="cgs_account.cgs_account_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_create_quote']" position="after">
+                <button name="action_view_cgs_vendor_invoice_wizard" class="oe_read_only" type="object"
+                        string="Record Vendor Invoice"
+                        attrs="{'invisible': [('cgs_type', '!=', 'vendor')]}" context="{'default_vendor': active_id}"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

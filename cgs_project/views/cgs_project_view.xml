@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="cgs_project_view_form" model="ir.ui.view">
+            <field name="name">cgs.project.form</field>
+            <field name="model">cgs.project</field>
+            <field name="arch" type="xml">
+                <form string="Projects" duplicate="false">
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button type="object" class="oe_stat_button" icon="fa-hashtag"
+                                    name="action_project_orders">
+                                <div class="o_form_field o_stat_info">
+                                    <span class="o_stat_value">
+                                        <field name="total_order_count"/>
+                                    </span>
+                                    <span class="o_stat_text">Orders</span>
+                                </div>
+                            </button>
+                            <button type="object" class="oe_stat_button" icon="fa-hashtag"
+                                    name="action_linked_projects">
+                                <div class="o_form_field o_stat_info">
+                                    <span class="o_stat_value">
+                                        <field name="linked_projects_count"/>
+                                    </span>
+                                    <span class="o_stat_text">Projects</span>
+                                </div>
+                            </button>
+                        </div>
+                        <h1>
+                            <field name="number"/>
+                        </h1>
+                        <group colspan="4" col="4">
+                            <group colspan="2">
+                                <field name="type_id" options="{'no_open': 1}"/>
+                                <field name="account_id" options="{'no_open': 0, 'no_create_edit': 1}"/>
+                                <field name="name"/>
+                                <field name="display_name" force_save="1"/>
+                                <field name="business_goal"/>
+                            </group>
+                            <group colspan="2">
+                                <field name="start_date"/>
+                                <field name="deadline"/>
+                                <field name="priority"/>
+                                <field name="status" string="Status"/>
+                            </group>
+                        </group>
+                        <!-- Evidence Delivery Preferences (GALAXY-3821) -->
+                        <field name="is_evidence_delivery_email_enable" invisible="1"/>
+                        <group colspan="4" col="4" attrs="{'invisible': [('is_evidence_delivery_email_enable', '=', False)]}">
+                            <group colspan="2">
+                                <div class="o_row" style="align-items: center;">
+                                    <label for="evidence_delivery_preference" style="font-weight: 600;"
+                                           string="Evidence Delivery Preferences"/>
+
+                                    <span class="fa fa-info-circle o_form_label_help text-warning ms-2"
+                                          title="Choosing the At Line Item completion setting may result in multiple evidence emails to the Client recipient as and when the order line item fulfillment status moves to Complete."
+                                          attrs="{'invisible': [('evidence_delivery_preference', '!=', 'at_line_item_completion')]}"/>
+                                </div>
+                                <field name="evidence_delivery_preference"
+                                       widget="radio"
+                                       nolabel="1"
+                                       attrs="{'readonly': [('status', '=', 'Complete')]}"/>
+                                <field name="evidence_attachment_format"
+                                       widget="radio"
+                                       attrs="{'readonly': [('status', '=', 'Complete')]}"/> 
+                            </group>
+                            <group colspan="2">
+                                <div class="o_form_label"
+                                    style="font-weight: bold; font-size: 13px; margin-bottom: 5px;">
+                                    Evidence Email Delivery Recipients
+                                </div>
+                                <!-- Fields Inline with minimal spacing -->
+                                <group colspan="4" col="1" class="o_no_margin">
+                                    <field name="evidence_email_to_ids"
+                                           string="To"
+                                           widget="many2many_tags"
+                                           placeholder="Select To recipients..."
+                                           options="{'no_quick_create': True}"
+                                           attrs="{'readonly': [('status', '=', 'Complete')]}"
+                                           context="{'form_view_ref': 'cgs_account.cgs_account_view_contact_form', 'default_parent_id': account_id, 'default_cgs_type': 'contact', 'default_type': 'contact'}"
+                                           domain="[('cgs_type', '=', 'contact'), ('parent_id', '=', account_id), ('parent_id', '!=', False)]"/>
+                                </group>
+                                <group colspan="4" col="1" class="o_no_margin">
+                                    <field name="evidence_email_cc_ids"
+                                           string="Cc"
+                                           widget="many2many_tags"
+                                           placeholder="Select Cc recipients..."
+                                           options="{'no_quick_create': True}"
+                                           attrs="{'readonly': [('status', '=', 'Complete')]}"
+                                           context="{'form_view_ref': 'cgs_account.cgs_account_view_contact_form', 'default_parent_id': account_id, 'default_cgs_type': 'contact', 'default_type': 'contact'}"
+                                           domain="[('cgs_type', '=', 'contact'), ('parent_id', '=', account_id), ('parent_id', '!=', False)]"/>
+                                </group>
+                            </group>
+                        </group>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="cgs_project_type_view_form" model="ir.ui.view">
+            <field name="name">cgs.project.type.form</field>
+            <field name="model">cgs.project.type</field>
+            <field name="arch" type="xml">
+                <form string="Project Type" duplicate="false">
+                    <sheet>
+                        <group>
+                            <field name="name"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="cgs_project_view_form_min" model="ir.ui.view">
+            <field name="name">cgs.project.form.min</field>
+            <field name="model">cgs.project</field>
+            <field name="priority" eval="20"/>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <field name="type_id"/>
+                            <field name="account_id" readonly="True"/>
+                            <field name="name"/>
+                            <field name="display_name" force_save="1"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="cgs_project_view_tree" model="ir.ui.view">
+            <field name="name">cgs.project.tree</field>
+            <field name="model">cgs.project</field>
+            <field name="priority">1</field>
+            <field name="arch" type="xml">
+                <tree create="true">
+                    <field name="number" optional="show"/>
+                    <field name="display_name" optional="show"/>
+                    <field name="status" optional="show" />
+                    <field name="start_date" optional="show"/>
+                    <field name="deadline" optional="show"/>
+                    <field name="priority" optional="show"/>
+                    <field name="account_id" optional="show"/>
+                    <field name="account_type" optional="show"/>
+                    <field name="total_order_count" optional="show"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="cgs_project_view_search" model="ir.ui.view">
+            <field name="name">cgs.project.search</field>
+            <field name="model">cgs.project</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="number"/>
+                    <field name="display_name"/>
+                    <field name="status"/>
+                    <field name="start_date"/>
+                    <field name="deadline"/>
+                    <field name="priority"/>
+                    <field name="account_id"/>
+                    <field name="account_type"/>
+                    <group expand="0" string="Group By">
+                        <filter name="status" domain="[]" context="{'group_by': 'status'}"/>
+                        <filter name="start_date" domain="[]" context="{'group_by': 'start_date'}"/>
+                        <filter name="deadline" domain="[]" context="{'group_by': 'deadline'}"/>
+                        <filter name="priority" domain="[]" context="{'group_by': 'priority'}"/>
+                        <filter name="account_id" domain="[]" context="{'group_by': 'account_id'}"/>
+                        <filter name="account_type" domain="[]" context="{'group_by': 'account_type'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- Action Definition -->
+        <record id="cgs_project_model_action" model="ir.actions.act_window">
+            <field name="name">Projects</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">cgs.project</field>
+            <field name="view_mode">tree,form</field>
+            <field name="search_view_id" ref="cgs_project_view_search"/>
+            <field name="context">{}</field>
+            <field name="domain">[]</field>
+            <field name="help" type="html">
+              <p class="o_view_nocontent_smiling_face">
+                No projects found
+              </p><p>
+                Create a new project to manage orders
+              </p>
+            </field>
+        </record>
+
+        <record model="ir.actions.server" id="cgs_audit_report_action">
+            <field name="name">Audit Results Report</field>
+            <field name="type">ir.actions.server</field>
+            <field name="model_id" ref="model_cgs_project"/>
+            <field name="binding_model_id" ref="model_cgs_project"/>
+            <field name="binding_view_types">form</field>
+            <field name="state">code</field>
+            <field name="code">
+                action = records.audit_report_action()
+            </field>
+        </record>
+
+        <menuitem id="menu_projects"
+                  name="Projects"
+                  action="cgs_project_model_action"
+                  parent="cgs_fulfillment.fulfillment_menu_root"
+                  sequence="199" />
+
+        <menuitem id="menu_projects_sales"
+              name="Projects"
+              action="cgs_project_model_action"
+              parent="sale.sale_menu_root"
+              sequence="199" />
+
+
+    </data>
+</odoo>

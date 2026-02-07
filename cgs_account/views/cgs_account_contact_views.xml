@@ -1,0 +1,158 @@
+<odoo>
+    <record id="cgs_account_view_contact_form" model="ir.ui.view">
+        <field name="name">cgs.account.contact.form.short</field>
+        <field name="model">res.partner</field>
+        <field name="mode">primary</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_create_quote" class="oe_read_only" type="object"
+                            string="Create Quote"/>
+                </header>
+                <sheet>
+                    <group colspan="2">
+                        <group col="1">
+                            <field name="cgs_type" invisible="1"/>
+                            <field name="category_name" invisible="1"/>
+                            <field name="is_advanced_readonly" invisible="1"/>
+                            <field name="category_id" widget="many2many_tags"
+                                   options="{'create': [['is_advanced_readonly', '=', False]], 'color_field': 'color', 'no_edit_color': True   }"/>
+                            <field name="parent_id" string="Account" attrs="{'required' : True}"
+                                   options='{"no_open": True, "no_create": True}'
+                                   domain="['&amp;', ('id', 'in', context['filtered_account_ids']), ('cgs_type', '=', 'account')] if context.get('filtered_account_ids') else [('cgs_type', '=', 'account')]"/>
+                            <field name="is_company" string="Company/Department"/>
+                            <field name="suffix"/>
+                            <field name="name"
+                                   attrs="{'required' : [('is_company','=', True)], 'invisible': [('is_company','=', False)]}"/>
+                            <field name="first_name"
+                                   attrs="{'required' : [('is_company','=', False)], 'invisible': [('is_company','=', True)]}"/>
+                            <field name="last_name"
+                                   attrs="{'required' : [('is_company','=', False)], 'invisible': [('is_company','=', True)]}"/>
+                            <!--                            <field name="category_id" string="Contact Type" widget="many2many_tags"/>-->
+                            <field name="function" string="Title"/>
+                            <field name="email" widget="email" attrs="{'required' : [('category_name', 'not in', ('EIN', 'Tax'))]}"/>
+                            <field name="phone" widget="phone"/>
+                            <field name="mobile" widget="phone"/>
+                            <field name="company_id" invisible="1"/>
+                        </group>
+                        <group col="2">
+
+                            <field name="street" string="Address 1"/>
+                            <field name="street2" string="Address 2"/>
+                            <field name="city"/>
+                            <field name="state_id"
+                                   options="{'no_open': True, 'no_quick_create': True}"
+                                   context="{'country_id': country_id, 'default_country_id': country_id, 'zip': zip}"/>
+                            <field name="zip"/>
+                            <field name="country_id"
+                                   options='{"no_open": True, "no_create": True}'/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Internal Notes">
+                            <field name="notes"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+
+        </field>
+    </record>
+
+    <record id="cgs_account_view_appointee_form" model="ir.ui.view">
+        <field name="name">cgs.account.appointee.form.short</field>
+        <field name="model">res.partner</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group colspan="2">
+                        <group col="1">
+                            <field name="cgs_type" invisible="1"/>
+                            <field name="is_advanced_readonly" invisible="1"/>
+                            <field name="is_company" string="Company/Department"/>
+                            <field name="name"
+                                   attrs="{'required' : [('is_company','=', True)], 'invisible': [('is_company','=', False)]}"/>
+                            <field name="first_name"
+                                   attrs="{'required' : [('is_company','=', False)], 'invisible': [('is_company','=', True)]}"/>
+                            <field name="last_name"
+                                   attrs="{'required' : [('is_company','=', False)], 'invisible': [('is_company','=', True)]}"/>
+                            <field name="suffix"/>
+                            <field name="function" string="Title"/>
+                            <field name="email" widget="email" attrs="{'required' : False}"/>
+                            <field name="phone" widget="phone"/>
+                            <field name="mobile" widget="phone"/>
+                            <field name="company_id" invisible="1"/>
+                        </group>
+                        <group col="2">
+
+                            <field name="street" string="Address 1"/>
+                            <field name="street2" string="Address 2"/>
+                            <field name="city"/>
+                            <field name="state_id"
+                                   options="{'no_open': True, 'no_quick_create': True}"
+                                   context="{'country_id': country_id, 'default_country_id': country_id, 'zip': zip}"/>
+                            <field name="zip"/>
+                            <field name="country_id"
+                                   options='{"no_open": True, "no_create": True}'/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+
+        </field>
+    </record>
+
+    <record id="cgs_account_contact_view_tree" model="ir.ui.view">
+        <field name="name">res.partner.tree</field>
+        <field name="model">res.partner</field>
+        <field name="arch" type="xml">
+            <!--                        <xpath expr="//tree" position="attributes">-->
+            <!--                            <attribute name="archive">false</attribute>-->
+            <!--                        </xpath>-->
+            <tree>
+                <field name="parent_id" string="Account"/>
+                <field name="name"/>
+                <field name="email"/>
+                <field name="phone"/>
+                <field name="mobile"/>
+                <field name="legacy_id" optional="hide"/>
+                <field name="category_id" widget="many2many_tags" optional="show"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="cgs_account_contact_search" model="ir.ui.view">
+        <field name="name">cgs.account.contact.search</field>
+        <field name="model">res.partner</field>
+        <field name="arch" type="xml">
+            <search string="Contacts">
+                <field name="name"/>
+                <field name="parent_id"/>
+                <field name="first_name"/>
+                <field name="last_name"/>
+                <field name="email"/>
+                <field name="legacy_id"/>
+                <field name="category_id"/>
+                <separator/>
+                <group expand="0" string="Group By">
+                    <filter name="group_by_category" context="{'group_by': 'category_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="cgs_account_contacts_action" model="ir.actions.act_window">
+        <field name="name">Contacts</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="cgs_account_contact_search"/>
+        <field name="domain">[('cgs_type', '=', 'contact')]</field>
+        <field name="context">{'default_is_company': False, 'default_cgs_type': 'contact'}</field>
+        <field name="view_ids"
+               eval="[(5, 0, 0),
+                          (0, 0, {'view_mode': 'tree', 'view_id': ref('cgs_account_contact_view_tree')}),
+                          (0, 0, {'view_mode': 'form', 'view_id': ref('cgs_account_view_contact_form')})]"/>
+    </record>
+
+
+</odoo>

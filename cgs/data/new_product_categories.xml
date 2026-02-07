@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+       <record id="product_category_system" model="product.category">
+           <field name="name">System</field>
+       </record>
+        <record id="product_category_corporate_filings" model="product.category">
+           <field name="name">Corporate Filings</field>
+       </record>
+        <record id="product_category_annual_report_filings" model="product.category">
+           <field name="name">Annual Report Filings</field>
+       </record>
+    </data>
+</odoo>

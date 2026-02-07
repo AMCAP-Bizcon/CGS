@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="cgs_audit_fulfillment_inherit_gems_form" model="ir.ui.view">
+            <field name="name">cgs.audit.fulfillment.inherit.gems.form</field>
+            <field name="model">cgs.fulfillment.audit</field>
+            <field name="inherit_id" ref="cgs_audit.cgs_fulfillment_audit_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='jurisdiction_id']" position="after">
+                    <field name="gems_event_published_date" readonly="1"/>
+                </xpath>
+                <xpath expr="//field[@name='gems_event_published_date']" position="after">
+                    <field name="audit_gems_entity_id" />
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

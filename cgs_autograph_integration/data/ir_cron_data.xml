@@ -1,0 +1,84 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<odoo noupdate="1">
+
+    <record id="action_cgs_auto_fulfillment_messages_partners" model="ir.cron">
+        <field name="name">Scheduled process fulfillment messages Partners</field>
+        <field name="model_id" ref="model_cgs_filing_service"/>
+        <field name="state">code</field>
+        <field name="code">model._filing_results_partners()</field>
+        <field name="interval_number">5</field>
+        <field name="interval_type">minutes</field>
+        <field name="numbercall">-1</field>
+        <field name="doall" eval="False"/>
+        <field name="active" eval="False"/>
+        <field name="priority">1</field>
+    </record>
+
+    <record id="action_cgs_auto_filing_messages" model="ir.cron">
+        <field name="name">Scheduled process auto filing messages</field>
+        <field name="model_id" ref="model_cgs_filing_service"/>
+        <field name="state">code</field>
+        <field name="code">model._filing_results()</field>
+        <field name="numbercall">-1</field>
+        <field name="doall" eval="False"/>
+        <field name="active" eval="False"/>
+        <field name="priority">1</field>
+    </record>
+
+    <record id="action_cgs_auto_pdf_generate_document_messages" model="ir.cron">
+        <field name="name">Scheduled process autograf PDF generate document messages</field>
+        <field name="model_id" ref="model_cgs_filing_service"/>
+        <field name="state">code</field>
+        <field name="code">model._filing_results_pdf_generate_documents()</field>
+        <field name="interval_number">5</field>
+        <field name="interval_type">minutes</field>
+        <field name="numbercall">-1</field>
+        <field name="doall" eval="False"/>
+        <field name="active" eval="False"/>
+        <field name="priority">1</field>
+    </record>
+
+    <record id="action_cgs_sync_ar_rules_from_arc" model="ir.cron">
+        <field name="name">Sync AR Rules from ARC API</field>
+        <field name="model_id" ref="model_ar_rule_hash"/>
+        <field name="state">code</field>
+        <field name="code">
+#domain (Optional[list]): A filter applied when updating associated units. Defaults to None.
+#update_units (bool): Whether to trigger the update of associated units for new, changed,
+#                     or deleted rules. Defaults to True.
+#time_limit (float): Maximum time in seconds allowed for execution. Defaults to the value of
+#                    `THIRTEEN_MINUTES`.
+model._sync_ar_rules_from_arc()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="numbercall">-1</field>
+        <field name="doall" eval="False"/>
+        <field name="active" eval="False"/>
+        <field name="priority">10</field>
+    </record>
+
+    <record id="unit_next_filing_date_calculator" model="ir.cron">
+        <field name="name">Scheduled process to calculate next filing date</field>
+        <field name="model_id" ref="cgs_entity.model_cgs_entity_unit"/>
+        <field name="state">code</field>
+        <field name="code">
+#domain (list or None): A domain filter that determines which units should
+#                       be considered for updating. If None, the default
+#                       domain is applied.
+#limit (int or None): An optional limit to the number of units processed.
+#                     If None, no limit is applied.
+#offset (int or None): Specifies the starting position for the record
+#                      selection. Defaults to None, meaning no offset is
+#                      applied.
+#time_limit (float): A time limit in seconds for how long this method is
+#                    allowed to run. Defaults to the value of
+#                    THIRTEEN_MINUTES.
+model._calculate_next_filing_date()</field>
+        <field name="numbercall">-1</field>
+        <field name="doall" eval="False"/>
+        <field name="active" eval="False"/>
+        <field name="priority">1</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+    </record>
+</odoo>

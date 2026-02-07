@@ -1,0 +1,62 @@
+<odoo>
+    <record id="cgs_account_details_sop_tab" model="ir.ui.view">
+        <field name="name">cgs.account.form.short</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="cgs_account.cgs_account_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="/form/sheet/notebook/page[@name='communications']" position="after">
+                <page name="service_of_process" string="SOP / Gov Docs">
+                    <group string="Service of Process" class="customizations_tab">
+                        <label for="sop_cover_sheet_required_id" string="Cover Sheet"/>
+                        <div class="o_row">
+                            <field name="sop_cover_sheet_required_id" options="{'no_open': True, 'no_create': True}"
+                                   attrs="{'required': [('cgs_type','=', 'account')]}"/>
+                            <div attrs="{'invisible': [('sop_cover_sheet_required_id', '!=', %(cgs.sop_gov_inherit)d)]}">(<field name="implied_sop_cover_sheet_required_id" options='{"no_open": True}'/>)</div>
+                        </div>
+                        <label for="sop_from_name_id" string='SOP "From" Name'/>
+                        <div class="o_row">
+                            <field name="sop_from_name_id" options="{'no_open': True, 'no_create': True}"
+                                   attrs="{'required': [('cgs_type','=', 'account')]}"/>
+                            <div attrs="{'invisible': [('sop_from_name_id', '!=', %(cgs.sop_gov_inherit)d)]}">(<field name="implied_sop_from_name_id" options='{"no_open": True}'/>)</div>
+                        </div>
+                        <label for="sop_from_email_id" string='SOP "From" Email Address'/>
+                        <div class="o_row">
+                            <field name="sop_from_email_id" options="{'no_open': True, 'no_create': True}"
+                                   attrs="{'required': [('cgs_type','=', 'account')]}"/>
+                            <div attrs="{'invisible': [('sop_from_email_id', '!=', %(cgs.sop_gov_inherit)d)]}">(<field name="implied_sop_from_email_id" options='{"no_open": True}'/>)</div>
+                        </div>
+                        <field name="sop_cc_recipient_ids" widget="many2many_tags_email" string="SOP CC Recipients"
+                               options="{'no_create_edit': True, 'no_quick_create': False}"
+                               context="{'custom_email_recipients':True, 'force_email':True, 'show_email':True, 'default_cgs_type': 'email', 'default_parent_id': id}"/>
+                        <field name="sop_bcc_recipient_ids" widget="many2many_tags_email" string="SOP BCC Recipients"
+                               options="{'no_create_edit': True, 'no_quick_create': False}"
+                               context="{'custom_email_recipients':True, 'force_email':True, 'show_email':True, 'default_cgs_type': 'email', 'default_parent_id': id}"/>
+                        <field name="annual_sop_counter" string="Annual SOP Count" attrs="{'readonly': True}" />
+                        <field name="free_sops" string="Free SOPs" />
+                        <field name="annual_sop_counter_reset_month" widget="selection" string="Counter Reset Month"/>
+                    </group>
+                    <group string="Gov Docs" class="customizations_tab">
+                        <label for="gov_from_name_id" string='Gov Doc "From" Name'/>
+                        <div class="o_row">
+                            <field name="gov_from_name_id" options="{'no_open': True, 'no_create': True}"
+                                   attrs="{'required': [('cgs_type','=', 'account')]}"/>
+                            <div attrs="{'invisible': [('gov_from_name_id', '!=', %(cgs.sop_gov_inherit)d)]}">(<field name="implied_gov_from_name_id" options='{"no_open": True}'/>)</div>
+                        </div>
+                        <label for="gov_from_email_id" string='Gov Doc "From" Email Address'/>
+                        <div class="o_row">
+                            <field name="gov_from_email_id" options="{'no_open': True, 'no_create': True}"
+                                   attrs="{'required': [('cgs_type','=', 'account')]}"/>
+                            <div attrs="{'invisible': [('gov_from_email_id', '!=', %(cgs.sop_gov_inherit)d)]}">(<field name="implied_gov_from_email_id" options='{"no_open": True}'/>)</div>
+                        </div>
+                        <field name="gov_cc_recipient_ids" widget="many2many_tags_email" string="Gov Docs CC Recipients"
+                               options="{'no_create_edit': True, 'no_quick_create': False}"
+                               context="{'custom_email_recipients':True, 'force_email':True, 'show_email':True, 'default_cgs_type': 'email', 'default_parent_id': id}"/>
+                        <field name="gov_bcc_recipient_ids" widget="many2many_tags_email" string="Gov Docs BCC Recipients"
+                               options="{'no_create_edit': True, 'no_quick_create': False}"
+                               context="{'custom_email_recipients':True, 'force_email':True, 'show_email':True, 'default_cgs_type': 'email', 'default_parent_id': id}"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

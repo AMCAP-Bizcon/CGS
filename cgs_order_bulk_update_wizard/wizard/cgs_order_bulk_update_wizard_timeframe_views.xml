@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_cgs_order_bulk_update_timeframe" model="ir.ui.view">
+        <field name="name">cgs.order.bulk.update.wizard.timeframe.form</field>
+        <field name="model">cgs.order.bulk.update.wizard.timeframe</field>
+        <field name="arch" type="xml">
+            <form string="Bulk update: Timeframe">
+                <sheet>
+                    <group>
+                        <field name="timeframe" />
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_previous" string="Previous" type="object"/>
+                    <button name="action_done" string="Update" type="object" class="btn-primary" />
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

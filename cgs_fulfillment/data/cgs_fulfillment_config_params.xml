@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="cgs_config_scheduled_renewal_company_ids" model="ir.config_parameter">
+            <!-- This parameter contain a comma separated list of company ids, for example '1' or '1, 30, 9'.-->
+            <!-- Cron jobs processing exception reminder emails will filter by this company list. -->
+            <field name="key">cgs.exception_reminder_company_ids</field>
+            <!-- TODO: confirm how to handle inconsistent company ids for CC in all envs -->
+            <field name="value">2,13</field>
+        </record>
+
+         <record id="cgs_config_vendor_kit_sender_email" model="ir.config_parameter">
+            <field name="key">cgs.vendor_kit_sender_email</field>
+            <field name="value">abc@example.com</field>
+        </record>
+
+        <record id="cgs_config_vendor_kit_account_number" model="ir.config_parameter">
+            <field name="key">cgs.vendor_kit_account_number</field>
+            <field name="value">3614-7602-6</field>
+        </record>
+
+        <record id="cgs_config_vendor_kit_sender_company_name" model="ir.config_parameter">
+            <field name="key">cgs.vendor_kit_sender_company_name</field>
+            <field name="value">Computershare Governance Services Inc.</field>
+        </record>
+
+        <record id="cgs_config_cosmos_report_receiver_email" model="ir.config_parameter">
+            <field name="key">cgs.cosmos_report_receiver_email</field>
+            <field name="value">abc@abc.com</field>
+        </record>
+
+        <record id="cgs_config_cosmos_report_allowed_company_ids" model="ir.config_parameter">
+            <field name="key">cgs.cosmos_report_allowed_company_ids</field>
+            <field name="value">68</field>
+        </record>
+    </data>
+</odoo>

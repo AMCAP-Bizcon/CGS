@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="cgs_vendor_pricelist_wizard_view" model="ir.ui.view">
+        <field name="name">cgs.vendor.pricelist.wizard.view</field>
+        <field name="model">cgs.vendor.pricelist.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Custom Vendor Information">
+                <sheet>
+                    <group colspan="4" col="4">
+                        <group colspan="2">
+                            <field name="vendor_id" options="{'no_create': True}" />
+                        </group>
+                        <group colspan="2">
+                            <field name="price"/>
+                        </group>
+                        <group name="pricelist_rules"
+                               colspan="4"
+                               attrs="{'invisible': [('pricelist_rule_ids', '=', [])]}">
+                            <field name="pricelist_rule_ids">
+                                <tree editable="bottom" delete="1" create="0">
+                                    <field name="product_id" readonly="1"  />
+                                    <field name="price" string="Vendor Service Fee" />
+                                </tree>
+                            </field>
+                        </group>
+                    </group>
+                </sheet>
+                <footer>
+                        <button name="build_pricelists"
+                                type="object"
+                                string="Build Pricelists"
+                                class="btn-secondary"/>
+
+                        <button name="create_pricelists"
+                                attrs="{'invisible': [('pricelist_rule_ids', '=', [])]}"
+                                type="object"
+                                string="Create Pricelists"
+                                context="{'redirect': True}"
+                                class="btn-primary"/>
+                        <button name="create_pricelists"
+                                attrs="{'invisible': [('pricelist_rule_ids', '=', [])]}"
+                                type="object"
+                                string="Create and New"
+                                context="{'redirect': False}"
+                                class="btn-primary"/>
+
+                        <button string="Discard"
+                                class="btn-secondary"
+                                special="cancel"/>
+                    </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_view_cgs_vendor_pricelist_wizard" model="ir.actions.act_window">
+        <field name="name">Bulk Create Vendor Pricelists</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">cgs.vendor.pricelist.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

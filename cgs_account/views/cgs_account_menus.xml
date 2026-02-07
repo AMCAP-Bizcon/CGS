@@ -1,0 +1,53 @@
+<?xml version="1.0"?>
+<odoo>
+    <menuitem id="cgs_account_menu_root" name="Accounts" action="cgs_account_action"
+              web_icon="cgs_account,static/description/icon.png">
+    </menuitem>
+
+    <menuitem id="cgs_accounts_menu"
+              name="Accounts"
+              action="cgs_account_action"
+              parent="cgs_account_menu_root"
+              sequence="1"
+    />
+
+    <menuitem id="cgs_accounts_contacts_menu"
+              name="Contact"
+              action="cgs_account_contacts_action"
+              parent="cgs_account_menu_root"
+              sequence="2"
+    />
+
+    <menuitem id="cgs_accounts_configuration_menu"
+              name="Configuration"
+              parent="cgs_account_menu_root"
+              sequence="10"
+              groups="base.group_system"/>
+
+    <menuitem id="cgs_contact_tags_menu"
+              name="Contact Tags"
+              parent="cgs_accounts_configuration_menu"
+              action="base.action_partner_category_form"
+              sequence="10"
+              groups="base.group_system"/>
+
+    <menuitem id="cgs_accounts_localization_menu"
+              name="Localization"
+              parent="cgs_accounts_configuration_menu"
+              sequence="20"
+              groups="base.group_system"/>
+
+    <menuitem id="cgs_country_menu"
+              name="Countries"
+              parent="cgs_accounts_localization_menu"
+              action="base.action_country"
+              sequence="1"
+              groups="base.group_system"/>
+
+    <menuitem id="cgs_state_menu"
+              name="Fed. States"
+              parent="cgs_accounts_localization_menu"
+              action="base.action_country_state"
+              sequence="2"
+              groups="base.group_system"/>
+</odoo>

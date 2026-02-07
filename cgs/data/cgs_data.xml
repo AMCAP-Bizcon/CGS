@@ -1,0 +1,69 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+
+    <!-- This is a workaround so that company specific report styles are regenerated from DB values-->
+    <record id="cgs_asset_styles_company_report" model="ir.attachment">
+        <field name="datas" model="res.company" eval="obj()._get_asset_style_b64()"/>
+        <field name="mimetype">text/scss</field>
+        <field name="name">res.company.scss</field>
+        <field name="type">binary</field>
+        <field name="url">/web/static/src/legacy/scss/asset_styles_company_report.scss</field>
+    </record>
+
+    <record model="ir.ui.menu" id="ks_dashboard_ninja.board_menu_root">
+        <field name="sequence">1</field>
+        <field name="web_icon">code_backend_theme,static/src/img/icons/Dashboards.png</field>
+    </record>
+    <record model="ir.ui.menu" id="queue_job.menu_queue_job_root">
+        <field name="sequence">600</field>
+        <field name="web_icon">code_backend_theme,static/src/img/icons/Dashboards.png</field>
+    </record>
+    <record model="ir.ui.menu" id="sale.sale_menu_root">
+        <field name="web_icon">code_backend_theme,static/src/img/icons/Sales.png</field>
+    </record>
+    <record model="ir.ui.menu" id="account.menu_finance">
+        <field name="web_icon">code_backend_theme,static/src/img/icons/Invoicing.png</field>
+        <field name="name">Invoices</field>
+    </record>
+    <record model="ir.ui.menu" id="odoo_user_login_security.session_root_menu">
+        <field name="web_icon">code_backend_theme,static/src/img/icons/Attendances.png</field>
+        <field name="name">User Sessions</field>
+        <field name="sequence">13</field>
+    </record>
+    <record model="ir.ui.menu" id="purchase.menu_purchase_root">
+        <field name="web_icon">code_backend_theme,static/src/img/icons/Purchase.png</field>
+        <field name="name">Purchase</field>
+    </record>
+    <record model="ir.ui.menu" id="utm.menu_link_tracker_root">
+        <field name="web_icon">code_backend_theme,static/src/img/icons/Link Tracker.png</field>
+        <field name="name">Link Tracker</field>
+    </record>
+    <record model="ir.ui.menu" id="mail.menu_root_discuss">
+        <field name="active">0</field>
+    </record>
+    <record model="ir.ui.menu" id="crm.crm_menu_root">
+        <field name="active">0</field>
+    </record>
+    <record model="ir.ui.menu" id="calendar.mail_menu_calendar">
+        <field name="active">0</field>
+    </record>
+    <record model="ir.ui.menu" id="calendar.mail_menu_calendar">
+        <field name="active">0</field>
+    </record>
+    <record model="ir.ui.menu" id="contacts.menu_contacts">
+        <field name="active">0</field>
+    </record>
+    <record model="ir.ui.menu" id="stock.menu_stock_root">
+        <field name="active">0</field>
+    </record>
+    <delete model="res.country.state" search="[('name','=','Federated States of Micronesia')]"/>
+    <delete model="res.country.state" search="[('name','=','Marshall Islands')]"/>
+    <delete model="res.country.state" search="[('name','=','Northern Mariana Islands')]"/>
+    <delete model="res.country.state" search="[('name','=','Palau')]"/>
+    <delete model="res.country.state" search="[('name','=','Armed Forces Americas')]"/>
+    <delete model="res.country.state" search="[('name','=','Armed Forces Europe')]"/>
+    <delete model="res.country.state" search="[('name','=','Armed Forces Pacific')]"/>
+    <record id="base.state_us_vi" model="res.country.state">
+        <field name="name">U.S. Virgin Islands</field>
+    </record>
+</odoo>

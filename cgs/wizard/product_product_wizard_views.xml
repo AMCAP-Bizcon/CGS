@@ -1,0 +1,71 @@
+<?xml version="1.0"?>
+<odoo>
+    <record id="product_product_wizard_form" model="ir.ui.view">
+        <field name="name">product.product.wizard.form</field>
+        <field name="model">product.product.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Bulk Create Variants">
+                <group>
+                    <group>
+                        <field name="create_type"/>
+                        <field name="allow_different_ptavs" attrs="{'invisible': [('create_type', '=', 'all')]}"/>
+                        <field name="create_missing_ptavs" attrs="{'invisible': [('create_type', '=', 'all')]}"/>
+                    </group>
+                    <separator/>
+                    <group>
+                        <field name="prod_tmpl_ids"/>
+                        <field
+                                accept=".csv"
+                                name="variant_file"
+                                type="file"
+                                class="btn btn-link py-0"
+                                role="button"
+                                attrs="{'invisible': [('create_type', '=', 'all')], 'required': [('create_type', '=', 'partial')]}"
+                        />
+                        <separator attrs="{'invisible': [('create_type', '=', 'all')]}"/>
+                        <field
+                            name="jursdictions"
+                            attrs="{'invisible': [('create_type', '=', 'partial')]}"
+                        />
+                        <field
+                            name="entity_types"
+                            attrs="{'invisible': [('create_type', '=', 'partial')]}"
+                        />
+                        <field
+                            name="filing_speeds"
+                            attrs="{'invisible': [('create_type', '=', 'partial')]}"
+                        />
+                        <field name="tat"/>
+                        <field name="cost" />
+                        <field name="create_prices"/>
+                    </group>
+                    <group>
+                        <field
+                            name="service_fee"
+                            attrs="{'invisible': [('create_prices', '=', False)], 'required': [('create_prices', '=', True)]}"
+                        />
+                        <field
+                            name="pricelist_id"
+                            attrs="{'invisible': [('create_prices', '=', False)], 'required': [('create_prices', '=', True)]}"
+                        />
+                    </group>
+                    <group>
+                        <field
+                            name="client_specific_pricelist_discount"
+                            attrs="{'invisible': [('create_prices', '=', False)]}"
+                        />
+                        <field
+                            name="client_pricelist_ids"
+                            attrs="{'invisible': [('create_prices', '=', False)]}"
+                            widget="many2many_tags"
+                        />
+                    </group>
+                </group>
+                <footer>
+                    <button class="btn-primary" name="create_variants" type="object" string="Create Variants" />
+                    <button string="Cancel" class="oe_link" special="cancel" />
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

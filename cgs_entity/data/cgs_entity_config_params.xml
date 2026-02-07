@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="cgs_config_scheduled_next_filing_date_calculator_company_ids" model="ir.config_parameter">
+            <field name="key">cgs.scheduled_next_filing_date_calculator_company_ids</field>
+            <field name="value">1,2,3,35</field>
+        </record>
+    </data>
+</odoo>

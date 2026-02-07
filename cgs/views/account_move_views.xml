@@ -1,0 +1,313 @@
+<?xml version="1.0"?>
+<odoo>
+
+    <record id="account.action_view_account_move_reversal" model="ir.actions.act_window">
+        <field name="groups_id" eval="[(6, False, [ref('base.group_system'), ref('account.group_account_manager')])]"/>
+    </record>
+
+    <record id="account.action_validate_account_move" model="ir.actions.act_window">
+        <field name="groups_id" eval="[(6, False, [ref('base.group_system')])]"/>
+    </record>
+
+    <record id="view_account_move_form_inherit" model="ir.ui.view">
+        <field name="name">Account Move Custom</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="attributes">
+                <attribute name="duplicate">0</attribute>
+            </xpath>
+
+            <xpath expr="//button[@name='button_draft']" position="replace">
+                <field name="show_cancel_button" invisible="1"/>
+                <field name="show_reconfirm_button" invisible="1"/>
+                <button name="button_cancel_skip_draft" string="Cancel" type="object"
+                        groups="account.group_account_invoice"
+                        attrs="{'invisible' : [('show_cancel_button', '=', False)]}"
+                        confirm="Are you sure you want to cancel this invoice?"/>
+                <button name="button_reconfirm_skip_draft" string="Reconfirm" type="object"
+                        groups="account.group_account_invoice"
+                        attrs="{'invisible' : [('show_reconfirm_button', '=', False)]}"/>
+            </xpath>
+            <xpath expr="//page[@id='aml_tab']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <field name="invoice_user_id" position="attributes">
+                <attribute name="string">Account Manager</attribute>
+            </field>
+            <label for="partner_id" position="attributes">
+                <attribute name="attrs">{'invisible': ['|', ('show_partner_id', '=', False), ('state', '!=', 'draft')]}</attribute>
+            </label>
+            <label for="partner_id" position="after">
+                <label for="partner_id" string="Accounting Customer" style="font-weight:bold;"
+                       attrs="{'invisible': ['|', ('show_partner_id', '=', False), ('state', '=', 'draft')]}"/>
+            </label>
+            <field name="partner_id" position="attributes">
+                <attribute name="attrs">{'invisible': [('move_type', 'not in', ('in_invoice', 'in_refund', 'in_receipt', 'out_receipt')), '|', ('move_type', 'not in', ('out_invoice', 'out_refund')), ('show_partner_id', '=', False)]}</attribute>
+            </field>
+            <xpath expr="//label[@for='partner_id']/.." position="before">
+                <field name="display_partner_id" widget="res_partner_many2one"
+                       context="{'res_partner_search_mode': 'customer', 'show_address': 1, 'show_vat': True}"
+                       domain="[('type', '!=', 'private'), ('company_id', 'in', (False, company_id)), ('parent_id.child_ids', '=', partner_id)]"
+                       options='{"always_reload": True, "no_create": True}'
+                       attrs="{'invisible': ['|', ('move_type', 'not in', ('out_invoice', 'out_refund')), ('state', '=', 'draft')]}"/>
+                <field name="show_partner_id" invisible="1"/>
+            </xpath>
+
+            <field name="quantity" position="before">
+                <field name="service_fee" string="Service Fee"/>
+                <field name="base_cost" string="Base Cost"/>
+                <field name="expedite_cost" string="Expedite Cost"/>
+            </field>
+            <field name="price_unit" position="replace">
+                <field name="price_unit" string="Price" optional="hide"/>
+            </field>
+            <field name="invoice_date" position="after">
+                <xpath expr="//field[@name='invoice_date_due']" position="move"/>
+                <field name="last_sent_date"/>
+            </field>
+            <field name="payment_reference" position="after">
+                <field name="vendor_po" attrs="{'readonly': ['|', ('payment_state', '!=', 'not_paid'), ('state', '=', 'cancel')]}"/>
+            </field>
+            <xpath expr="//label[@for='invoice_payment_term_id']" position="attributes">
+                <attribute name="attrs">{'invisible': True}</attribute>
+            </xpath>
+            <!-- This span only makes sense to show if the invoice_payment_term_id had some value and was displayed in the interface-->
+            <xpath expr="//div[@class='d-flex']/span[contains(text(), 'or')]" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='invoice_payment_term_id']" position="attributes">
+                <attribute name="attrs">{'invisible': True}</attribute>
+            </xpath>
+            <xpath expr="//label[@for='invoice_date']" position="attributes">
+                <attribute name="string">Date Invoiced</attribute>
+            </xpath>
+            <xpath expr="//field[@name='invoice_date_due']" position="attributes">
+                <attribute name="string">Invoice Due Date</attribute>
+                <attribute name="attrs">{'invisible': False}</attribute>
+            </xpath>
+
+            <field name="product_id" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </field>
+            <xpath expr="//tree/field[@name='name']" position="replace">
+                <field name="name" string=" " attrs="{'invisible': [('display_type', '!=', 'line_section')]}"/>
+            </xpath>
+            <xpath expr="//field[@name='invoice_line_ids']/tree/field[@name='account_id']" position="before">
+                <field name="product_template_id"/>
+                <field name="jurisdiction"/>
+                <field name="filing_speed"/>
+                <field name="jurisdiction_type_id" string="Jurisdiction Type" optional="hide"/>
+                <field name="sub_jurisdiction_id" string="Sub Jurisdiction" optional="hide"/>
+                <field name="matter_number" optional="show"/>
+                <field name="service_period"/>
+                <xpath expr="//field[@name='invoice_line_ids']/tree/field[@name='asset_category_id']" position="move"/>
+            </xpath>
+
+<!--            Override these fields so they can be hidden by default-->
+            <xpath expr="//field[@name='invoice_line_ids']/tree/field[@name='analytic_account_id']" position="replace">
+                <field name="analytic_account_id"
+                       domain="['|', ('company_id', '=', False), ('company_id', '=', parent.company_id)]"
+                       groups="analytic.group_analytic_accounting"
+                       optional="hide"/>
+
+            </xpath>
+            <xpath expr="//field[@name='invoice_line_ids']/tree/field[@name='asset_category_id']" position="replace">
+
+                <field string="Asset Category" name="asset_category_id" force_save="1" optional="hide"
+                       attrs="{'column_invisible': [('parent.move_type', 'not in', ['in_invoice'])]}"
+                       domain="[('type','=','purchase')]" context="{'default_type':'purchase'}"/>
+
+            </xpath>
+            <xpath expr="//field[@name='invoice_line_ids']/tree/field[@name='tax_ids']" position="replace">
+                <field name="tax_ids" widget="many2many_tags" width="0.5" optional="hide"/>
+            </xpath>
+
+
+            <xpath expr="//group[@id='header_right_group']//div[@class='o_td_label']//label[@for='invoice_date'][1]"
+                   position="attributes">
+                <attribute name="attrs">{
+                    'invisible': [('move_type', 'not in', ('out_invoice', 'out_receipt'))]}</attribute>
+            </xpath>
+            <xpath expr="//group[@id='header_right_group']//div[@class='o_td_label']" position="inside">
+                <label for="invoice_date" string="Credit Note Date" style="font-weight:bold;"
+                       attrs="{'invisible': [('move_type', '!=', 'out_refund')]}"/>
+            </xpath>
+            <field name="tax_totals_json" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </field>
+
+            <field name="tax_totals_json" position="after">
+                <field name="total_no_discount"/>
+                <xpath expr="//field[@name='total_discount']" position="move"/>
+                <field name="amount_untaxed" string="Total"/>
+            </field>
+            <xpath expr="//field[@name='total_discount']" position="replace">
+                <label for="total_discount" attrs="{'invisible': [('move_type', 'not in', ('out_invoice', 'out_receipt'))] }"/>
+                <span class="text-right cgs-inv-disc" attrs="{'invisible': [('move_type', 'not in', ('out_invoice', 'out_receipt'))] }">(<field class="oe_inline" name="total_discount"/>)</span>
+            </xpath>
+        </field>
+
+    </record>
+
+
+    <record id="view_move_line_tree_grouped_cgs" model="ir.ui.view">
+        <field name="name">Account Move Grouped Custom</field>
+        <field name="model">account.move.line</field>
+        <field name="inherit_id" ref="account.view_move_line_tree_grouped"/>
+        <field name="arch" type="xml">
+            <field name="account_id" position="before">
+                <field name="payment_method_line_id"/>
+            </field>
+            <field name="name" position="after">
+                <field name="subscription_start_date"/>
+                <field name="subscription_end_date"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="view_move_line_tree_cgs" model="ir.ui.view">
+        <field name="name">Account Move Custom</field>
+        <field name="model">account.move.line</field>
+        <field name="inherit_id" ref="account.view_move_line_tree"/>
+        <field name="arch" type="xml">
+            <field name="account_id" position="before">
+                <field name="payment_method_line_id"/>
+            </field>
+            <field name="name" position="after">
+                <field name="subscription_start_date"/>
+                <field name="subscription_end_date"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="view_invoice_tree_cgs" model="ir.ui.view">
+        <field name="name">Invoice Tree Custom</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_invoice_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//tree" position="attributes">
+                <attribute name="create">false</attribute>
+                <attribute name="limit">500</attribute>
+            </xpath>
+            <xpath expr="//field[@name='activity_ids']" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </xpath>
+            <xpath expr="//field[@name='amount_untaxed_signed']" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </xpath>
+            <xpath expr="//field[@name='name']" position="attributes">
+                <attribute name="string">Invoice Number</attribute>
+                <attribute name="optional">show</attribute>
+            </xpath>
+            <!-- xpath 1-based index and repeated to cover the 2 instances of name in the parent template -->
+            <xpath expr="//field[@name='invoice_partner_display_name'][1]" position="attributes">
+                <attribute name="optional">show</attribute>
+            </xpath>
+            <xpath expr="//field[@name='invoice_partner_display_name'][2]" position="attributes">
+                <attribute name="optional">show</attribute>
+            </xpath>
+            <xpath expr="//field[@name='invoice_user_id']" position="attributes">
+                <attribute name="string">Account Manager</attribute>
+            </xpath>
+            <xpath expr="//field[@name='amount_total_signed']" position="before">
+                <field name="total_service_fee" optional="show" decoration-bf="1"/>
+                <field name="total_base_cost" optional="show" decoration-bf="1"/>
+                <field name="total_expedite_cost" optional="show" decoration-bf="1"/>
+            </xpath>
+            <xpath expr="//field[@name='partner_id']" position="before">
+                <field name="vendor_po" optional="show"/>
+            </xpath>
+            <xpath expr="//field[@name='invoice_date_due']" position="after">
+                <field name="last_sent_date" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_account_invoice_filter_cgs" model="ir.ui.view">
+        <field name="name">account.invoice.select</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_account_invoice_filter"></field>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='invoice_user_id']" position="attributes">
+                <attribute name="string">Account Manager</attribute>
+            </xpath>
+            <xpath expr="//filter[@name='invoice_date']" position="before">
+                <separator string="Aged Filters" colspan="4"/>
+                <filter name="0_30_days" string="0-30 Days"
+                        domain="[('invoice_date_due','&gt;=',(datetime.date.today()-datetime.timedelta(days=30)).strftime('%%Y-%%m-%%d 00:00:00')), ('invoice_date_due','&lt;=', datetime.date.today().strftime('%%Y-%%m-%%d 00:00:00')),('state', '=', 'posted'),
+                        ('payment_state', 'in', ('not_paid', 'partial'))]"/>
+                <filter name="31_60_days" string="31-60 Days"
+                        domain="[('invoice_date_due','&gt;=',(datetime.date.today()-datetime.timedelta(days=60)).strftime('%%Y-%%m-%%d 00:00:00')), ('invoice_date_due','&lt;=',(datetime.date.today()-datetime.timedelta(days=31)).strftime('%%Y-%%m-%%d 00:00:00')),('state', '=', 'posted'),
+                        ('payment_state', 'in', ('not_paid', 'partial'))]"/>
+                <filter name="61_90_days" string="61-90 Days"
+                        domain="[('invoice_date_due','&gt;=',(datetime.date.today()-datetime.timedelta(days=90)).strftime('%%Y-%%m-%%d 00:00:00')), ('invoice_date_due','&lt;=',(datetime.date.today()-datetime.timedelta(days=61)).strftime('%%Y-%%m-%%d 00:00:00')),('state', '=', 'posted'),
+                        ('payment_state', 'in', ('not_paid', 'partial'))]"/>
+                <filter name="91_180_days" string="91-180 Days"
+                        domain="[('invoice_date_due','&gt;=',(datetime.date.today()-datetime.timedelta(days=180)).strftime('%%Y-%%m-%%d 00:00:00')), ('invoice_date_due','&lt;=',(datetime.date.today()-datetime.timedelta(days=91)).strftime('%%Y-%%m-%%d 00:00:00')),('state', '=', 'posted'),
+                        ('payment_state', 'in', ('not_paid', 'partial'))]"/>
+                <filter name="181_365_days" string="181-365 Days"
+                        domain="[('invoice_date_due','&gt;=',(datetime.date.today()-datetime.timedelta(days=365)).strftime('%%Y-%%m-%%d 00:00:00')), ('invoice_date_due','&lt;=',(datetime.date.today()-datetime.timedelta(days=181)).strftime('%%Y-%%m-%%d 00:00:00')),('state', '=', 'posted'),
+                        ('payment_state', 'in', ('not_paid', 'partial'))]"/>
+                <filter name="365_plus_days" string="365+ Days" domain="[('invoice_date_due','&lt;=',(datetime.date.today()-datetime.timedelta(days=366)).strftime('%%Y-%%m-%%d 00:00:00')), ('state', '=', 'posted'),
+                        ('payment_state', 'in', ('not_paid', 'partial'))]"/>
+                <separator/>
+                <filter name="last_sent_date" date="last_sent_date"/>
+            </xpath>
+            <xpath expr="//filter[@name='to_check']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//group/filter[@name='salesperson']" position="attributes">
+                <attribute name="string">Account Manager</attribute>
+            </xpath>
+            <xpath expr="//field[@name='journal_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='partner_id']" position="attributes">
+                <attribute name="string">Customer</attribute>
+            </xpath>
+            <xpath expr="//field[@name='partner_id']" position="before">
+                <field name="vendor_po"/>
+            </xpath>
+            <xpath expr="//filter[@name='draft']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <group expand="0" string="Group By">
+                <filter string="Customer" name="invoice_partner_display_name" domain="[]"
+                        context="{'group_by': 'invoice_partner_display_name'}"/>
+                <filter string="Service" name="first_service_name" domain="[]"
+                        context="{'group_by': 'first_service_name'}"/>
+                <filter name="payment_state" domain="[]" context="{'group_by': 'payment_state'}"/>
+                <filter name="vendor_po" domain="[]" context="{'group_by': 'vendor_po'}"/>
+                <filter name="last_sent_date" domain="[]" context="{'group_by': 'last_sent_date'}"/>
+            </group>
+        </field>
+    </record>
+
+    <record id="account_invoice_groupby_inherit_cgs" model="ir.ui.view">
+        <field name="name">account.move.groupby</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="sale.account_invoice_groupby_inherit"></field>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='sales_channel']" position="replace">
+            </xpath>
+            <xpath expr="//field[@name='team_id']" position="replace">
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_account_edi_invoice_filter_cgs" model="ir.ui.view">
+        <field name="name">account.invoice.select.inherit</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account_edi.view_account_invoice_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='edi_state']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="account.action_move_out_invoice_type" model="ir.actions.act_window">
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>

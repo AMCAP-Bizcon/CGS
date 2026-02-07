@@ -1,0 +1,89 @@
+<odoo>
+    <record id="view_cgs_routing_default_form" model="ir.ui.view">
+        <field name="name">cgs.routing.default.form</field>
+        <field name="model">cgs.routing.default</field>
+        <field name="arch" type="xml">
+            <form delete="false" duplicate="false" string="Default Routing">
+                <sheet>
+                    <group>
+                         <!-- Hidden field for show_warning -->
+                        <field name="show_warning" invisible="1" />
+
+                        <!-- Warning Message -->
+                        <div class="alert alert-warning alert-dismissible fade show" role="alert" attrs="{'invisible': [('show_warning', '=', False)]}">
+                            <field name="warning_message" widget="html" readonly="1" />
+                        </div>
+                    </group>
+                    <group>
+                        <!-- Hidden account_id field -->
+                        <field name="account_id" invisible="1"/>
+                        <field name="show_invoice" invisible="1"/>
+
+                        <!-- To Recipients First -->
+                        <field name="to_recipients_id" string="To Recipients" widget="many2many_tags" options="{'no_quick_create': True}" context="{'show_email':True, 'default_account_id': account_id}" />
+                        <field name="cc_recipients_id" string="CC Recipients" widget="many2many_tags" options="{'no_quick_create': True}" context="{'show_email':True, 'default_account_id': account_id}"/>
+                        <field name="delivery_method" string="Method of Delivery" options="{'no_create': True, 'no_open': True}"/>
+                        <field name="delivery_options"  widget="many2many_checkboxes" string="Delivery Options" attrs="{'invisible': [('show_invoice', '=', False)]}" />
+                        <field name="pdf_csv_sort_default" widget="selection" attrs="{'invisible': [('show_invoice', '=', False)], 'required': [('show_invoice', '=', True)]}" />
+                        <field name="invoice_template" attrs="{'invisible': [('show_invoice', '=', False)]}"/>
+                    </group>
+                    <group  col="2">
+                        <group>
+                            <field name="title" />
+                            <field name="company_name"/>
+                            <field name="firstname" string="First Name"/>
+                            <field name="lastname" string="Last Name"/>
+                            <field name="address1" />
+                        </group>
+                        <group>
+                            <field name="address2" />
+                            <field name="city" />
+                            <field name="state" options="{'no_create': True, 'no_open': True, 'no_quick_create' : True}"/>
+                            <field name="zip" />
+                            <field name="country" options="{'no_create': True, 'no_open': True, 'no_quick_create' : True}"/>
+                        </group>
+                    </group>
+                </sheet>
+            <sheet>
+                 <group colspan="2">
+                            <div class="oe_chatter">
+                                <field name="message_ids" widget="mail_thread" options="{'disable_message_subtypes': True, 'no_activity': True, 'no_message': True}"/>
+                            </div>
+                        </group>
+            </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_cgs_routing_default_tree" model="ir.ui.view">
+        <field name="name">cgs.routing.default.tree</field>
+        <field name="model">cgs.routing.default</field>
+        <field name="arch" type="xml">
+        <tree delete="false" edit="false">
+            <field name="account_id"/>
+            <field name="delivery_method"/>
+            <field name="title"/>
+            <field name="company_name"/>
+            <field name="firstname" string="First Name"/>
+            <field name="lastname" string="Last Name"/>
+            <field name="address1"/>
+            <field name="address2"/>
+            <field name="city"/>
+            <field name="state"/>
+            <field name="zip"/>
+            <field name="country"/>
+            <field name="to_recipients_id"/>
+            <field name="cc_recipients_id"/>
+        </tree>
+        </field>
+    </record>
+    
+    <record model="ir.actions.act_window" id="act_open_cgs_routing_default_view">
+        <field name="name">Routing Defaults</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">cgs.routing.default</field>
+        <field name="view_mode">tree</field>
+        <field name="groups_id" eval="[Command.set([ref('base.group_no_one')])]"/>
+        <field name="domain">[]</field>
+        <field name="context">{}</field>
+    </record>
+</odoo>

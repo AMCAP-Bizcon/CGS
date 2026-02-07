@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="invoice_type_transactional" model="cgs.invoice.type">
+            <field name="name">Transactional</field>
+        </record>
+
+        <record id="invoice_type_renewals" model="cgs.invoice.type">
+            <field name="name">Renewals</field>
+        </record>
+
+        <record id="invoice_type_sops" model="cgs.invoice.type">
+            <field name="name">SOPs</field>
+        </record>
+
+        <record id="invoice_type_ar_filings" model="cgs.invoice.type">
+            <field name="name">AR Filings</field>
+        </record>
+    </data>
+</odoo>

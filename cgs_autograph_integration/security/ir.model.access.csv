@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+cgs_autograph_integration.access_cgs_filing_service,access_cgs_filing_service,cgs_autograph_integration.model_cgs_filing_service,base.group_user,1,1,1,1
+cgs_autograph_integration.access_cgs_bot_api,access_cgs_bot_api,cgs_autograph_integration.model_cgs_bot_api,base.group_user,1,1,1,1
+cgs_autograph_integration.access_ar_rule_hash,access_ar_rule_hash,cgs_autograph_integration.model_ar_rule_hash,base.group_user,1,1,1,1

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <template id="custom_sale_portal" inherit_id="cgs.custom_sale_portal">
+            <xpath expr="//span[@t-field='sale_order.validity_date']/.." position="attributes">
+                <attribute name="t-if">sale_order.validity_date and not sale_order.auto_created</attribute>
+            </xpath>
+            <xpath expr="//span[@t-field='sale_order.validity_date']/.." position="after">
+                <div class="mb-3 col-6" t-if="sale_order.auto_created and sale_order.date_to_auto_convert">
+                    <strong>Subscription Renewal Date:</strong> <span t-field="sale_order.date_to_auto_convert"/>
+                </div>
+            </xpath>
+        </template>
+        <template id="sale_order_portal_template" inherit_id="sale.sale_order_portal_template">
+            <xpath expr="//li[@t-if='sale_order.validity_date']" position="after">
+                <li t-if="sale_order.auto_created and sale_order.date_to_auto_convert" class="list-group-item">
+                    <small><b class="text-muted">Subscription Renewal Date:</b></small>
+                    <div t-field="sale_order.date_to_auto_convert"></div>
+                </li>
+            </xpath>
+            <xpath expr="//li[@t-if='sale_order.validity_date']" position="attributes">
+                <attribute name="t-if">sale_order.validity_date and not sale_order.auto_created</attribute>
+            </xpath>
+        </template>
+        <template id="custom_sale_document" inherit_id="cgs.report_saleorder_document_inherit">
+            <xpath expr="//p[@t-field='doc.validity_date']/.." position="after">
+                <div t-if="doc.auto_created and doc.date_to_auto_convert and doc.state in ['draft', 'sent']" class="col-auto col-3 mw-100 mb-2" name="expiration_date">
+                    <strong>Subscription Renewal Date:</strong>
+                    <p class="m-0" t-field="doc.date_to_auto_convert"/>
+                </div>
+            </xpath>
+            <xpath expr="//p[@t-field='doc.validity_date']/.." position="attributes">
+                <attribute name="t-if">doc.validity_date and not doc.auto_created and not doc.date_to_auto_convert and doc.state in ['draft', 'sent']</attribute>
+            </xpath>
+        </template>
+    </data>
+</odoo>

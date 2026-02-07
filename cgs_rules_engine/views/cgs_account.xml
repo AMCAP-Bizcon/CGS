@@ -1,0 +1,163 @@
+<odoo>
+    <data>
+        <record id="view_cgs_account_form" model="ir.ui.view">
+            <field name="name">cgs.account.form</field>
+            <field name="model">res.partner</field>
+            <field name="priority" eval="16"/>
+            <field name="arch" type="xml">
+                <form delete="false" duplicate="false" edit="false">
+                    <field name="default_routing_type" invisible="1"/>
+                    <div class="oe_button_box" name="button_box" style="display: flex; justify-content: center; gap: 10px; padding: 10px 0;">
+                        <field name="show_custom_param" invisible="1"/>
+                        <button type="object" name="action_cgs_conditions" string="Conditions" groups="cgs_rules_engine.access_groups_cgs_rules_engine_account_manager" class="centered_bold_button" icon="fa-filter">
+                          <span> (<field name="account_conditions_count" widget="statinfo" nolabel="1"/>)</span>
+                        </button>
+                        <button type="object" name="action_cgs_rules" string="Rules" groups="cgs_rules_engine.access_groups_cgs_rules_engine_account_manager" class="centered_bold_button" icon="fa-solid fa-book">
+                            <span> (<field name="account_rules_count" widget="statinfo" nolabel="1"/>)</span>
+                        </button>
+                        <button type="object" name="action_cgs_default_routing" string="Default Routing" groups="cgs_rules_engine.access_groups_cgs_rules_engine_administrator,cgs_rules_engine.access_groups_cgs_rules_engine_account_manager" class="centered_bold_button" icon="fa-road"/>
+                        <button type="object" name="action_cgs_contacts" groups="cgs_rules_engine.access_groups_cgs_rules_engine_account_manager" string="Contacts" class="centered_bold_button" icon="fa-address-book">
+                            <span> (<field name="account_contacts_count" widget="statinfo" nolabel="1" />)</span>
+                        </button>
+                        <button type="object" name="action_cgs_test_rules" string="Test Rules" class="centered_bold_button" icon="fa-long-arrow-right"/>
+                        <button type="object" name="action_view_audit_logs" string="Audit Logs" groups="cgs_rules_engine.access_groups_cgs_rules_engine_administrator" class="centered_bold_button" icon="fa-file">
+                           <span>(<field name="account_audit_logs_count" widget="statinfo" nolabel="1" />)</span>
+                        </button>
+                        
+                        <button type="object" name="action_custom_parameter" string="Custom Parameter" groups="cgs_rules_engine.access_groups_cgs_rules_engine_administrator" class="centered_bold_button" icon="fa-id-card" attrs="{'invisible': [('show_custom_param', '=', False)]}">
+                            <span>(<field name="account_custom_parameter_count" widget="statinfo" nolabel="1" />)</span>
+                        </button>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_cgs_account_tree" model="ir.ui.view">
+            <field name="name">cgs.account.tree</field>
+            <field name="model">res.partner</field>
+            <field name="arch" type="xml">
+               <tree create="false" export_xlsx="false">
+                    <field name="name" string="Account Name"/>
+                    <field name="number"/>
+                    <field name="entity_count_str"/>
+                    <field name="account_rules_count"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_cgs_account_search" model="ir.ui.view">
+            <field name="name">cgs.account.search</field>
+            <field name="model">res.partner</field>
+            <field name="arch" type="xml">
+                <search string="Accounts">
+                    <field name="name" string="Account Name"/>
+                    <field name="number"/>
+                </search>
+            </field>
+        </record>
+
+        <record id="action_routing_rules_dashboard" model="ir.actions.act_window">
+            <field name="name">Routing Rules</field>
+            <field name="res_model">res.partner</field>
+            <field name="view_mode">tree,form</field>
+            <field name="search_view_id" ref="view_cgs_account_search"/>
+            <field name="domain">[('id', '=', False)]</field> <!-- Empty domain initially -->
+             <field name="context">
+                {
+                    'create': False,
+                    'import_enabled': False,
+                    'default_is_company': True,
+                    'default_user_id': uid,
+                    'default_cgs_type': 'account'
+                }
+            </field>
+            <field name="view_ids" eval="[
+                Command.clear(),
+                Command.create({'view_mode': 'tree', 'view_id': ref('view_cgs_account_tree')}),
+                Command.create({'view_mode': 'form', 'view_id': ref('view_cgs_account_form')})
+            ]"/>
+        </record>
+
+        <record id="action_cgs_account_sop" model="ir.actions.act_window">
+            <field name="name">SOP Dashboard</field>
+            <field name="res_model">res.partner</field>
+            <field name="view_mode">tree,form</field>
+            <field name="search_view_id" ref="view_cgs_account_search"/>
+            <field name="domain">[('cgs_type', '=', 'account')]</field>
+            <field name="context">
+                {
+                    'create': True,
+                    'import_enabled': True,
+                    'default_is_company': True,
+                    'default_user_id': uid,
+                    'default_cgs_type': 'account',
+                    'default_routing_type': 'sop'
+                }
+
+            </field>
+            <field name="view_ids" eval="[
+                Command.clear(),
+                Command.create({'view_mode': 'tree', 'view_id': ref('view_cgs_account_tree')}),
+                Command.create({'view_mode': 'form', 'view_id': ref('view_cgs_account_form')})
+            ]"/>
+        </record>
+
+        <!-- Action for Default Routing -->
+        <record id="action_cgs_default_routing" model="ir.actions.act_window">
+            <field name="name">Default Routing</field>
+            <field name="res_model">cgs.routing.default</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+            <field name="domain">[('account_id', '=', active_id)]</field>
+        </record>
+
+
+
+        <record id="action_cgs_account_govdocs" model="ir.actions.act_window">
+            <field name="name">GovDocs Dashboard</field>
+            <field name="res_model">res.partner</field>
+            <field name="view_mode">tree,form</field>
+            <field name="search_view_id" ref="view_cgs_account_search"/>
+            <field name="domain">[('cgs_type', '=', 'account')]</field>
+            <field name="context">
+                {
+                    'create': True,
+                    'import_enabled': True,
+                    'default_is_company': True,
+                    'default_user_id': uid,
+                    'default_cgs_type': 'account',
+                    'default_routing_type': 'gov'
+                }
+            </field>
+            <field name="view_ids" eval="[
+                Command.clear(),
+                Command.create({'view_mode': 'tree', 'view_id': ref('view_cgs_account_tree')}),
+                Command.create({'view_mode': 'form', 'view_id': ref('view_cgs_account_form')})
+            ]"/>
+        </record>
+
+        <record id="action_cgs_account_invoices" model="ir.actions.act_window">
+            <field name="name">Invoices Dashboard</field>
+            <field name="res_model">res.partner</field>
+            <field name="view_mode">tree,form</field>
+            <field name="search_view_id" ref="view_cgs_account_search"/>
+            <field name="domain">[('cgs_type', '=', 'account')]</field>
+            <field name="context">
+                {
+                    'create': True,
+                    'import': False,
+                    'default_is_company': True,
+                    'default_user_id': uid,
+                    'default_cgs_type': 'account',
+                    'default_routing_type': 'invoicing'
+                }
+            </field>
+            <field name="view_ids" eval="[
+                Command.clear(),
+                Command.create({'view_mode': 'tree', 'view_id': ref('view_cgs_account_tree')}),
+                Command.create({'view_mode': 'form', 'view_id': ref('view_cgs_account_form')})
+            ]"/>
+        </record>
+    </data>
+</odoo>
+

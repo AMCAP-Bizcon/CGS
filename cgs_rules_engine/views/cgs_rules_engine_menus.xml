@@ -1,0 +1,65 @@
+<odoo>
+    <data>
+        <menuitem id="menu_user_root"
+                  name="Routing Rules"
+                  web_icon="cgs_rules_engine,static/description/icon.png"
+                  action="action_routing_rules_dashboard"
+                  groups="cgs_rules_engine.access_groups_cgs_rules_engine_administrator,cgs_rules_engine.access_groups_cgs_rules_engine_account_manager"
+                  sequence="560"/>
+
+            <menuitem id="menu_account_routing_type"
+                  name="Routing Type"
+                  parent="menu_user_root"
+                  groups="cgs_rules_engine.access_groups_cgs_rules_engine_administrator,cgs_rules_engine.access_groups_cgs_rules_engine_account_manager"
+                  sequence="10"/>
+
+            <menuitem id="menu_account_partner_sop"
+                  name="SOP"
+                  parent="menu_account_routing_type"
+                  action="action_cgs_account_sop"
+                  groups="cgs_rules_engine.access_groups_cgs_rules_engine_administrator,cgs_rules_engine.access_groups_cgs_rules_engine_account_manager"
+                  sequence="1"/>
+
+            <menuitem id="menu_account_partner_govdocs"
+                  name="GovDocs"
+                  parent="menu_account_routing_type"
+                  action="action_cgs_account_govdocs"
+                  groups="cgs_rules_engine.access_groups_cgs_rules_engine_administrator,cgs_rules_engine.access_groups_cgs_rules_engine_account_manager"
+                  sequence="2"/>
+
+            <menuitem id="menu_account_partner_admin"
+                   name="Admin"
+                   parent="menu_user_root"
+                  groups="cgs_rules_engine.access_groups_cgs_rules_engine_administrator"
+                   sequence="20"/>
+
+            <menuitem id="menu_account_partner_case_types"
+                  name="Case Types"
+                  parent="menu_account_partner_admin"
+                  action="action_manage_case_type"
+                  groups="cgs_rules_engine.access_groups_cgs_rules_engine_administrator"
+                  sequence="1"/>
+
+            <menuitem id="menu_account_partner_routing_mod"
+                  name="Delivery Methods"
+                  parent="menu_account_partner_admin"
+                  action="action_manage_routing_mod"
+                  groups="cgs_rules_engine.access_groups_cgs_rules_engine_administrator"
+                  sequence="2"/>
+
+            <menuitem id="menu_account_partner_invoices"
+                  name="Invoices"
+                  parent="menu_account_routing_type"
+                  action="action_cgs_account_invoices"
+                  groups="cgs_rules_engine.access_groups_cgs_rules_engine_administrator,cgs_rules_engine.access_groups_cgs_rules_engine_account_manager"
+                  sequence="3"/>
+
+            <menuitem id="menu_cgs_routing_defaults"
+                  parent="menu_account_partner_admin"
+                  action="act_open_cgs_routing_default_view"
+                  groups="cgs_rules_engine.access_groups_cgs_rules_engine_administrator"
+                  sequence="20"/>
+
+
+    </data>
+</odoo>

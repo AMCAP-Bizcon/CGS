@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<odoo>
+    <data noupdate="0">
+        <record model="ir.module.category" id="module_category_cgs_account">
+            <field name="name">CGS Accounts</field>
+            <field name="sequence">15</field>
+        </record>
+        <record id="cgs_account_manager" model="res.groups">
+            <field name="name">Account Manager</field>
+            <field name="category_id" ref="module_category_cgs_account"/>
+    <!--        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>-->
+        </record>
+        <record id="cgs_lead_account_manager" model="res.groups">
+            <field name="name">Lead Account Manager</field>
+            <field name="category_id" ref="module_category_cgs_account"/>
+            <field name="implied_ids" eval="[(4, ref('cgs_account_manager'))]"/>
+        </record>
+        <record id="cgs_admin_account_manager" model="res.groups">
+            <field name="name">Admin Account Manager</field>
+            <field name="category_id" ref="module_category_cgs_account"/>
+            <field name="implied_ids" eval="[Command.link(ref('cgs_account.cgs_lead_account_manager'))]"/>
+        </record>
+        <record id="cgs_vendor_manager" model="res.groups">
+            <field name="name">Vendor Manager</field>
+            <field name="category_id" ref="module_category_cgs_account"/>
+        </record>
+    </data>
+</odoo>

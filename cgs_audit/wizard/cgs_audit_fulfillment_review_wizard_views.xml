@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="cgs_audit_fulfillment_review_wizard_view" model="ir.ui.view">
+        <field name="name">cgs.audit.fulfillment.review.wizard.form</field>
+        <field name="model">cgs.audit.fulfillment.review.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Entity Match Found">
+                <sheet>
+                    <field name="fulfillment_id" invisible="1"/>
+                    <field name="matched_entity_id" invisible="1"/>
+                    <field name="matched_unit_id" invisible="1"/>
+                    <group colspan="4" col="4" class="review-wizard">
+                        <group colspan="2">
+                            <span class="mb-2"><h3>Audit Results</h3></span>
+                            <field name="account_id" options="{'no_open': True}"/>
+                            <field name="audit_entity_name"/>
+                            <field name="audit_filing_type"/>
+                            <field name="audit_entity_type"/>
+                            <field name="audit_forced_name"/>
+                            <field name="audit_filing_date" attrs="{'invisible':[('audit_filing_type', '=', 'foreign')]}"/>
+                            <field name="audit_qualification_date" attrs="{'invisible':[('audit_filing_type', '=', 'domestic')]}"/>
+                            <field name="audit_state_file_number"/>
+                            <field name="audit_entity_status"/>
+                        </group>
+                        <group colspan="2" attrs="{'invisible':[('matched_entity_id', '=', False)]}">
+                            <span class="mb-2"><h3>Existing Information</h3></span>
+                            <field name="entity_account_id" options="{'no_open': True}"/>
+                            <field name="entity_name"/>
+                            <field name="filing_type"/>
+                            <field name="entity_type"/>
+                            <field name="forced_name"/>
+                            <field name="filing_date" attrs="{'invisible':[('filing_type', '=', 'foreign')]}"/>
+                            <field name="qualification_date" attrs="{'invisible':[('filing_type', '=', 'domestic')]}"/>
+                            <field name="state_file_number"/>
+                            <field name="status"/>
+                        </group>
+                    </group>
+                    <notebook attrs="{'invisible':[('cross_account_unit_ids', '=', [])]}">
+                        <page string="Matched Entity/Unit Across Accounts"
+                              eval_string="'Matched Entity/Unit Across Accounts (' + str(record.cross_account_unit_ids.count) + ')'">
+                            <field name="cross_account_unit_ids">
+                                <tree no_open="1">
+                                    <field name="account_id"/>
+                                    <field name="entity_id"/>
+                                    <button name="action_open_entity_tab" type="object" icon="fa-external-link"/>
+                                    <field name="entity_type"/>
+                                    <field name="filing_type"/>
+                                    <field name="jurisdiction_id"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <footer>
+                    <button name="update_entity_and_review" string="Review and Accept Changes" type="object"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

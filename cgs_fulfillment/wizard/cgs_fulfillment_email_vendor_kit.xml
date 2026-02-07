@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_cgs_email_vendor_kit" model="ir.ui.view">
+        <field name="name">Email Vendor Kit</field>
+        <field name="model">cgs.fulfillment.email.vendor.kit</field>
+        <field name="inherit_id" ref="mail.email_compose_message_wizard_form"/>
+        <field name="arch" type="xml">
+            <data>
+            </data>
+        </field>
+    </record>
+
+</odoo>

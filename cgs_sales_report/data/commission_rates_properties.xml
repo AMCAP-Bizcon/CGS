@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record forcecreate="True" id="property_salesman_commission_rate" model="ir.property">
+            <field name="name">property_salesman_commission_rate</field>
+            <field name="fields_id" search="[('model','=','crm.team'),('name','=','property_salesman_commission_rate')]"/>
+            <field name="value_float" eval="0.04"/>
+            <field name="type">float</field>
+        </record>
+        <record forcecreate="True" id="property_team_lead_commission_rate" model="ir.property">
+            <field name="name">property_team_lead_commission_rate</field>
+            <field name="fields_id" search="[('model','=','crm.team'),('name','=','property_team_lead_commission_rate')]"/>
+            <field name="value_float" eval="0.01"/>
+            <field name="type">float</field>
+        </record>
+    </data>
+</odoo>

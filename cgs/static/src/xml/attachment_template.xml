@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <!-- FieldBinaryFileUploader view -->
+    <t t-inherit="web.FieldBinaryFileUploader.attachment_preview" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('o_attachment_wrap')]/t[1]" position="after">
+            <t t-set="open_url" t-value="'/web/content/' + file.id + '/' + file.name"/>
+        </xpath>
+        <!-- Image and main access (preview) -->
+        <xpath expr="//div[hasclass('o_image_box') and hasclass('float-left')]/a[1]" position="replace">
+            <a t-att-href="open_url" class="btn btn-sm btn-outline-secondary o_attachment_open_tab"
+               t-att-data-id="file.id"
+               target="_blank"
+               title="Open in new tab">
+               <span class="o_image o_hover" t-att-data-mimetype="mimetype" t-att-data-ext="ext" role="img"/>
+            </a>
+        </xpath>
+        <!-- File name -->
+        <xpath expr="//div[hasclass('caption') and not(hasclass('small'))]/a[1]" position="replace">
+            <a class="ml4" t-att-href="open_url" target="_blank" title="Open in a new tab"><t t-esc="file.name"/></a>
+        </xpath>
+
+        <xpath expr="//div[hasclass('caption') and hasclass('small')]" position="replace">
+             <!-- Extension and buttons -->
+                <div class="caption small d-flex align-items-center gap-2 mt-1">
+                    <!-- Open a new tab-->
+                    <a t-att-href="open_url"
+                       class="btn btn-sm btn-outline-secondary o_attachment_open_tab"
+                       t-att-data-id="file.id"
+                       target="_blank"
+                       title="Open in a new tab">
+                       <i class="fa fa-external-link"/>
+                    </a>
+                    <!-- Download -->
+                    <t t-if="file.mimetype != 'application/octet-stream'">
+                      <a class="btn btn-sm btn-outline-secondary" t-att-href="url" title="Download">
+                        <i class="fa fa-download"/>
+                      </a>
+                    </t>
+                </div>
+        </xpath>
+    </t>
+
+    <!-- MailThread Attachment (Chatter) -->
+    <t t-inherit="mail.AttachmentCard" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('o_AttachmentCard_image') and hasclass('o_image')]" position="before">
+            <t t-set="open_url" t-value="'/web/content/' + attachmentCard.attachment.id + '/' + attachmentCard.attachment.displayName"/>
+            <div class="o_AttachmentCard_icon_container d-flex justify-content-center">
+                <a t-att-href="open_url"
+                   t-att-data-id="attachmentCard.attachment.id"
+                   target="_blank"
+                   title="Open in new tab"
+                   class="btn btn-sm btn-outline-secondary o_attachment_open_tab">
+                   <i class="fa fa-external-link"/>
+                </a>
+            </div>
+        </xpath>
+
+        <xpath expr="//div[hasclass('o_AttachmentCard_filename') and hasclass('overflow-hidden') and hasclass('text-nowrap')]/t[1]" position="replace">
+            <a class="ml4" t-att-href="open_url" target="_blank" title="Open in a new tab"><t t-esc="attachmentCard.attachment.displayName"/></a>
+        </xpath>
+
+        <xpath expr="//div[hasclass('o_AttachmentCard_extension') and hasclass('text-uppercase')]/t[1]" position="replace">
+            <a class="ml4" t-att-href="open_url" target="_blank" title="Open in a new tab"><t t-esc="attachmentCard.attachment.extension"/></a>
+        </xpath>
+    </t>
+</templates>

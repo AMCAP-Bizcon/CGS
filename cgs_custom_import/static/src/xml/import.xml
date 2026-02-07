@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<templates>
+    <t t-extend="ImportView.side_panel">
+        <t t-jquery=".oe_import_debug_option" t-operation="append">
+            <div class="oe_import_allow_disable_recompute"
+                title="When checked, the import will disable the auto-compute logic for all computed fields and then compute them at the end of the import.">
+                <input type="checkbox" class="custom-control-input" id="oe_import_disable_recompute"/>
+                <label class="custom-control-label" for="oe_import_disable_recompute">Disable Auto Compute</label>
+            </div>
+        </t>
+    </t>
+</templates>

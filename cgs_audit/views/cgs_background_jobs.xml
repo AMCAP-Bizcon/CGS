@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="inherit_view_cgs_background_jobs_tree" model="ir.ui.view">
+            <field name="name">cgs.background.jobs.tree.inherit</field>
+            <field name="model">cgs.background.jobs</field>
+            <field name="inherit_id" ref="cgs_fulfillment.view_cgs_background_jobs_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='account_id']" position="after">
+                    <field name="project_id"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="inherit_view_cgs_background_jobs_form" model="ir.ui.view">
+            <field name="name">cgs.background.jobs.form.inherit</field>
+            <field name="model">cgs.background.jobs</field>
+            <field name="inherit_id" ref="cgs_fulfillment.view_cgs_background_jobs_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='account_id']" position="after">
+                    <field name="project_id"/>
+                    <field name="notes"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

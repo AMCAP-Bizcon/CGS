@@ -1,0 +1,17 @@
+<odoo>
+    <data>
+        <record id="cgs_fulfillment_ucc_form_inherited_gems" model="ir.ui.view">
+            <field name="name">cgs.fulfillment.ucc.form.inherited</field>
+            <field name="model">cgs.fulfillment.ucc</field>
+            <field name="inherit_id" ref="cgs_fulfillment.cgs_fulfillment_ucc_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='evidence_ids']"  position="before">
+                    <field name="is_gems_enabled" invisible="1"/>
+                </xpath>
+                <xpath expr="//field[@name='evidence_ids']/tree/field[@name='write_date']"  position="after">
+                    <field name="gems_date_sent" attrs="{'column_invisible': [('parent.is_gems_enabled', '=', False)]}"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

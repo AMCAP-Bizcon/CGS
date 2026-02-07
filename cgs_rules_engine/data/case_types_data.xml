@@ -1,0 +1,1097 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data noupdate="1">
+        <record model="cgs.case.type">
+            <field name="name">Accident</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Account</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Acquisition</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Age Discrimination in Employment Act of 1967</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Americans with Disabilities Act (ADA)</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Amount Due</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Antitrust</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Appearance</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Appropriation</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Arbitration</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Asbestos</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Auto</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Automobile Accident</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Balance Due</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Bankruptcy</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Battery/Assault</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Bed Bug Infestation/Injury</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Breach of Agreement</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Breach of Contract</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Breach of Contract (Insurance)</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Breach of Contract/Warranty</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Breach of Duty/Personal Injury</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Breach of Express and Implied Warranties</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Breach of Express Contract</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Breach of Express Warranties</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Breach of Express Warranty</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Breach of Fiduciary Duty</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Breach of Implied Warranty of Habitability</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Breach of Insurance Contract</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Breach of Lease Agreement</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Breach of Loan Agreement</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Breach of Merchant Agreement</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Breach of Oral Contract</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Breach of Statutory Warranty</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Breach of the Notice of Assignment</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Breach of Warranty</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Breach of Written Contract</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">California Consumer Legal Remedies Act</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">CAN-SPAM Act</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Cease and Desist</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Cease and Desist Order</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Child Labor Act</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Civil Rights</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Civil Rights Act</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Civil Rights Violation</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Civil Rights/Tort/Personal Injury</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Civil Trespass</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Claim</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Claim for Damages/Accident</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Claim of Lien</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Claim of Lien on Real Property</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">CLRA Violations</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Code Violation</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Collections</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Complaint for Non-Residential Eviction and Damages</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Condemnation</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Conspiracy and Combination in Restraint of Trade Under State Law</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Construction Defects</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Construction Lien</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Construction Lien Foreclosure</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Consumer Fraud</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Consumers Legal Remedies Act</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Contract</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Copyright Infringement</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Damages</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Damages for No-Fault Benefits</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Damages/Accident</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Damages/Injuries</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Damages/Negligence</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Dangerous and Unsafe Structure</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Debt</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Debt Collection</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Deceptive and Unfair Trade Practices Act</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Deceptive Trade Practices Act</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Declaratory Judgment</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Declaratory Relief</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Defamation/Libel</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Default of Lease</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Delinquent Account</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Delinquent Ad Valorem Taxes</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Delinquent Property Tax</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Delinquent Tax</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Delinquent Tax Foreclosure</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Delinquent Tax Sale</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Delinquent Taxes</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Demand for Payment</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Disability Discrimination</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Discrimination</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Discrimination/Harassment</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Dram Shop</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Easement</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Eminent Domain</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Employee Retirement Income Security Act</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Employment Discrimination</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Environmental/Toxic Tort</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Erroneous Description of Real Property</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Estate</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Eviction and Damages</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Expungement</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Failure to Disclose</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Failure to Pay all Lawful Wages Owed</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Failure to Pay All Overtime Wages Owed</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Failure to Pay for all Hours Worked</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Failure to Pay Minimum Wages</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Fair Credit Reporting Act</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Fair Debt Collection Practices Act</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Fair Employment and Housing Act</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Fair Labor Standards Act</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">False Advertising</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">False Imprisonment</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Family and Medical Leave Act (FMLA)</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Federal Copyright Infringement</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Federal Employer's Liability Act</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Federal Rail Safety Act</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Federal Safety Appliance Act</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Foreclosure</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Foreclosure of Lien</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Foreclosure of Mechanic's Lien</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Foreclosure of Mortgage</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Foreclosure Sale</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Foreclosure/Delinquent Taxes</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Foreclosure/Unpaid Property Taxes</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Foreclosures/Mechanics Lien</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Fraud</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Fraud/Misrepresentation</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Fraud/Nondisclosure</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Fraudulent Concealment/Negligence</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Fraudulent Misrepresentation</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Garnishment</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Health Care/Pharmaceutical Personal Injury</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Hearing</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Housing Discrimination</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Incident</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Incident / Injuries</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Infringement</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Injunctive Relief</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Inspection</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Installation and Use of A Pen Register and Trap And Trace Device</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Insurance Coverage</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Interception of Telephone Communications</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Interception of Wire and Electronic Communications</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Inverse Condemnation</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Judicial Foreclosure</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Levy</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Lien</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Lien Foreclosure</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Materialman's Lien</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Mechanic's and Materialman's Lien</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Mechanic's Lien</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Medical Malpractice</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Medical Negligence</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Mesothelioma</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Minute Order</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Misrepresentation</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Monetary Damages</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Monetary Relief</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Money Owed</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Mortgage Foreclosure</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Mortgage Lending Fraud</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Motion</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Negligence</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Negligence/ Public and Private Nuisance</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Negligence/Damages</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Negligence/Damages/Premises Defect</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Negligence/Injuries</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Negligence/Negligent Hiring</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Negligence/Personal Injury</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Negligence/Premises Liability</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Negligence/Product Liability</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Negligence/Respondeat Superior</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Negligence/Strict Liability</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Negligence/Strict Products Liability</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Negligence/Vicarious Liability</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Negligence/Wrongful Death</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Negligent Misrepresentation</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Notice of Seizure</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Open Account</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Other Contract</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Other PI/PD/WD</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Other Real Property</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Other/Misc.</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Outstanding Balance</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Overpayment</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Patent Infringement</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Payment Due</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Permanent Injunction</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Personal Injury</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Personal Injury/Premises Liability</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">PIP Claim</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Possession</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Potential Workplace Related Claims</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Preliminary Notice</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Premises Liability</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Prescriptive Easement</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Preservation of Evidence</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Private Attorneys General Act</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Product Liability</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Professional Malpractice</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Property Damage</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Property Tax</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Property Violation or Environmental Matter</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Proposition 65</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Public Nuisance</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Public Nuisance/ Negligence/Gross Negligence/Recklessness</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Public Nuisance/Fraud</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Public Nuisance/Strict Liability</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Punitive Damages</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Purchase Agreement</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Quiet Title</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Racketeer Influenced and Corrupt Organizations Act</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Refund</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Release of Mortgage</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Rent/Lease</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Request for Records</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Rescission</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Residential Mortgage Foreclosure</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Right to File Civil Suit</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Safe Employment Act</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Sale of Property</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Search Warrant</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Seizure and Intended Forfeiture</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Sexual Assault/Assault</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Slip and Fall</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Small Claims</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">SOS VDA Program</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Standards of Service for Gas Utilities</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Statutory Nuisance</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Strict Liability</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Strict Liability - Defective Design</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Strict Liability - Failure to Warn</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Strict Liability - Manufacturing Defect</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Strict Products Liability</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Subpoena</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Subpoena/Records Request</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Subrogation Action</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Tax Debt</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Tax Foreclosure</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Tax Sale</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Telephone Consumer Protection Act</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Temporary Restraining Order</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Title VII of the Civil Rights Act</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Trademark Infringement</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Trial</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Trust</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">UCC Lien</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Unemployment</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Unemployment Compensation Claim</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Unemployment Tax</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Unfair Business Practice Act</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Unfair Trade Practice</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Unlawful and Deceptive Practice</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Unlawful Detainer</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Unlawful Employment Practice</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Unpaid Assessments</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Unpaid Invoices</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Unpaid Property Taxes</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Unpaid Taxes</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Use of a Dialed Number Recorder</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Verification of Employment</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Violation</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Violation of Civil Rights</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Violation of Labor Code</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Violation of Merchant Agreement</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Violation of Texas Labor Code</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Violation of the California Unfair Competition Law</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Violation of the Sherman Act</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Violations of California Labor Codes</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Wage Claim</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Workers' Compensation</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Workers' Compensation Retaliation</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Wrongful Death</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Wrongful Termination</field>
+            <field name="active">True</field>
+        </record>
+        <record model="cgs.case.type">
+            <field name="name">Zoning</field>
+            <field name="active">True</field>
+        </record>
+    </data>
+</odoo>
